@@ -1,0 +1,186 @@
+.profile-editor{
+    width:100%;
+    color:white;
+}
+
+.profile-editor h1{
+    font-size:42px;
+    margin-bottom:35px;
+}
+
+.profile-form{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.profile-form input{
+    width:100%;
+    box-sizing:border-box;
+    padding:16px 20px;
+    border:none;
+    border-radius:14px;
+    background:#1f2937;
+    color:white;
+    font-size:15px;
+    outline:none;
+    transition:.35s;
+}
+
+.profile-form input::placeholder{
+    color:#94a3b8;
+}
+
+.profile-form input:focus{
+    border:1px solid #38bdf8;
+    box-shadow:0 0 18px rgba(56,189,248,.25);
+}
+
+/* ===========================
+   PROFILE IMAGE UPLOAD
+=========================== */
+
+.profile-upload{
+    display:flex;
+    justify-content:center;
+    margin-bottom:45px;
+}
+
+.profile-upload label{
+    position:relative;
+    width:190px;
+    height:190px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    cursor:pointer;
+    border-radius:50%;
+}
+
+/* Animated Glow Ring */
+
+.profile-upload label::before{
+    content:"";
+    position:absolute;
+    inset:-8px;
+    border-radius:50%;
+    background:linear-gradient(
+        45deg,
+        #38bdf8,
+        #6366f1,
+        #8b5cf6,
+        #38bdf8
+    );
+    background-size:300%;
+    animation:ringRotate 6s linear infinite;
+    z-index:0;
+}
+
+/* Image */
+
+.upload-preview{
+    position:relative;
+    z-index:2;
+
+    width:180px;
+    height:180px;
+
+    border-radius:50%;
+    object-fit:cover;
+
+    border:6px solid #0f172a;
+
+    transition:.4s;
+}
+
+/* Upload Placeholder */
+
+.upload-placeholder{
+    position:relative;
+    z-index:2;
+
+    width:180px;
+    height:180px;
+
+    border-radius:50%;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    background:#111827;
+
+    border:2px dashed rgba(56,189,248,.45);
+
+    color:#38bdf8;
+
+    transition:.4s;
+}
+
+.upload-placeholder span{
+    font-size:62px;
+}
+
+.upload-placeholder p{
+    margin-top:10px;
+    font-size:15px;
+    font-weight:600;
+}
+
+/* Hover */
+
+.profile-upload label:hover .upload-preview,
+.profile-upload label:hover .upload-placeholder{
+    transform:scale(1.05);
+}
+
+/* Overlay */
+
+.profile-upload label::after{
+
+    content:"📷 Change Photo";
+
+    position:absolute;
+
+    inset:5px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    border-radius:50%;
+
+    background:rgba(0,0,0,.65);
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:700;
+
+    opacity:0;
+
+    transition:.35s;
+
+    z-index:3;
+
+}
+
+.profile-upload label:hover::after{
+    opacity:1;
+}
+
+/* Animation */
+
+@keyframes ringRotate{
+
+    0%{
+        background-position:0%;
+    }
+
+    100%{
+        background-position:300%;
+    }
+
+}

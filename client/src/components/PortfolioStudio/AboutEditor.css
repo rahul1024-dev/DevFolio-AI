@@ -1,0 +1,36 @@
+.about-editor{
+    width:100%;
+    padding:40px;
+    color:white;
+}
+
+.about-editor h1{
+    font-size:42px;
+    margin-bottom:35px;
+}
+
+.editor-group{
+    display:flex;
+    flex-direction:column;
+    margin-bottom:30px;
+}
+
+.editor-group label{
+    font-size:18px;
+    margin-bottom:10px;
+    color:#cbd5e1;
+}
+
+.editor-group textarea{
+    background:#1e293b;
+    border:none;
+    color:white;
+    padding:18px;
+    border-radius:15px;
+    resize:none;
+    font-size:16px;
+}
+
+.editor-group textarea:focus{
+    outline:2px solid #38bdf8;
+}

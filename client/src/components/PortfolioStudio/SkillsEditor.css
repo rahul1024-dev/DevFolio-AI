@@ -1,0 +1,157 @@
+.skills-editor{
+    width:100%;
+    min-height:100vh;
+    padding:40px;
+    color:white;
+    overflow-y:auto;
+}
+
+.skills-editor h1{
+    font-size:40px;
+    margin-bottom:35px;
+    font-weight:700;
+}
+
+.skills-editor label{
+    display:block;
+    margin-bottom:10px;
+    color:#94a3b8;
+    font-size:15px;
+    font-weight:500;
+}
+
+.skills-editor select{
+    width:100%;
+    padding:14px 18px;
+    background:#1e293b;
+    color:white;
+    border:1px solid #334155;
+    border-radius:12px;
+    outline:none;
+    margin-bottom:25px;
+    font-size:15px;
+}
+
+.skill-input{
+    display:flex;
+    gap:15px;
+    margin-bottom:40px;
+}
+
+.skill-input input{
+    flex:1;
+    padding:15px 18px;
+    background:#1e293b;
+    border:1px solid #334155;
+    border-radius:12px;
+    color:white;
+    font-size:15px;
+    outline:none;
+    transition:.3s;
+}
+
+.skill-input input:focus{
+    border-color:#3b82f6;
+    box-shadow:0 0 15px rgba(59,130,246,.35);
+}
+
+.skill-input button{
+    padding:15px 30px;
+    background:linear-gradient(135deg,#2563eb,#06b6d4);
+    color:white;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:600;
+    transition:.3s;
+}
+
+.skill-input button:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 25px rgba(37,99,235,.4);
+}
+
+.skill-category{
+    background:#111827;
+    border:1px solid #1f2937;
+    border-radius:18px;
+    padding:25px;
+    margin-bottom:25px;
+}
+
+.skill-category h3{
+    margin-bottom:18px;
+    color:#38bdf8;
+    font-size:20px;
+}
+
+.skill-tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.skill-tag{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:10px 18px;
+    border-radius:30px;
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+    color:white;
+    font-weight:500;
+    transition:.3s;
+    animation:fadeIn .35s ease;
+}
+
+.skill-tag:hover{
+    transform:translateY(-3px) scale(1.05);
+    box-shadow:0 10px 20px rgba(59,130,246,.35);
+}
+
+.skill-tag span{
+    cursor:pointer;
+    font-weight:bold;
+    color:#fff;
+    transition:.2s;
+}
+
+.skill-tag span:hover{
+    color:#fecaca;
+    transform:scale(1.2);
+}
+
+.empty-skill{
+    color:#64748b;
+    font-style:italic;
+}
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(12px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+@media(max-width:768px){
+
+.skill-input{
+
+    flex-direction:column;
+
+}
+
+.skill-input button{
+
+    width:100%;
+
+}
+
+}

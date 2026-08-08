@@ -1,0 +1,75 @@
+.certificates-editor{
+    width:100%;
+    color:white;
+}
+
+.certificates-editor h1{
+    font-size:54px;
+    margin-bottom:35px;
+}
+
+.certificate-form{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.certificate-form input{
+    width:100%;
+    padding:18px 22px;
+    box-sizing:border-box;
+
+    border:none;
+    outline:none;
+
+    border-radius:18px;
+
+    background:#202938;
+    color:white;
+
+    font-size:16px;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    transition:.35s;
+}
+
+.certificate-form input:focus{
+    border-color:#38bdf8;
+    box-shadow:0 0 18px rgba(56,189,248,.30);
+}
+
+.add-btn{
+
+    margin-top:10px;
+
+    padding:18px;
+
+    border:none;
+
+    border-radius:18px;
+
+    font-size:20px;
+
+    font-weight:700;
+
+    color:white;
+
+    cursor:pointer;
+
+    background:linear-gradient(
+        90deg,
+        #38bdf8,
+        #6366f1
+    );
+
+    transition:.35s;
+}
+
+.add-btn:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:0 20px 40px rgba(56,189,248,.35);
+
+}

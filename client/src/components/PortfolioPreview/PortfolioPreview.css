@@ -1,0 +1,103 @@
+/* ===============================
+   PORTFOLIO PREVIEW
+================================ */
+
+.portfolio-preview{
+    width:100%;
+    min-height:100vh;
+    position:relative;
+    overflow-x:hidden;
+    overflow-y:auto;
+    scroll-behavior:smooth;
+
+    background:
+        radial-gradient(circle at top right, rgba(56,189,248,.12), transparent 35%),
+        radial-gradient(circle at bottom left, rgba(99,102,241,.12), transparent 40%),
+        linear-gradient(135deg,#050816 0%,#0b1120 45%,#111827 100%);
+
+    color:#ffffff;
+
+    font-family:Inter, sans-serif;
+}
+
+/* Animated background glow */
+
+.portfolio-preview::before{
+    content:"";
+    position:fixed;
+    top:-200px;
+    right:-200px;
+    width:600px;
+    height:600px;
+    background:radial-gradient(circle,#38bdf830,transparent 70%);
+    filter:blur(80px);
+    animation:floatGlow 12s ease-in-out infinite;
+    pointer-events:none;
+    z-index:0;
+}
+
+.portfolio-preview::after{
+    content:"";
+    position:fixed;
+    bottom:-250px;
+    left:-200px;
+    width:550px;
+    height:550px;
+    background:radial-gradient(circle,#6366f125,transparent 70%);
+    filter:blur(90px);
+    animation:floatGlow 14s ease-in-out infinite reverse;
+    pointer-events:none;
+    z-index:0;
+}
+
+/* Every section */
+
+.portfolio-preview section{
+    position:relative;
+    z-index:2;
+    width:100%;
+    padding:90px 8%;
+}
+
+/* Custom Scrollbar */
+
+.portfolio-preview::-webkit-scrollbar{
+    width:10px;
+}
+
+.portfolio-preview::-webkit-scrollbar-track{
+    background:#0f172a;
+}
+
+.portfolio-preview::-webkit-scrollbar-thumb{
+    background:linear-gradient(#38bdf8,#6366f1);
+    border-radius:20px;
+}
+
+.portfolio-preview::-webkit-scrollbar-thumb:hover{
+    background:linear-gradient(#0ea5e9,#4f46e5);
+}
+
+/* Animation */
+
+@keyframes floatGlow{
+
+    0%,100%{
+        transform:translate(0,0);
+    }
+
+    50%{
+        transform:translate(40px,-35px);
+    }
+
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+    .portfolio-preview section{
+        padding:70px 25px;
+    }
+
+}

@@ -1,0 +1,103 @@
+.education-editor {
+  width: 100%;
+  color: white;
+}
+
+.education-editor h1 {
+  font-size: 42px;
+  margin-bottom: 30px;
+}
+
+.education-editor input {
+  width: 100%;
+  padding: 16px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  border: 1px solid #2b3550;
+  background: #1f2937;
+  color: white;
+  font-size: 15px;
+  outline: none;
+  transition: 0.3s;
+  box-sizing: border-box;
+}
+
+.education-editor input::placeholder {
+  color: #94a3b8;
+}
+
+.education-editor input:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 15px rgba(56,189,248,.25);
+}
+
+.education-row {
+  display: flex;
+  gap: 18px;
+}
+
+.education-row input {
+  flex: 1;
+}
+
+.education-editor button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg,#38bdf8,#6366f1);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.education-editor button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(56,189,248,.35);
+}
+
+.education-list {
+  margin-top: 35px;
+}
+
+.education-card {
+  background: #111827;
+  border: 1px solid #24324d;
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 20px;
+  transition: .3s;
+}
+
+.education-card:hover {
+  border-color: #38bdf8;
+  transform: translateY(-3px);
+}
+
+.education-card h3 {
+  color: #38bdf8;
+  margin-bottom: 12px;
+}
+
+.education-card p {
+  color: #cbd5e1;
+  margin: 8px 0;
+}
+
+.empty-education {
+  text-align: center;
+  color: #94a3b8;
+  font-style: italic;
+}
+
+.delete-btn {
+  margin-top: 18px;
+  width: 100%;
+  background: #ef4444 !important;
+}
+
+.delete-btn:hover {
+  background: #dc2626 !important;
+}

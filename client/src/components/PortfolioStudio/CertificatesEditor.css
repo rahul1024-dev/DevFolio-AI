@@ -1,0 +1,86 @@
+.certificates-editor {
+  width: 100%;
+  color: white;
+}
+
+.certificates-editor h1 {
+  font-size: 42px;
+  margin-bottom: 30px;
+}
+
+.certificates-editor input {
+  width: 100%;
+  padding: 16px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  border: 1px solid #2b3550;
+  background: #1f2937;
+  color: white;
+  font-size: 15px;
+  outline: none;
+  transition: 0.3s;
+  box-sizing: border-box;
+}
+
+.certificates-editor input:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
+}
+
+.certificates-editor button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #38bdf8, #6366f1);
+  color: white;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.certificates-editor button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(56, 189, 248, 0.35);
+}
+
+.certificate-list {
+  margin-top: 35px;
+}
+
+.certificate-card {
+  background: #111827;
+  border: 1px solid #24324d;
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 20px;
+}
+
+.certificate-card h3 {
+  color: #38bdf8;
+  margin-bottom: 12px;
+}
+
+.certificate-card p {
+  color: #cbd5e1;
+  margin: 8px 0;
+  word-break: break-word;
+}
+
+.delete-btn {
+  margin-top: 15px;
+  width: auto !important;
+  padding: 10px 18px !important;
+  background: #ef4444 !important;
+}
+
+.delete-btn:hover {
+  background: #dc2626 !important;
+}
+
+.empty-certificate {
+  text-align: center;
+  color: #94a3b8;
+  font-style: italic;
+}

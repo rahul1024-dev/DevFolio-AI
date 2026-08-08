@@ -1,0 +1,117 @@
+.projects-editor {
+  width: 100%;
+  color: #ffffff;
+}
+
+.projects-editor h1 {
+  font-size: 42px;
+  margin-bottom: 10px;
+}
+
+.projects-editor p {
+  color: #94a3b8;
+  margin-bottom: 25px;
+}
+
+.projects-editor input,
+.projects-editor textarea {
+  width: 100%;
+  padding: 16px;
+  margin-bottom: 18px;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  color: white;
+  font-size: 15px;
+  outline: none;
+  transition: 0.3s;
+  box-sizing: border-box;
+}
+
+.projects-editor input::placeholder,
+.projects-editor textarea::placeholder {
+  color: #94a3b8;
+}
+
+.projects-editor input:focus,
+.projects-editor textarea:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.25);
+}
+
+.projects-editor textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.projects-editor button {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(90deg, #38bdf8, #6366f1);
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.projects-editor button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(56, 189, 248, 0.35);
+}
+
+.project-list {
+  margin-top: 35px;
+}
+
+.project-card {
+  background: #111827;
+  border: 1px solid #24324d;
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 22px;
+  transition: 0.3s;
+}
+
+.project-card:hover {
+  border-color: #38bdf8;
+  transform: translateY(-3px);
+}
+
+.project-card h3 {
+  color: #38bdf8;
+  margin-bottom: 15px;
+  font-size: 24px;
+}
+
+.project-card p {
+  color: #cbd5e1;
+  margin: 8px 0;
+  word-break: break-word;
+  line-height: 1.6;
+}
+
+.project-card strong {
+  color: white;
+}
+
+.delete-btn {
+  margin-top: 18px;
+  width: 100%;
+  background: #ef4444 !important;
+}
+
+.delete-btn:hover {
+  background: #dc2626 !important;
+  box-shadow: 0 10px 20px rgba(239, 68, 68, 0.35);
+}
+
+.empty-project {
+  color: #94a3b8;
+  font-style: italic;
+  text-align: center;
+  margin-top: 25px;
+}
+

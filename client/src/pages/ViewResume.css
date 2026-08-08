@@ -1,0 +1,48 @@
+.viewResume {
+  min-height: 100vh;
+  background: #0f172a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+
+.resumeCard {
+  width: 700px;
+  background: #1e293b;
+  color: white;
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.4);
+}
+
+.resumeCard h1 {
+  text-align: center;
+  font-size: 42px;
+  margin-bottom: 30px;
+}
+
+.resumeCard p {
+  font-size: 20px;
+  margin: 15px 0;
+}
+
+.resumeCard strong {
+  color: #38bdf8;
+}
+
+.backBtn {
+  margin-top: 30px;
+  width: 100%;
+  padding: 14px;
+  background: #38bdf8;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.backBtn:hover {
+  background: #0ea5e9;
+}

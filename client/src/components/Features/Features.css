@@ -1,0 +1,77 @@
+.features {
+  padding: 120px 8%;
+  color: white;
+  text-align: center;
+}
+
+.features h2 {
+  font-size: 52px;
+  margin-bottom: 70px;
+  font-weight: 800;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 35px;
+}
+
+.feature-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(20px);
+  border-radius: 24px;
+  padding: 40px 30px;
+  transition: all .4s ease;
+  cursor: pointer;
+}
+
+.feature-card:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 0 35px rgba(56,189,248,.35);
+  border-color: #38bdf8;
+}
+
+.feature-icon {
+  width: 80px;
+  height: 80px;
+  margin: auto;
+  margin-bottom: 25px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-size: 34px;
+
+  color: white;
+
+  border-radius: 20px;
+
+  background: linear-gradient(135deg,#38bdf8,#7c3aed);
+
+  box-shadow: 0 0 25px rgba(56,189,248,.35);
+}
+
+.feature-card h3 {
+  font-size: 26px;
+  margin-bottom: 18px;
+}
+
+.feature-card p {
+  color: #cbd5e1;
+  line-height: 1.8;
+  font-size: 17px;
+}
+
+@media (max-width:768px) {
+
+.features{
+padding:80px 20px;
+}
+
+.features h2{
+font-size:38px;
+}
+
+}

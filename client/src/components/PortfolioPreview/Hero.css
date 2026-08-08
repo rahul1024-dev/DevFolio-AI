@@ -1,0 +1,154 @@
+.hero {
+  position: relative;
+  min-height: 100vh;
+  padding: 140px 8% 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+}
+
+.hero-tag {
+  padding: 12px 28px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(56,189,248,.3);
+  color: #7dd3fc;
+  font-size: 17px;
+  margin-bottom: 30px;
+  backdrop-filter: blur(12px);
+}
+
+.hero h1 {
+  font-size: clamp(52px, 7vw, 92px);
+  font-weight: 900;
+  line-height: 1.05;
+  max-width: 1200px;
+}
+
+.hero h1 span {
+  background: linear-gradient(90deg,#38bdf8,#8b5cf6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero h2 {
+  margin-top: 25px;
+  font-size: clamp(28px,3vw,42px);
+  color: #38bdf8;
+  font-weight: 700;
+}
+
+.hero-about {
+  max-width: 900px;
+  margin: 35px auto;
+  color: #cbd5e1;
+  font-size: 22px;
+  line-height: 1.8;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 25px;
+}
+
+.hire-btn,
+.resume-btn {
+  padding: 18px 38px;
+  border-radius: 14px;
+  border: none;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .35s;
+}
+
+.hire-btn {
+  background: linear-gradient(90deg,#38bdf8,#7c3aed);
+  color: white;
+}
+
+.resume-btn {
+  background: transparent;
+  border: 2px solid #38bdf8;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hire-btn:hover,
+.resume-btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(56,189,248,.35);
+}
+
+.hero-social {
+  margin-top: 45px;
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+}
+
+.hero-social a {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255,255,255,.06);
+  color: #38bdf8;
+  font-size: 26px;
+  transition: .35s;
+}
+
+.hero-social a:hover {
+  transform: translateY(-6px);
+  background: #38bdf8;
+  color: white;
+}
+
+.scroll-indicator {
+  margin-top: 80px;
+  font-size: 36px;
+  color: #38bdf8;
+  animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+  0%,100%{
+    transform:translateY(0);
+  }
+  50%{
+    transform:translateY(12px);
+  }
+}
+
+@media (max-width:768px){
+
+.hero{
+padding:120px 20px 60px;
+}
+
+.hero-about{
+font-size:18px;
+}
+
+.hero-buttons{
+flex-direction:column;
+align-items:center;
+}
+
+.hire-btn,
+.resume-btn{
+width:260px;
+justify-content:center;
+}
+
+}

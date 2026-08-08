@@ -1,0 +1,78 @@
+.portfolio-studio{
+    display:grid;
+    grid-template-columns:260px 1fr;
+    height:100vh;
+    overflow:hidden;
+    background:#020617;
+}
+
+/* Right Side */
+
+.builder-content{
+    display:flex;
+    flex-direction:column;
+    height:100vh;
+}
+
+/* Header */
+
+.builder-header{
+    height:80px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:0 35px;
+
+    background:#111827;
+
+    border-bottom:1px solid rgba(255,255,255,.08);
+
+    flex-shrink:0;
+}
+
+.builder-header h1{
+    color:white;
+    font-size:32px;
+}
+
+.preview-btn{
+
+    padding:14px 28px;
+
+    border:none;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    color:white;
+
+    font-size:16px;
+
+    background:linear-gradient(
+        135deg,
+        #38bdf8,
+        #7c3aed
+    );
+
+    transition:.3s;
+}
+
+.preview-btn:hover{
+
+    transform:translateY(-3px);
+
+}
+
+/* Scroll Area */
+
+.builder-scroll{
+
+    flex:1;
+
+    overflow-y:auto;
+
+    padding:40px;
+}

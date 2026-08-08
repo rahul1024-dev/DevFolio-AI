@@ -1,0 +1,182 @@
+.experience-editor{
+    width:100%;
+    color:white;
+}
+
+.experience-editor h1{
+    font-size:42px;
+    margin-bottom:30px;
+}
+
+.experience-editor input,
+.experience-editor textarea{
+
+    width:100%;
+
+    padding:16px;
+
+    margin-bottom:18px;
+
+    border-radius:14px;
+
+    border:1px solid #334155;
+
+    background:#1f2937;
+
+    color:white;
+
+    font-size:15px;
+
+    outline:none;
+
+    transition:.35s;
+
+    box-sizing:border-box;
+
+}
+
+.experience-editor input:focus,
+.experience-editor textarea:focus{
+
+    border-color:#38bdf8;
+
+    box-shadow:
+        0 0 15px rgba(56,189,248,.25);
+
+}
+
+.experience-editor textarea{
+
+    min-height:140px;
+
+    resize:vertical;
+
+}
+
+.experience-editor button{
+
+    padding:15px 28px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:linear-gradient(135deg,#38bdf8,#6366f1);
+
+    color:white;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+}
+
+.experience-editor button:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:
+        0 15px 30px rgba(56,189,248,.35);
+
+}
+
+/* List */
+
+.experience-list{
+
+    margin-top:40px;
+
+}
+
+/* Card */
+
+.experience-card{
+
+    background:rgba(255,255,255,.05);
+
+    backdrop-filter:blur(16px);
+
+    -webkit-backdrop-filter:blur(16px);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:20px;
+
+    padding:25px;
+
+    margin-bottom:22px;
+
+    transition:.35s;
+
+}
+
+.experience-card:hover{
+
+    transform:translateY(-6px);
+
+    border-color:#38bdf8;
+
+    box-shadow:
+        0 20px 45px rgba(56,189,248,.18);
+
+}
+
+.experience-card h3{
+
+    font-size:24px;
+
+    color:white;
+
+    margin-bottom:8px;
+
+}
+
+.experience-card h4{
+
+    color:#38bdf8;
+
+    margin-bottom:12px;
+
+}
+
+.experience-card p{
+
+    color:#cbd5e1;
+
+    margin:8px 0;
+
+    line-height:1.7;
+
+}
+
+/* Delete Button */
+
+.delete-btn{
+
+    margin-top:18px;
+
+    background:#ef4444 !important;
+
+}
+
+.delete-btn:hover{
+
+    background:#dc2626 !important;
+
+}
+
+/* Empty */
+
+.empty-exp{
+
+    color:#94a3b8;
+
+    font-style:italic;
+
+    text-align:center;
+
+    margin-top:40px;
+
+}

@@ -1,0 +1,84 @@
+.modern-resume{
+    max-width:1000px;
+    margin:40px auto;
+    display:grid;
+    grid-template-columns:280px 1fr;
+    background:#ffffff;
+    color:#1e293b;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 15px 40px rgba(0,0,0,.15);
+    font-family:'Poppins',sans-serif;
+}
+
+.modern-sidebar{
+    background:#2563eb;
+    color:white;
+    padding:40px 30px;
+}
+
+.modern-sidebar h1{
+    font-size:32px;
+    margin-bottom:20px;
+    line-height:1.2;
+}
+
+.modern-sidebar p{
+    margin:10px 0;
+    font-size:15px;
+    word-break:break-word;
+}
+
+.modern-sidebar hr{
+    border:none;
+    height:1px;
+    background:rgba(255,255,255,.3);
+    margin:25px 0;
+}
+
+.modern-sidebar h2{
+    font-size:18px;
+    margin-bottom:15px;
+    color:#ffffff;
+    text-transform:uppercase;
+    letter-spacing:1px;
+}
+
+.modern-content{
+    padding:45px;
+}
+
+.modern-content section{
+    margin-bottom:35px;
+}
+
+.modern-content h2{
+    color:#2563eb;
+    font-size:22px;
+    margin-bottom:12px;
+    border-bottom:2px solid #2563eb;
+    display:inline-block;
+    padding-bottom:4px;
+}
+
+.modern-content p{
+    color:#475569;
+    line-height:1.8;
+    font-size:15px;
+}
+
+@media(max-width:768px){
+
+    .modern-resume{
+        grid-template-columns:1fr;
+    }
+
+    .modern-sidebar{
+        text-align:center;
+    }
+
+    .modern-content{
+        padding:30px;
+    }
+
+}
