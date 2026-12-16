@@ -1,0 +1,157 @@
+/* =====================================================
+   DEVFOLIO AI — AUTHENTICATION SCREEN
+===================================================== */
+
+.auth-guard-screen {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 40%,
+      rgba(99, 102, 241, 0.09),
+      transparent 55%
+    ),
+    #080b12;
+
+  color: #f8fafc;
+  font-family: inherit;
+}
+
+.auth-guard-content {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  animation: authGuardFadeIn 0.5s ease;
+}
+
+.auth-guard-content h2 {
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+  margin: 24px 0 10px;
+  color: #f8fafc;
+}
+
+.auth-guard-content p {
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* LOADING SPINNER */
+
+.auth-guard-spinner {
+  width: 54px;
+  height: 54px;
+  border: 3px solid rgba(129, 140, 248, 0.15);
+  border-top-color: #818cf8;
+  border-radius: 50%;
+
+  animation: authGuardSpin 0.85s linear infinite;
+
+  box-shadow:
+    0 0 35px rgba(99, 102, 241, 0.12);
+}
+
+/* CONNECTION ERROR */
+
+.auth-guard-error-icon {
+  width: 58px;
+  height: 58px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 18px;
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+
+  color: #fbbf24;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+/* RETRY BUTTON */
+
+.auth-guard-retry {
+  margin-top: 28px;
+  padding: 13px 30px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: linear-gradient(
+    135deg,
+    #6366f1,
+    #8b5cf6
+  );
+
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.auth-guard-retry:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 8px 30px rgba(99, 102, 241, 0.3);
+}
+
+.auth-guard-retry:active {
+  transform: translateY(0);
+}
+
+.auth-guard-retry:focus-visible {
+  outline: 2px solid #c4b5fd;
+  outline-offset: 4px;
+}
+
+/* ANIMATIONS */
+
+@keyframes authGuardSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes authGuardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-guard-content,
+  .auth-guard-spinner {
+    animation: none;
+  }
+
+  .auth-guard-retry {
+    transition: none;
+  }
+}

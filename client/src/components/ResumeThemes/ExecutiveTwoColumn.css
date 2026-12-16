@@ -1,0 +1,628 @@
+
+/* =========================================================
+   DevFolio-AI | EXECUTIVE TWO-COLUMN RESUME
+   File: ExecutiveTwoColumn.css
+========================================================= */
+
+/* =========================================================
+   MAIN RESUME
+========================================================= */
+
+.etc-resume {
+  --rd-primary: #142a43;
+  --rd-accent: #b89b65;
+  --rd-text: #273545;
+  --rd-muted: #687787;
+  --rd-border: #dce3e9;
+
+  width: 100%;
+  min-height: 1123px;
+
+  padding: 0;
+
+  background: #ffffff;
+  color: var(--rd-text);
+
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   EXECUTIVE HEADER
+========================================================= */
+
+.etc-header {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  min-height: 172px;
+
+  padding: 38px 52px;
+
+  background: #142a43;
+  color: #ffffff;
+
+  overflow: hidden;
+
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.etc-header::after {
+  content: "";
+
+  position: absolute;
+
+  top: -90px;
+  right: -80px;
+
+  width: 280px;
+  height: 280px;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+.etc-header::before {
+  content: "";
+
+  position: absolute;
+
+  top: -45px;
+  right: -35px;
+
+  width: 190px;
+  height: 190px;
+
+  border: 1px solid rgba(184, 155, 101, 0.25);
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+.etc-header-content {
+  position: relative;
+  z-index: 1;
+
+  min-width: 0;
+}
+
+.etc-name {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.2;
+
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.etc-job-title {
+  margin: 10px 0 0;
+
+  color: #e0c796;
+
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.etc-header-accent {
+  width: 65px;
+  height: 3px;
+
+  margin-top: 17px;
+
+  background: #b89b65;
+}
+
+/* =========================================================
+   CONTACT BAR
+========================================================= */
+
+.etc-contact-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+
+  gap: 7px 18px;
+
+  padding: 15px 52px;
+
+  border-bottom: 1px solid #dce3e9;
+
+  background: #f5f7f9;
+  color: #34485b;
+
+  font-size: 10.5px;
+  line-height: 1.55;
+}
+
+.etc-contact-item {
+  position: relative;
+
+  max-width: 100%;
+
+  overflow-wrap: anywhere;
+}
+
+.etc-contact-item:not(:last-child)::after {
+  content: "";
+
+  position: absolute;
+
+  top: 6px;
+  right: -11px;
+
+  width: 4px;
+  height: 4px;
+
+  border-radius: 50%;
+
+  background: #b89b65;
+}
+
+/* =========================================================
+   TWO-COLUMN BODY
+========================================================= */
+
+.etc-body {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.7fr)
+    minmax(0, 1fr);
+
+  align-items: stretch;
+
+  min-height: 890px;
+}
+
+.etc-main {
+  min-width: 0;
+
+  padding: 36px 32px 48px 52px;
+
+  background: #ffffff;
+}
+
+.etc-sidebar {
+  min-width: 0;
+
+  padding: 36px 28px 48px;
+
+  border-left: 1px solid #dce3e9;
+
+  background: #eef2f6;
+
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+/* =========================================================
+   SINGLE-COLUMN FALLBACK
+========================================================= */
+
+.etc-body.etc-single-column {
+  display: block;
+}
+
+.etc-single-column .etc-main,
+.etc-single-column .etc-sidebar {
+  width: 100%;
+
+  padding-left: 52px;
+  padding-right: 52px;
+}
+
+.etc-single-column .etc-sidebar {
+  border-left: none;
+}
+
+/* =========================================================
+   MAIN SECTIONS
+========================================================= */
+
+.etc-section {
+  margin-bottom: 29px;
+}
+
+.etc-section:last-child {
+  margin-bottom: 0;
+}
+
+.etc-section-title {
+  position: relative;
+
+  margin: 0 0 17px;
+  padding-bottom: 10px;
+
+  border-bottom: 1px solid #dce3e9;
+
+  color: #142a43;
+
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.35;
+
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.etc-section-title::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  bottom: -1px;
+
+  width: 48px;
+  height: 3px;
+
+  background: #b89b65;
+}
+
+/* =========================================================
+   EXECUTIVE PROFILE
+========================================================= */
+
+.etc-summary {
+  margin: 0;
+
+  color: #415062;
+
+  font-size: 12px;
+  line-height: 1.8;
+
+  white-space: pre-line;
+}
+
+/* =========================================================
+   EXPERIENCE AND PROJECT ENTRIES
+========================================================= */
+
+.etc-entry {
+  margin-bottom: 21px;
+
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.etc-entry:last-child {
+  margin-bottom: 0;
+}
+
+.etc-entry-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  gap: 12px;
+}
+
+.etc-entry-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.etc-entry-title {
+  margin: 0;
+
+  color: #142a43;
+
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.etc-entry-company {
+  margin: 4px 0 0;
+
+  color: #a58a5d;
+
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.etc-entry-date {
+  flex: none;
+
+  max-width: 120px;
+
+  color: #6b7c8b;
+
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.5;
+
+  text-align: right;
+}
+
+.etc-entry-location {
+  margin: 4px 0 0;
+
+  color: #71808f;
+
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+.etc-entry-description {
+  margin: 8px 0 0;
+
+  color: #415062;
+
+  font-size: 11.5px;
+  line-height: 1.7;
+
+  white-space: pre-line;
+}
+
+/* =========================================================
+   PROJECT TECHNOLOGIES
+========================================================= */
+
+.etc-project-tech {
+  margin: 5px 0 0;
+
+  color: #a58a5d;
+
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   BULLET POINTS
+========================================================= */
+
+.etc-bullets {
+  margin: 10px 0 0;
+  padding-left: 18px;
+
+  list-style-type: disc;
+}
+
+.etc-bullets li {
+  margin-bottom: 6px;
+  padding-left: 2px;
+
+  color: #415062;
+
+  font-size: 11.5px;
+  line-height: 1.65;
+}
+
+.etc-bullets li:last-child {
+  margin-bottom: 0;
+}
+
+.etc-bullets li::marker {
+  color: #b89b65;
+}
+
+/* =========================================================
+   SIDEBAR SECTIONS
+========================================================= */
+
+.etc-side-section {
+  margin-bottom: 29px;
+}
+
+.etc-side-section:last-child {
+  margin-bottom: 0;
+}
+
+.etc-side-title {
+  margin: 0 0 16px;
+  padding-bottom: 10px;
+
+  border-bottom: 2px solid #b89b65;
+
+  color: #142a43;
+
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.35;
+
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+/* =========================================================
+   SIDEBAR ENTRIES
+========================================================= */
+
+.etc-side-entry {
+  margin-bottom: 18px;
+
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.etc-side-entry:last-child {
+  margin-bottom: 0;
+}
+
+.etc-side-date {
+  margin: 0 0 6px;
+
+  color: #a58a5d;
+
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.etc-side-entry-title {
+  margin: 0;
+
+  color: #142a43;
+
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.etc-side-entry-subtitle {
+  margin: 5px 0 0;
+
+  color: #465a6e;
+
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.etc-side-description {
+  margin: 5px 0 0;
+
+  color: #647487;
+
+  font-size: 10.5px;
+  line-height: 1.6;
+
+  white-space: pre-line;
+}
+
+/* =========================================================
+   SKILL GROUPS
+========================================================= */
+
+.etc-skill-group {
+  margin-bottom: 18px;
+}
+
+.etc-skill-group:last-child {
+  margin-bottom: 0;
+}
+
+.etc-skill-heading {
+  margin: 0 0 9px;
+
+  color: #344b63;
+
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.etc-skill-list {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 7px;
+}
+
+.etc-skill-tag {
+  display: inline-flex;
+  align-items: center;
+
+  max-width: 100%;
+
+  padding: 6px 9px;
+
+  border: 1px solid #d7dfe7;
+  border-radius: 4px;
+
+  background: #ffffff;
+  color: #344b63;
+
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.4;
+
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   LANGUAGES
+========================================================= */
+
+.etc-language-list {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 8px;
+}
+
+.etc-language {
+  display: inline-block;
+
+  max-width: 100%;
+
+  padding: 6px 10px;
+
+  border: 1px solid #d5dde6;
+  border-radius: 4px;
+
+  background: #ffffff;
+  color: #344b63;
+
+  font-size: 10.5px;
+  font-weight: 700;
+
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   PRINT / PDF
+========================================================= */
+
+@media print {
+  .etc-resume {
+    width: 210mm;
+    min-height: 297mm;
+
+    margin: 0;
+    padding: 0;
+
+    background: #ffffff;
+
+    box-shadow: none;
+
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .etc-header,
+  .etc-sidebar,
+  .etc-contact-bar,
+  .etc-skill-tag {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .etc-entry,
+  .etc-side-entry {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .etc-section-title,
+  .etc-side-title {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .etc-bullets li {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

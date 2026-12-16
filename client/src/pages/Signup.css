@@ -1,0 +1,1240 @@
+/* =========================================================
+   DEVFOLIO-AI — OFFICIAL SIGNUP PAGE
+   Premium monochrome authentication experience
+========================================================= */
+
+.signup-page {
+  background: #080808;
+  color: #ffffff;
+}
+
+/* =========================================================
+   OFFICIAL DEVFOLIO-AI BRAND
+========================================================= */
+
+.signup-page .login-showcase-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.signup-page .login-logo-symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 46px;
+  height: 46px;
+
+  flex-shrink: 0;
+
+  background: #171717;
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+
+  overflow: hidden;
+
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.signup-page .login-official-logo {
+  width: 38px;
+  height: 38px;
+
+  object-fit: contain;
+  user-select: none;
+
+  transition: transform 0.3s ease;
+}
+
+.signup-page .login-showcase-logo:hover .login-logo-symbol {
+  background: #222222;
+  border-color: #777777;
+  transform: translateY(-1px);
+}
+
+.signup-page .login-showcase-logo:hover .login-official-logo {
+  transform: scale(1.06);
+}
+
+.signup-page .login-logo-brand {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+
+.signup-page .login-logo-name {
+  color: #ffffff;
+  font-size: clamp(21px, 2vw, 27px);
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  line-height: 1;
+}
+
+.signup-page .login-logo-tagline {
+  color: #d4d4d4;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+
+/* =========================================================
+   RIGHT SIDE FORM PANEL
+========================================================= */
+
+.signup-form-panel {
+  padding-top: 18px;
+  padding-bottom: 18px;
+  background: #080808;
+  overflow-y: auto;
+}
+
+.signup-form-inner {
+  width: 100%;
+  max-width: 490px;
+  margin-block: auto;
+  flex-shrink: 0;
+}
+
+.signup-page .login-back-link {
+  margin-bottom: 18px;
+  color: #aaaaaa;
+}
+
+.signup-page .login-back-link:hover {
+  color: #ffffff;
+}
+
+/* =========================================================
+   SIGNUP HEADING
+========================================================= */
+
+.signup-heading {
+  margin-bottom: 22px;
+}
+
+.signup-heading .login-form-eyebrow {
+  color: #b5b5b5;
+}
+
+.signup-heading h1 {
+  margin: 10px 0 7px;
+
+  color: #ffffff;
+
+  font-size: clamp(32px, 3vw, 44px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+}
+
+.signup-heading .login-heading-period {
+  color: #ffffff;
+}
+
+.signup-heading p {
+  color: #aaaaaa;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   FORM FIELDS
+========================================================= */
+
+.signup-form .login-field {
+  margin-bottom: 16px;
+}
+
+.signup-form .login-field label {
+  display: block;
+
+  margin-bottom: 8px;
+
+  color: #d5d5d5;
+
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.65px;
+}
+
+.signup-form .login-field input {
+  width: 100%;
+  height: 50px;
+
+  padding: 0 16px;
+
+  border: 1px solid #333333;
+  border-radius: 10px;
+  outline: none;
+
+  background: #111111;
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 14px;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.signup-form .login-field input::placeholder {
+  color: #777777;
+}
+
+.signup-form .login-field input:focus {
+  border-color: #ffffff;
+
+  box-shadow:
+    0 0 0 3px rgba(255, 255, 255, 0.10);
+}
+
+.signup-form .login-field input:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* =========================================================
+   PASSWORD VISIBILITY
+========================================================= */
+
+.signup-form .password-wrapper {
+  position: relative;
+}
+
+.signup-form .password-wrapper input {
+  padding-right: 75px;
+}
+
+.signup-form .password-toggle {
+  position: absolute;
+
+  top: 50%;
+  right: 11px;
+
+  transform: translateY(-50%);
+
+  padding: 8px;
+
+  border: none;
+  border-radius: 6px;
+
+  background: transparent;
+  color: #bbbbbb;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.signup-form .password-toggle:hover {
+  color: #ffffff;
+}
+
+.signup-form .password-toggle:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.signup-form .password-toggle:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =========================================================
+   LEGAL ACCEPTANCE
+========================================================= */
+
+.signup-legal-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  width: 100%;
+
+  margin: 2px 0 12px;
+  padding: 13px 14px;
+
+  background: #101010;
+
+  border: 1px solid #292929;
+  border-radius: 10px;
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.signup-legal-consent:hover {
+  border-color: #454545;
+}
+
+.signup-legal-consent.is-accepted {
+  background: #151515;
+  border-color: #666666;
+}
+
+/* CHECKBOX */
+
+.signup-form input.signup-terms-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+
+  position: relative;
+
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+
+  margin: 2px 0 0;
+  padding: 0;
+
+  flex-shrink: 0;
+
+  border: 1px solid #666666;
+  border-radius: 5px;
+
+  background: #0c0c0c;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.signup-form input.signup-terms-checkbox:hover {
+  border-color: #ffffff;
+}
+
+.signup-form input.signup-terms-checkbox:checked {
+  background: #ffffff;
+  border-color: #ffffff;
+}
+
+.signup-form input.signup-terms-checkbox:checked::after {
+  content: "";
+
+  position: absolute;
+  top: 2px;
+  left: 5px;
+
+  width: 5px;
+  height: 9px;
+
+  border: solid #080808;
+  border-width: 0 2px 2px 0;
+
+  transform: rotate(45deg);
+}
+
+.signup-form input.signup-terms-checkbox:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+}
+
+.signup-form input.signup-terms-checkbox:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* LEGAL TEXT */
+
+.signup-legal-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  flex: 1;
+  min-width: 0;
+}
+
+.signup-legal-copy label {
+  display: block;
+
+  margin: 0;
+
+  color: #bcbcbc;
+
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: 0;
+  text-transform: none;
+
+  cursor: pointer;
+}
+
+.signup-legal-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.signup-legal-links a {
+  color: #ffffff;
+
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: #777777;
+  text-underline-offset: 3px;
+
+  transition:
+    color 0.2s ease,
+    text-decoration-color 0.2s ease;
+}
+
+.signup-legal-links a:hover {
+  color: #ffffff;
+  text-decoration-color: #ffffff;
+}
+
+.signup-legal-links span {
+  color: #666666;
+}
+
+.signup-legal-links a:focus-visible,
+.signup-footer-legal a:focus-visible {
+  outline: 1px solid #ffffff;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* =========================================================
+   VALIDATION ERROR
+========================================================= */
+
+.signup-error {
+  margin: 0 0 12px;
+  padding: 11px 14px;
+
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  border-radius: 10px;
+
+  background: rgba(127, 29, 29, 0.16);
+  color: #fca5a5;
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   CREATE ACCOUNT BUTTON
+========================================================= */
+
+.signup-form .signup-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  width: 100%;
+  height: 52px;
+
+  margin-top: 7px;
+
+  border: 1px solid #ffffff;
+  border-radius: 10px;
+
+  background: #ffffff;
+  color: #080808;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.signup-form .signup-submit:hover:not(:disabled) {
+  background: #e5e5e5;
+  border-color: #e5e5e5;
+
+  transform: translateY(-1px);
+}
+
+.signup-form .signup-submit:disabled {
+  background: #252525;
+  border-color: #333333;
+  color: #999999;
+
+  opacity: 1;
+  cursor: not-allowed;
+
+  transform: none;
+}
+
+.signup-form .signup-submit:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   SIGN IN LINK AND FOOTER
+========================================================= */
+
+.signup-login-link {
+  margin-top: 20px;
+
+  color: #aaaaaa;
+
+  font-size: 13px;
+  text-align: center;
+}
+
+.signup-login-link a {
+  color: #ffffff;
+
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.signup-login-link a:hover {
+  text-decoration: underline;
+}
+
+.signup-footer {
+  margin-top: 18px;
+
+  color: #888888;
+
+  font-size: 11px;
+  text-align: center;
+}
+
+/* ADDITIONAL LEGAL NAVIGATION */
+
+.signup-footer-legal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  margin-top: 12px;
+
+  font-size: 10px;
+}
+
+.signup-footer-legal a {
+  color: #999999;
+  text-decoration: none;
+
+  transition: color 0.2s ease;
+}
+
+.signup-footer-legal a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.signup-footer-legal span {
+  color: #555555;
+}
+
+/* =========================================================
+   EARLY ACCESS RELEASE INDICATOR
+========================================================= */
+
+.signup-page .login-release-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  margin-top: 18px;
+
+  color: #888888;
+
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+
+.signup-page .login-release-dot {
+  width: 6px;
+  height: 6px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #4ade80;
+}
+
+/* =========================================================
+   SMALLER DESKTOP SCREENS
+========================================================= */
+
+@media (min-width: 761px) and (max-height: 800px) {
+
+  .signup-form-panel {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .signup-page .login-back-link {
+    margin-bottom: 10px;
+  }
+
+  .signup-heading {
+    margin-bottom: 12px;
+  }
+
+  .signup-heading h1 {
+    margin: 6px 0;
+    font-size: 34px;
+  }
+
+  .signup-form .login-field {
+    margin-bottom: 11px;
+  }
+
+  .signup-form .login-field label {
+    margin-bottom: 5px;
+  }
+
+  .signup-form .login-field input {
+    height: 43px;
+  }
+
+  .signup-legal-consent {
+    padding: 10px 12px;
+    margin-bottom: 8px;
+  }
+
+  .signup-legal-copy {
+    gap: 4px;
+  }
+
+  .signup-legal-copy label {
+    font-size: 11px;
+  }
+
+  .signup-form .signup-submit {
+    height: 46px;
+    margin-top: 4px;
+  }
+
+  .signup-login-link {
+    margin-top: 12px;
+  }
+
+  .signup-footer {
+    margin-top: 10px;
+  }
+
+  .signup-footer-legal {
+    margin-top: 8px;
+  }
+
+  .signup-page .login-release-label {
+    margin-top: 12px;
+  }
+}
+
+/* =========================================================
+   SHORT DESKTOP WINDOWS
+========================================================= */
+
+@media (min-width: 761px) and (max-height: 720px) {
+
+  .signup-form-panel {
+    align-items: flex-start;
+    justify-content: flex-start;
+    overflow-y: auto;
+  }
+
+  .signup-form-inner {
+    margin-block: 0;
+  }
+
+  .signup-heading h1 {
+    font-size: 29px;
+  }
+
+  .signup-heading p {
+    font-size: 12px;
+  }
+
+  .signup-form .login-field {
+    margin-bottom: 8px;
+  }
+
+  .signup-form .login-field input {
+    height: 40px;
+  }
+
+  .signup-form .signup-submit {
+    height: 42px;
+  }
+
+  .signup-login-link,
+  .signup-footer,
+  .signup-footer-legal,
+  .signup-page .login-release-label {
+    margin-top: 8px;
+  }
+}
+
+/* =========================================================
+   MOBILE RESPONSIVE
+========================================================= */
+
+@media (max-width: 760px) {
+
+  .signup-page {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  .signup-page .login-logo-symbol {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+  }
+
+  .signup-page .login-official-logo {
+    width: 31px;
+    height: 31px;
+  }
+
+  .signup-page .login-logo-name {
+    font-size: 21px;
+  }
+
+  .signup-page .login-logo-tagline {
+    font-size: 9px;
+  }
+
+  .signup-form-panel {
+    height: auto;
+    min-height: 0;
+
+    overflow: visible;
+
+    padding: 30px 22px 45px;
+  }
+
+  .signup-form-inner {
+    max-height: none;
+    margin-block: 0;
+  }
+
+  .signup-page .login-back-link {
+    margin-bottom: 24px;
+  }
+
+  .signup-heading {
+    margin-bottom: 24px;
+  }
+
+  .signup-heading h1 {
+    font-size: 34px;
+  }
+
+  .signup-form .login-field {
+    margin-bottom: 17px;
+  }
+
+  .signup-form .login-field input {
+    height: 52px;
+  }
+
+  .signup-legal-consent {
+    padding: 14px 12px;
+  }
+
+  .signup-legal-copy label {
+    font-size: 12px;
+  }
+
+  .signup-form .signup-submit {
+    height: 52px;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE SCREENS
+========================================================= */
+
+@media (max-width: 400px) {
+
+  .signup-form-panel {
+    padding: 26px 16px 38px;
+  }
+
+  .signup-heading h1 {
+    font-size: 30px;
+  }
+
+  .signup-heading p {
+    font-size: 12px;
+  }
+
+  .signup-legal-consent {
+    gap: 10px;
+    padding: 12px 10px;
+  }
+
+  .signup-legal-links {
+    font-size: 10px;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .signup-page *,
+  .signup-page *::before,
+  .signup-page *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================================
+   DEVFOLIO-AI — PREMIUM MOBILE SIGNUP OPTIMIZATION
+
+   Mobile only.
+   Existing desktop and laptop design remains unchanged.
+========================================================= */
+
+@media screen and (max-width: 760px) {
+
+  /* MAIN PAGE */
+
+  .signup-page {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    max-width: 100%;
+
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    background: #080808;
+
+    overflow: visible;
+  }
+
+  /* COMPACT MOBILE BRAND HEADER */
+
+  .signup-page .login-showcase {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    min-width: 0;
+
+    height: auto;
+    min-height: 76px;
+
+    padding: 18px 22px;
+
+    flex-shrink: 0;
+
+    background: #080808;
+
+    border-bottom: 1px solid #242424;
+  }
+
+  /* HIDE CINEMATIC SHOWCASE ON MOBILE */
+
+  .signup-page .login-showcase-slide,
+  .signup-page .login-showcase-shade,
+  .signup-page .login-showcase-copy,
+  .signup-page .login-showcase::after {
+    display: none;
+  }
+
+  /* OFFICIAL BRAND */
+
+  .signup-page .login-showcase-logo {
+    position: relative;
+
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 10px;
+
+    max-width: 100%;
+
+    text-decoration: none;
+  }
+
+  .signup-page .login-logo-symbol {
+    width: 40px;
+    height: 40px;
+
+    border-radius: 10px;
+
+    flex-shrink: 0;
+  }
+
+  .signup-page .login-official-logo {
+    width: 32px;
+    height: 32px;
+  }
+
+  .signup-page .login-logo-name {
+    font-size: 21px;
+    line-height: 1.1;
+  }
+
+  .signup-page .login-logo-tagline {
+    font-size: 10px;
+    line-height: 1.3;
+  }
+
+  /* SIGNUP FORM PANEL */
+
+  .signup-page .signup-form-panel {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+
+    width: 100%;
+    min-width: 0;
+
+    height: auto;
+    min-height: 0;
+
+    padding: 24px 22px 32px;
+
+    overflow: visible;
+
+    flex: 1;
+  }
+
+  .signup-page .signup-form-inner {
+    width: 100%;
+    min-width: 0;
+    max-width: 490px;
+
+    height: auto;
+    max-height: none;
+
+    margin: 0;
+  }
+
+  /* BACK TO HOME */
+
+  .signup-page .login-back-link {
+    display: inline-flex;
+    align-items: center;
+
+    min-height: 36px;
+
+    margin-bottom: 14px;
+
+    font-size: 12px;
+  }
+
+  /* SIGNUP HEADING */
+
+  .signup-page .signup-heading {
+    margin-bottom: 24px;
+  }
+
+  .signup-page .login-form-eyebrow {
+    display: block;
+
+    font-size: 9px;
+    line-height: 1.5;
+    letter-spacing: 1px;
+  }
+
+  .signup-page .signup-heading h1 {
+    margin: 9px 0 8px;
+
+    font-size: clamp(28px, 7vw, 36px);
+    line-height: 1.15;
+
+    letter-spacing: -1.2px;
+  }
+
+  .signup-page .signup-heading p {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  /* FORM FIELDS */
+
+  .signup-page .signup-form {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .signup-page .signup-form .login-field {
+    width: 100%;
+    min-width: 0;
+
+    margin-bottom: 15px;
+  }
+
+  .signup-page .signup-form .login-field label {
+    margin-bottom: 7px;
+
+    font-size: 10px;
+    letter-spacing: 0.6px;
+  }
+
+  .signup-page .signup-form .login-field input {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    height: 49px;
+
+    padding: 0 14px;
+
+    border-radius: 9px;
+
+    /* Prevent automatic input zoom on iOS */
+
+    font-size: 16px;
+  }
+
+  .signup-page .signup-form .login-field input::placeholder {
+    font-size: 14px;
+  }
+
+  /* PASSWORD VISIBILITY */
+
+  .signup-page .password-wrapper {
+    position: relative;
+
+    width: 100%;
+    min-width: 0;
+  }
+
+  .signup-page .signup-form .password-wrapper input {
+    padding-right: 72px;
+  }
+
+  .signup-page .signup-form .password-toggle {
+    right: 5px;
+
+    min-width: 48px;
+    min-height: 44px;
+
+    padding: 8px;
+
+    font-size: 12px;
+  }
+
+  /* LEGAL ACCEPTANCE */
+
+  .signup-page .signup-legal-consent {
+    width: 100%;
+    min-width: 0;
+
+    gap: 10px;
+
+    padding: 12px;
+
+    margin: 4px 0 14px;
+
+    border-radius: 9px;
+  }
+
+  .signup-page .signup-form input.signup-terms-checkbox {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+
+    flex-shrink: 0;
+  }
+
+  .signup-page .signup-form input.signup-terms-checkbox:checked::after {
+    top: 3px;
+    left: 6px;
+  }
+
+  .signup-page .signup-legal-copy {
+    min-width: 0;
+
+    gap: 7px;
+  }
+
+  .signup-page .signup-legal-copy label {
+    font-size: 12px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+  }
+
+  .signup-page .signup-legal-links {
+    flex-wrap: wrap;
+
+    gap: 7px;
+
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  /* ERROR MESSAGE */
+
+  .signup-page .signup-error {
+    width: 100%;
+
+    padding: 12px;
+
+    font-size: 12px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+  }
+
+  /* CREATE ACCOUNT BUTTON */
+
+  .signup-page .signup-form .signup-submit {
+    width: 100%;
+    max-width: 100%;
+
+    height: 50px;
+
+    margin-top: 4px;
+
+    border-radius: 9px;
+
+    font-size: 14px;
+  }
+
+  /* SIGN IN LINK */
+
+  .signup-page .signup-login-link {
+    margin-top: 20px;
+
+    font-size: 13px;
+    line-height: 1.6;
+
+    text-align: center;
+  }
+
+  /* FOOTER */
+
+  .signup-page .signup-footer {
+    margin-top: 18px;
+
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  .signup-page .signup-footer-legal {
+    flex-wrap: wrap;
+
+    margin-top: 12px;
+
+    gap: 10px;
+
+    font-size: 11px;
+  }
+
+  .signup-page .login-release-label {
+    margin-top: 18px;
+
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE SCREENS
+========================================================= */
+
+@media screen and (max-width: 400px) {
+
+  .signup-page .login-showcase {
+    min-height: 68px;
+
+    padding: 14px 16px;
+  }
+
+  .signup-page .signup-form-panel {
+    padding: 18px 16px 28px;
+  }
+
+  .signup-page .signup-heading {
+    margin-bottom: 20px;
+  }
+
+  .signup-page .signup-heading h1 {
+    font-size: 30px;
+  }
+
+  .signup-page .signup-form .login-field {
+    margin-bottom: 13px;
+  }
+
+  .signup-page .signup-legal-consent {
+    padding: 11px 10px;
+  }
+}
+
+/* =========================================================
+   EXTRA SMALL MOBILE SCREENS
+========================================================= */
+
+@media screen and (max-width: 350px) {
+
+  .signup-page .login-showcase {
+    padding-inline: 12px;
+  }
+
+  .signup-page .signup-form-panel {
+    padding-inline: 12px;
+  }
+
+  .signup-page .signup-heading h1 {
+    font-size: 27px;
+  }
+
+  .signup-page .login-logo-name {
+    font-size: 19px;
+  }
+
+  .signup-page .signup-legal-links {
+    font-size: 10px;
+  }
+}

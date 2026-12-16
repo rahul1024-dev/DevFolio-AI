@@ -1,0 +1,379 @@
+
+/* =========================================================
+   DevFolio-AI | ATS CLASSIC RESUME
+   File: ATSClassic.css
+========================================================= */
+
+/* =========================================================
+   MAIN RESUME
+========================================================= */
+
+.ats-resume {
+  --rd-primary: #111111;
+  --rd-accent: #222222;
+  --rd-text: #222222;
+  --rd-muted: #555555;
+  --rd-border: #333333;
+
+  width: 100%;
+  min-height: 1123px;
+
+  padding: 48px 55px 55px;
+
+  background: #ffffff;
+  color: #222222;
+
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.55;
+
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.ats-header {
+  margin-bottom: 23px;
+
+  text-align: center;
+}
+
+.ats-name {
+  margin: 0;
+
+  color: #111111;
+
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.25;
+
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.ats-job-title {
+  margin: 7px 0 0;
+
+  color: #333333;
+
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   CONTACT INFORMATION
+========================================================= */
+
+.ats-contact {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  align-items: center;
+
+  gap: 4px 0;
+
+  margin-top: 11px;
+
+  color: #333333;
+
+  font-size: 10.5px;
+  line-height: 1.6;
+}
+
+.ats-contact-item {
+  max-width: 100%;
+
+  overflow-wrap: anywhere;
+}
+
+.ats-contact-item:not(:last-child)::after {
+  content: "|";
+
+  display: inline-block;
+
+  margin: 0 8px;
+
+  color: #444444;
+}
+
+/* =========================================================
+   RESUME SECTIONS
+========================================================= */
+
+.ats-section {
+  margin-bottom: 22px;
+}
+
+.ats-section:last-child {
+  margin-bottom: 0;
+}
+
+.ats-section-title {
+  margin: 0 0 12px;
+  padding-bottom: 5px;
+
+  border-bottom: 1.5px solid #222222;
+
+  color: #111111;
+
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.4;
+
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+/* =========================================================
+   PROFESSIONAL SUMMARY
+========================================================= */
+
+.ats-summary {
+  margin: 0;
+
+  color: #222222;
+
+  font-size: 11.5px;
+  line-height: 1.7;
+
+  white-space: pre-line;
+}
+
+/* =========================================================
+   EXPERIENCE / EDUCATION / PROJECTS
+========================================================= */
+
+.ats-entry {
+  margin-bottom: 16px;
+
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.ats-entry:last-child {
+  margin-bottom: 0;
+}
+
+.ats-entry-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  gap: 15px;
+}
+
+.ats-entry-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.ats-entry-title {
+  margin: 0;
+
+  color: #111111;
+
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.ats-entry-subtitle {
+  margin: 3px 0 0;
+
+  color: #333333;
+
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.ats-entry-date {
+  flex: none;
+
+  max-width: 170px;
+
+  color: #333333;
+
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.5;
+
+  text-align: right;
+}
+
+.ats-entry-location {
+  margin: 3px 0 0;
+
+  color: #555555;
+
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+.ats-entry-description {
+  margin: 6px 0 0;
+
+  color: #222222;
+
+  font-size: 11.5px;
+  line-height: 1.65;
+
+  white-space: pre-line;
+}
+
+/* =========================================================
+   BULLET POINTS
+========================================================= */
+
+.ats-bullets {
+  margin: 8px 0 0;
+  padding-left: 18px;
+
+  list-style-type: disc;
+}
+
+.ats-bullets li {
+  margin-bottom: 5px;
+  padding-left: 2px;
+
+  color: #222222;
+
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+
+.ats-bullets li:last-child {
+  margin-bottom: 0;
+}
+
+.ats-bullets li::marker {
+  color: #222222;
+}
+
+/* =========================================================
+   SKILLS
+========================================================= */
+
+.ats-skills {
+  display: flex;
+  flex-direction: column;
+
+  gap: 7px;
+}
+
+.ats-skill-row {
+  display: block;
+
+  color: #222222;
+
+  font-size: 11.5px;
+  line-height: 1.65;
+}
+
+.ats-skill-label {
+  margin-right: 5px;
+
+  color: #111111;
+
+  font-weight: 700;
+}
+
+.ats-skill-values {
+  color: #222222;
+
+  font-weight: 400;
+
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   PROJECT TECHNOLOGIES
+========================================================= */
+
+.ats-project-tech {
+  margin: 5px 0 0;
+
+  color: #333333;
+
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.ats-project-tech strong {
+  color: #111111;
+  font-weight: 700;
+}
+
+/* =========================================================
+   CERTIFICATIONS
+========================================================= */
+
+.ats-compact {
+  margin-bottom: 11px;
+}
+
+.ats-compact .ats-entry-title {
+  font-size: 11.5px;
+}
+
+.ats-compact .ats-entry-description {
+  margin-top: 2px;
+
+  color: #444444;
+
+  font-size: 10.5px;
+}
+
+/* =========================================================
+   PRINT / PDF
+========================================================= */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  .ats-resume {
+    width: 210mm;
+    min-height: 297mm;
+
+    margin: 0;
+    padding: 13mm 15mm;
+
+    background: #ffffff;
+    color: #111111;
+
+    box-shadow: none;
+
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .ats-header {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .ats-section-title {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .ats-entry {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .ats-bullets li {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

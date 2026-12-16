@@ -1,0 +1,562 @@
+
+/* =========================================================
+   DevFolio-AI | CREATIVE TWO-COLUMN RESUME
+   File: CreativeTwoColumn.css
+========================================================= */
+
+/* =========================================================
+   MAIN RESUME
+========================================================= */
+
+.ctc-resume {
+  --rd-primary: #155e63;
+  --rd-accent: #168b91;
+  --rd-text: #283b40;
+  --rd-muted: #667c80;
+  --rd-border: #d8e8e8;
+
+  width: 100%;
+  min-height: 1123px;
+
+  padding: 0;
+
+  background: #ffffff;
+  color: var(--rd-text);
+
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   TEAL HEADER
+========================================================= */
+
+.ctc-header {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  min-height: 165px;
+
+  padding: 38px 52px;
+
+  background: #167d83;
+  color: #ffffff;
+
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.ctc-header::after {
+  content: "";
+
+  position: absolute;
+
+  right: 0;
+  bottom: 0;
+
+  width: 145px;
+  height: 100%;
+
+  background: rgba(255, 255, 255, 0.055);
+
+  clip-path: polygon(45% 0, 100% 0, 100% 100%, 0 100%);
+
+  pointer-events: none;
+}
+
+.ctc-header-content {
+  position: relative;
+  z-index: 1;
+
+  min-width: 0;
+}
+
+.ctc-name {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.15;
+
+  letter-spacing: -0.7px;
+  text-transform: uppercase;
+}
+
+.ctc-job-title {
+  margin: 11px 0 0;
+
+  color: #e5ffff;
+
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+/* =========================================================
+   CONTACT BAR
+========================================================= */
+
+.ctc-contact-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+
+  gap: 7px 17px;
+
+  padding: 15px 52px;
+
+  border-bottom: 1px solid #dce9e9;
+
+  background: #f5fafa;
+  color: #36575b;
+
+  font-size: 10.5px;
+  line-height: 1.55;
+}
+
+.ctc-contact-item {
+  position: relative;
+
+  max-width: 100%;
+
+  overflow-wrap: anywhere;
+}
+
+.ctc-contact-item:not(:last-child)::after {
+  content: "";
+
+  position: absolute;
+
+  top: 6px;
+  right: -10px;
+
+  width: 4px;
+  height: 4px;
+
+  border-radius: 50%;
+
+  background: #168b91;
+}
+
+/* =========================================================
+   TWO-COLUMN BODY
+========================================================= */
+
+.ctc-body {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.65fr)
+    minmax(0, 1fr);
+
+  align-items: stretch;
+
+  min-height: 880px;
+}
+
+.ctc-main {
+  min-width: 0;
+
+  padding: 35px 30px 45px 52px;
+
+  background: #ffffff;
+}
+
+.ctc-sidebar {
+  min-width: 0;
+
+  padding: 35px 28px 45px;
+
+  background: #edf5f4;
+
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+/* When only one column contains content */
+
+.ctc-body.ctc-single-column {
+  display: block;
+}
+
+.ctc-single-column .ctc-main,
+.ctc-single-column .ctc-sidebar {
+  width: 100%;
+
+  padding-left: 52px;
+  padding-right: 52px;
+}
+
+/* =========================================================
+   MAIN SECTION HEADINGS
+========================================================= */
+
+.ctc-section {
+  margin-bottom: 28px;
+}
+
+.ctc-section:last-child {
+  margin-bottom: 0;
+}
+
+.ctc-section-title {
+  position: relative;
+
+  margin: 0 0 16px;
+  padding-bottom: 9px;
+
+  border-bottom: 1px solid #c9dede;
+
+  color: #155e63;
+
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.3;
+
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+.ctc-section-title::after {
+  content: "";
+
+  position: absolute;
+
+  bottom: -1px;
+  left: 0;
+
+  width: 45px;
+  height: 3px;
+
+  background: #168b91;
+}
+
+/* =========================================================
+   PROFESSIONAL SUMMARY
+========================================================= */
+
+.ctc-summary {
+  margin: 0;
+
+  color: #35474a;
+
+  font-size: 12px;
+  line-height: 1.75;
+
+  white-space: pre-line;
+}
+
+/* =========================================================
+   MAIN ENTRIES
+========================================================= */
+
+.ctc-entry {
+  margin-bottom: 19px;
+
+  break-inside: avoid;
+}
+
+.ctc-entry:last-child {
+  margin-bottom: 0;
+}
+
+.ctc-entry-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  gap: 10px;
+}
+
+.ctc-entry-title {
+  margin: 0;
+
+  color: #1c4146;
+
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.ctc-entry-date {
+  flex: none;
+
+  max-width: 115px;
+
+  color: #168b91;
+
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.45;
+
+  text-align: right;
+}
+
+.ctc-entry-company {
+  margin: 4px 0 0;
+
+  color: #168b91;
+
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.ctc-entry-location {
+  margin: 3px 0 0;
+
+  color: #718488;
+
+  font-size: 10.5px;
+}
+
+.ctc-entry-description {
+  margin: 7px 0 0;
+
+  color: #35474a;
+
+  font-size: 11.5px;
+  line-height: 1.7;
+
+  white-space: pre-line;
+}
+
+/* =========================================================
+   BULLET POINTS
+========================================================= */
+
+.ctc-bullets {
+  margin: 9px 0 0;
+  padding-left: 17px;
+
+  list-style-type: disc;
+}
+
+.ctc-bullets li {
+  margin-bottom: 6px;
+  padding-left: 2px;
+
+  color: #35474a;
+
+  font-size: 11.5px;
+  line-height: 1.65;
+}
+
+.ctc-bullets li:last-child {
+  margin-bottom: 0;
+}
+
+.ctc-bullets li::marker {
+  color: #168b91;
+}
+
+/* =========================================================
+   SIDEBAR SECTIONS
+========================================================= */
+
+.ctc-side-section {
+  margin-bottom: 29px;
+}
+
+.ctc-side-section:last-child {
+  margin-bottom: 0;
+}
+
+.ctc-side-title {
+  margin: 0 0 15px;
+  padding-bottom: 9px;
+
+  border-bottom: 2px solid #168b91;
+
+  color: #155e63;
+
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1.3;
+
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+/* =========================================================
+   SIDEBAR SKILLS
+========================================================= */
+
+.ctc-skill-group {
+  margin-bottom: 16px;
+}
+
+.ctc-skill-group:last-child {
+  margin-bottom: 0;
+}
+
+.ctc-skill-heading {
+  margin: 0 0 8px;
+
+  color: #24575a;
+
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.ctc-skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 6px;
+}
+
+.ctc-skill-tag {
+  display: inline-flex;
+  align-items: center;
+
+  max-width: 100%;
+
+  padding: 5px 8px;
+
+  border: 1px solid #c9e0de;
+  border-radius: 4px;
+
+  background: #ffffff;
+  color: #27686b;
+
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.4;
+
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   SIDEBAR EDUCATION / CERTIFICATIONS
+========================================================= */
+
+.ctc-side-entry {
+  margin-bottom: 17px;
+
+  break-inside: avoid;
+}
+
+.ctc-side-entry:last-child {
+  margin-bottom: 0;
+}
+
+.ctc-side-date {
+  margin: 0 0 5px;
+
+  color: #168b91;
+
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.ctc-side-entry-title {
+  margin: 0;
+
+  color: #1c4146;
+
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.ctc-side-entry-subtitle {
+  margin: 4px 0 0;
+
+  color: #386468;
+
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.ctc-side-description {
+  margin: 4px 0 0;
+
+  color: #526e71;
+
+  font-size: 10.5px;
+  line-height: 1.6;
+
+  white-space: pre-line;
+}
+
+/* =========================================================
+   LANGUAGES
+========================================================= */
+
+.ctc-languages {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 7px;
+}
+
+.ctc-language {
+  display: inline-block;
+
+  max-width: 100%;
+
+  padding: 5px 9px;
+
+  border-radius: 4px;
+
+  background: #dcecea;
+  color: #205f62;
+
+  font-size: 10.5px;
+  font-weight: 700;
+
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   PRINT / PDF
+========================================================= */
+
+@media print {
+  .ctc-resume {
+    width: 210mm;
+    min-height: 297mm;
+
+    margin: 0;
+    padding: 0;
+
+    background: #ffffff;
+
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .ctc-header,
+  .ctc-sidebar,
+  .ctc-contact-bar {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .ctc-entry,
+  .ctc-side-entry {
+    break-inside: avoid;
+  }
+
+  .ctc-section-title,
+  .ctc-side-title {
+    break-after: avoid;
+  }
+
+  .ctc-bullets li {
+    break-inside: avoid;
+  }
+}

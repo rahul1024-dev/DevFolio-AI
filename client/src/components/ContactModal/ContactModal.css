@@ -1,0 +1,255 @@
+.df-contact-overlay {
+  position:fixed;
+  inset:0;
+  z-index:99999;
+  background:rgba(5,3,13,.79);
+  backdrop-filter:blur(9px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  overflow-y:auto
+}
+
+.df-contact-dialog {
+  position:relative;
+  width:min(620px,100%);
+  max-height:calc(100dvh - 36px);
+  overflow-y:auto;
+  border:1px solid rgba(173,135,255,.34);
+  border-radius:24px;
+  background:radial-gradient(circle at 100% 0,rgba(118,65,218,.2),transparent 48%),#130d23;
+  box-shadow:0 25px 95px rgba(0,0,0,.65);
+  color:#f8f5ff;
+  padding:30px;
+  font-family:inherit
+}
+
+.df-contact-close {
+  position:absolute;
+  top:17px;
+  right:17px;
+  border:1px solid #4d3b69;
+  background:#241736;
+  color:#e8ddff;
+  width:33px;
+  height:33px;
+  border-radius:10px;
+  display:grid;
+  place-items:center;
+  cursor:pointer
+}
+
+.df-contact-head {
+  display:flex;
+  gap:15px;
+  align-items:center;
+  margin-bottom:26px;
+  padding-right:20px
+}
+
+.df-contact-icon {
+  display:grid;
+  place-items:center;
+  flex:none;
+  width:52px;
+  height:52px;
+  border-radius:15px;
+  background:linear-gradient(135deg,#7142d7,#39215e);
+  color:#eee1ff;
+  font-size:22px
+}
+
+.df-contact-eyebrow {
+  font-size:10px;
+  letter-spacing:1.6px;
+  color:#ba99ff;
+  font-weight:800
+}
+
+.df-contact-head h2 {
+  margin:6px 0;
+  font-size:26px;
+  line-height:1.2
+}
+
+.df-contact-head p {
+  margin:0;
+  color:#afa3c2;
+  font-size:13px
+}
+
+.df-contact-form {
+  display:grid;
+  gap:17px
+}
+
+.df-contact-two {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px
+}
+
+.df-contact-form label {
+  display:grid;
+  gap:8px;
+  color:#e5daf6;
+  font-size:12px;
+  font-weight:650
+}
+
+.df-contact-form label span,.df-contact-rating legend span {
+  color:#c49cff
+}
+
+.df-contact-form input,.df-contact-form select,.df-contact-form textarea {
+  width:100%;
+  box-sizing:border-box;
+  border:1px solid #443356;
+  border-radius:11px;
+  background:#0d0919;
+  color:#f6f1ff;
+  font:inherit;
+  font-size:13px;
+  padding:13px 14px;
+  outline:none
+}
+
+.df-contact-form textarea {
+  resize:vertical;
+  min-height:115px
+}
+
+.df-contact-form input:focus,.df-contact-form select:focus,.df-contact-form textarea:focus {
+  border-color:#ad83ff;
+  box-shadow:0 0 0 3px rgba(139,92,246,.15)
+}
+
+.df-contact-form input::placeholder,.df-contact-form textarea::placeholder {
+  color:#796d8d
+}
+
+.df-contact-form select option {
+  background:#130d23
+}
+
+.df-contact-rating {
+  border:0;
+  padding:0;
+  margin:0
+}
+
+.df-contact-rating legend {
+  font-size:12px;
+  font-weight:650;
+  color:#e5daf6;
+  margin-bottom:5px
+}
+
+.df-contact-stars {
+  display:flex;
+  gap:7px
+}
+
+.df-contact-stars button {
+  border:0;
+  background:transparent;
+  color:#514064;
+  font-size:29px;
+  cursor:pointer;
+  padding:2px
+}
+
+.df-contact-stars button.active {
+  color:#c29bff
+}
+
+.df-contact-error {
+  margin:0;
+  color:#ffabb8;
+  font-size:12px
+}
+
+.df-contact-actions {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  border-top:1px solid #352744;
+  padding-top:17px
+}
+
+.df-contact-actions>span {
+  color:#9183a7;
+  font-size:11px
+}
+
+.df-contact-submit {
+  border:1px solid #ad86ff;
+  border-radius:11px;
+  background:linear-gradient(135deg,#8b5cf6,#6837c6);
+  padding:12px 19px;
+  color:white;
+  font-size:13px;
+  font-weight:750;
+  cursor:pointer
+}
+
+.df-contact-submit:hover {
+  filter:brightness(1.12)
+}
+
+.df-contact-submit:disabled {
+  opacity:.65;
+  cursor:wait
+}
+
+.df-contact-success {
+  text-align:center;
+  padding:20px 5px
+}
+
+.df-contact-success-icon {
+  margin:auto;
+  width:54px;
+  height:54px;
+  display:grid;
+  place-items:center;
+  background:#2b2051;
+  border-radius:50%;
+  color:#c7b3ff;
+  font-size:28px
+}
+
+.df-contact-success h3 {
+  font-size:22px;
+  margin-bottom:8px
+}
+
+.df-contact-success p {
+  color:#b7aac8;
+  margin-bottom:24px
+}
+
+@media(max-width:560px) {
+  .df-contact-dialog {
+    padding:22px 18px
+  }
+
+  .df-contact-two {
+    grid-template-columns:1fr
+  }
+
+  .df-contact-head h2 {
+    font-size:22px
+  }
+
+  .df-contact-actions {
+    flex-wrap:wrap
+  }
+
+  .df-contact-submit {
+    width:100%
+  }
+
+}

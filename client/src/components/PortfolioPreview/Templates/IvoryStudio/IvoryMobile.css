@@ -1,0 +1,896 @@
+/* =========================================
+   IVORY STUDIO — MOBILE EXPERIENCE
+========================================= */
+
+@media (max-width: 760px) {
+
+  .iv-root.iv-horizontal {
+    width: 100%;
+    max-width: 100%;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .iv-root .iv-chapter {
+    min-width: 0;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scrollbar-width: none;
+  }
+
+  .iv-root .iv-chapter::-webkit-scrollbar {
+    display: none;
+  }
+
+  .iv-root h2,
+  .iv-root h3,
+  .iv-root p,
+  .iv-root a {
+    overflow-wrap: anywhere;
+  }
+
+  /* NAVIGATION */
+
+  .iv-root.iv-horizontal .iv-nav {
+    min-height: 60px;
+    padding: 10px 5%;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .iv-root .iv-brand {
+    font-size: 15px;
+  }
+
+  .iv-root .iv-menu {
+    min-height: 44px;
+    min-width: 64px;
+    padding: 8px 12px;
+  }
+
+  .iv-root .iv-nav nav.iv-open {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 14px;
+    padding: 16px 5%;
+    max-height: 65dvh;
+    overflow-y: auto;
+  }
+
+  .iv-root .iv-nav nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 11px;
+    border-bottom: 1px solid var(--iv-line);
+  }
+
+  /* HOME */
+
+  .iv-root.iv-horizontal .iv-home {
+    padding: 0 5% 10px;
+    overflow-y: auto;
+  }
+
+  .iv-root.iv-horizontal .iv-cover {
+    flex: 1 0 430px;
+    min-height: 430px;
+    height: auto;
+  }
+
+  .iv-root.iv-horizontal .iv-cover-masthead {
+    font-size: 8px;
+    letter-spacing: .04em;
+  }
+
+  .iv-root.iv-horizontal .iv-hero-name {
+    top: 9%;
+    height: 26%;
+  }
+
+  .iv-root.iv-horizontal .iv-portrait,
+  .iv-root.iv-horizontal .iv-portrait:has(img) {
+    top: 29%;
+    bottom: 25%;
+    left: 12%;
+    right: 12%;
+    border-radius: 38px 38px 0 0;
+  }
+
+  .iv-root.iv-horizontal .iv-portrait img {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    object-fit: contain;
+    object-position: center bottom;
+  }
+
+  .iv-root .iv-initials {
+    font-size: clamp(70px, 28vw, 150px);
+  }
+
+  .iv-root.iv-horizontal .iv-role {
+    bottom: 4%;
+    width: 48%;
+  }
+
+  .iv-root.iv-horizontal .iv-role h2 {
+    font-size: clamp(16px, 4.6vw, 24px);
+    line-height: 1.12;
+    margin: 8px 0 12px;
+  }
+
+  .iv-root.iv-horizontal .iv-edition {
+    bottom: 4%;
+    width: 46%;
+    gap: 5px;
+  }
+
+  .iv-root.iv-horizontal .iv-edition a {
+    min-height: 44px;
+    gap: 8px;
+    font-size: 10px;
+  }
+
+  .iv-root.iv-horizontal .iv-edition .iv-arrow {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+
+  .iv-root.iv-horizontal .iv-cover-footer {
+    font-size: 8px;
+    gap: 8px;
+    padding: 10px 0;
+    flex-wrap: wrap;
+  }
+
+  /* COMMON CHAPTER LAYOUT */
+
+  .iv-root.iv-horizontal .iv-about-spread,
+  .iv-root.iv-horizontal .iv-experience-spread,
+  .iv-root.iv-horizontal .iv-toolkit-spread,
+  .iv-root.iv-horizontal .iv-works-spread,
+  .iv-root.iv-horizontal .iv-academic-spread {
+    padding: 12px 5% 24px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    container-type: inline-size;
+  }
+
+  .iv-root .iv-living-mast,
+  .iv-root .iv-career-mast,
+  .iv-root .iv-kinetic-mast,
+  .iv-root .iv-live-mast,
+  .iv-root .iv-eg-mast,
+  .iv-root .iv-achievement-mast,
+  .iv-root .iv-finale-mast {
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 9px;
+    letter-spacing: .05em;
+  }
+
+  /* ABOUT */
+
+  .iv-root .iv-living {
+    height: auto;
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    overflow: visible;
+  }
+
+  .iv-root .iv-living-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .iv-root .iv-living-hero h2 {
+    font-size: clamp(42px, 13vw, 80px);
+    line-height: .98;
+    margin: 12px 0;
+  }
+
+  .iv-root .iv-living-art {
+    width: 100%;
+    max-width: 190px;
+    margin: 0 auto;
+  }
+
+  .iv-root .iv-living-orbit {
+    width: 100%;
+    aspect-ratio: 1;
+  }
+
+  .iv-root .iv-living-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .iv-root .iv-living-identity {
+    min-width: 0;
+  }
+
+  .iv-root .iv-living-identity h3 {
+    font-size: 28px;
+    line-height: 1.15;
+  }
+
+  .iv-root .iv-living-text {
+    min-width: 0;
+    min-height: 0;
+    height: auto;
+    grid-template-rows: auto 180px auto;
+  }
+
+  .iv-root .iv-living-copy {
+    height: 180px;
+    min-height: 180px;
+    font-size: 15px;
+    line-height: 1.7;
+    overflow: hidden;
+  }
+
+  .iv-root .iv-living-pages button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* EXPERIENCE */
+
+  .iv-root .iv-split-career {
+    height: auto;
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    overflow: visible;
+  }
+
+  .iv-root .iv-split-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+    gap: 20px;
+  }
+
+  .iv-root .iv-split-left {
+    min-width: 0;
+    min-height: 190px;
+    height: auto;
+  }
+
+  .iv-root .iv-career-company {
+    font-size: clamp(32px, 10vw, 58px);
+    line-height: 1.05;
+  }
+
+  .iv-root .iv-split-role h3 {
+    font-size: 22px;
+  }
+
+  .iv-root .iv-spotlight {
+    min-height: 300px;
+    height: auto;
+    padding: 18px;
+  }
+
+  .iv-root .iv-spotlight-stage {
+    min-height: 200px;
+    height: auto;
+    overflow: visible;
+  }
+
+  .iv-root .iv-spotlight-copy {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .iv-root .iv-spotlight-copy p {
+    font-size: 15px;
+    line-height: 1.65;
+    max-height: none;
+  }
+
+  .iv-root .iv-spotlight-footer {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .iv-root .iv-spotlight-controls button,
+  .iv-root .iv-split-nav button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* SKILLS */
+
+  .iv-root .iv-kinetic {
+    height: auto;
+    min-height: 100%;
+    padding: 0;
+    gap: 18px;
+    grid-template-rows: auto auto auto auto auto;
+    overflow: visible;
+  }
+
+  .iv-root .iv-kinetic .iv-kinetic-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .iv-root .iv-kinetic h2 {
+    font-size: clamp(42px, 12vw, 70px);
+  }
+
+  .iv-root .iv-kinetic-tabs {
+    gap: 8px;
+  }
+
+  .iv-root .iv-kinetic-tabs button {
+    min-height: 44px;
+    font-size: 12px;
+  }
+
+  .iv-root .iv-kinetic .iv-kinetic-stage {
+    height: 330px;
+    min-height: 330px;
+  }
+
+  .iv-root .iv-kinetic .iv-kinetic-machine {
+    width: 76%;
+    height: 95%;
+  }
+
+  .iv-root .iv-kinetic-layer {
+    min-height: 30px;
+  }
+
+  .iv-root .iv-kinetic-layer-label {
+    right: -8%;
+    font-size: 8px;
+  }
+
+  .iv-root .iv-kinetic-layer-icons {
+    gap: 8px;
+  }
+
+  .iv-root .iv-kinetic .iv-tech-logo {
+    width: 23px;
+    height: 23px;
+  }
+
+  .iv-root .iv-engine-belt {
+    overflow-x: auto;
+    mask-image: none;
+    touch-action: pan-x pan-y;
+  }
+
+  .iv-root .iv-engine-track {
+    animation: none;
+  }
+
+  .iv-root .iv-engine-run:nth-child(2) {
+    display: none;
+  }
+
+  .iv-root .iv-engine-run {
+    gap: 16px;
+  }
+
+  .iv-root .iv-kinetic-chip {
+    min-height: 44px;
+  }
+
+  .iv-root .iv-engine-detail {
+    min-width: 0;
+    gap: 10px;
+  }
+
+  .iv-root .iv-engine-detail > div {
+    min-width: 0;
+  }
+
+  .iv-root .iv-engine-detail button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* PROJECTS */
+
+  .iv-root.iv-horizontal .iv-works-spread {
+    overflow-y: auto;
+  }
+
+  .iv-root .iv-live-work {
+    height: auto;
+    min-height: 100%;
+    grid-template-rows: auto auto auto;
+    gap: 16px;
+  }
+
+  .iv-root .iv-live-stage {
+    height: auto;
+    overflow: visible;
+  }
+
+  .iv-root .iv-live-scene {
+    height: auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    gap: 18px;
+  }
+
+  .iv-root .iv-live-visual {
+    grid-column: 1;
+    grid-row: 1;
+    height: 210px;
+    min-height: 0;
+    padding: 10px;
+  }
+
+  .iv-root .iv-live-copy {
+    grid-column: 1;
+    grid-row: 2;
+    height: auto;
+    grid-template-rows: auto auto auto auto auto;
+    gap: 12px;
+  }
+
+  .iv-root .iv-live-expanded,
+  .iv-root .iv-live-no-image {
+    grid-template-rows: auto;
+  }
+
+  .iv-root .iv-live-expanded .iv-live-copy,
+  .iv-root .iv-live-no-image .iv-live-copy {
+    grid-row: 1;
+  }
+
+  .iv-root .iv-project-title-mask h2 {
+    font-size: clamp(30px, 9vw, 48px) !important;
+    line-height: 1.05;
+  }
+
+  .iv-root .iv-project-object {
+    height: 100%;
+    min-height: 0;
+  }
+
+  .iv-root .iv-project-object img {
+    width: 100%;
+    max-height: 180px;
+    object-fit: contain;
+  }
+
+  .iv-root .iv-project-monogram {
+    font-size: clamp(65px, 24vw, 130px);
+  }
+
+  .iv-root .iv-project-reader {
+    min-height: 0;
+    height: auto;
+  }
+
+  .iv-root .iv-project-reader .iv-living-text {
+    grid-template-rows: auto 200px auto;
+  }
+
+  .iv-root .iv-project-reader .iv-living-copy {
+    height: 200px;
+    min-height: 200px;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .iv-root .iv-live-links {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .iv-root .iv-live-links a,
+  .iv-root .iv-live-links button,
+  .iv-root .iv-live-controls button,
+  .iv-root .iv-project-reader-tabs button {
+    min-height: 44px;
+  }
+
+  .iv-root .iv-live-controls button {
+    min-width: 44px;
+  }
+
+  /* EDUCATION */
+
+  .iv-root .iv-edu-gallery {
+    height: auto;
+    min-height: 100%;
+    container-type: inline-size;
+    grid-template-rows: auto auto auto;
+    gap: 18px;
+  }
+
+  .iv-root .iv-eg-stage {
+    grid-template-rows: auto auto;
+    gap: 18px;
+  }
+
+  .iv-root .iv-eg-title {
+    font-size: clamp(32px, 9vw, 48px);
+  }
+
+  .iv-root .iv-eg-grid,
+  .iv-root .iv-eg-grid.is-single {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+    gap: 24px;
+  }
+
+  .iv-root .iv-eg-card {
+    height: auto;
+    max-height: none;
+  }
+
+  .iv-root .iv-eg-photo {
+    height: clamp(160px, 55vw, 260px);
+  }
+
+  .iv-root .iv-eg-photo img {
+    object-fit: contain;
+  }
+
+  .iv-root .iv-eg-details h3 {
+    font-size: 25px;
+  }
+
+  .iv-root .iv-eg-details p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .iv-root .iv-eg-meta {
+    font-size: 10px;
+    flex-wrap: wrap;
+  }
+
+  .iv-root .iv-eg-score {
+    margin-top: 12px;
+  }
+
+  .iv-root .iv-eg-controls button {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* CERTIFICATIONS */
+
+  .iv-root .iv-achievements {
+    height: auto;
+    min-height: 100%;
+    overflow: hidden;
+  }
+
+  .iv-root .iv-achievement-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+    min-height: 0;
+    gap: 20px;
+  }
+
+  .iv-root .iv-achievement-title {
+    font-size: clamp(30px, 9vw, 50px);
+    line-height: 1.05;
+  }
+
+  .iv-root .iv-achievement-copy {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .iv-root .iv-achievement-detail h3 {
+    font-size: 22px;
+  }
+
+  .iv-root .iv-achievement-detail p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .iv-root .iv-achievement-fan {
+    width: 100%;
+    min-height: 250px;
+    max-width: 100%;
+  }
+
+  .iv-root .iv-achievement-card {
+    max-width: 62%;
+  }
+
+  .iv-root .iv-achievement-card-name {
+    font-size: 11px;
+  }
+
+  .iv-root .iv-cert-watermark {
+    display: none;
+  }
+
+  .iv-root .iv-achievements::before {
+    animation: none;
+  }
+
+  /* CONTACT */
+
+  .iv-root .iv-finale {
+    height: auto;
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow: hidden;
+  }
+
+  .iv-root .iv-finale-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    height: auto;
+  }
+
+  .iv-root .iv-finale-copy {
+    min-width: 0;
+  }
+
+  .iv-root .iv-finale-copy h2 {
+    font-size: clamp(38px, 11vw, 64px);
+    line-height: .98;
+  }
+
+  .iv-root .iv-finale-copy p {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .iv-root .iv-finale-actions {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .iv-root .iv-finale-actions a,
+  .iv-root .iv-finale-actions button {
+    min-height: 44px;
+  }
+
+  .iv-root .iv-finale-email {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+
+  .iv-root .iv-finale-visual {
+    min-height: 220px;
+    width: 100%;
+  }
+
+  .iv-root .iv-finale-portal {
+    width: min(65vw, 240px);
+    height: auto;
+    aspect-ratio: 1;
+    margin: 0 auto;
+  }
+
+  .iv-root .iv-finale-footer,
+  .iv-root .iv-finale-social {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .iv-root .iv-finale-social a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* BOTTOM CHAPTER NAVIGATION */
+
+  .iv-root.iv-horizontal .iv-reader {
+    flex-shrink: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 12px;
+    min-height: 0;
+    padding: 8px 5%
+      calc(10px + env(safe-area-inset-bottom));
+  }
+
+  .iv-root.iv-horizontal .iv-reader-label {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 10px;
+    gap: 2px;
+  }
+
+  .iv-root.iv-horizontal .iv-progress {
+    grid-column: 1;
+    grid-row: 2;
+    width: 100%;
+    max-width: none;
+  }
+
+  .iv-root.iv-horizontal .iv-reader-controls {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .iv-root.iv-horizontal .iv-reader-controls button {
+    width: 44px;
+    height: 44px;
+    font-size: 19px;
+  }
+
+  /* TOUCH PERFORMANCE */
+
+  .iv-root .iv-about-ghost,
+  .iv-root .iv-kinetic-watermark,
+  .iv-root .iv-live-watermark,
+  .iv-root .iv-eg-year {
+    animation: none !important;
+  }
+
+  .iv-root .iv-achievement-bg-photo img {
+    animation: none !important;
+    filter: grayscale(1) blur(5px);
+  }
+
+  .iv-root .iv-signature-opening h2 {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* SMALL PHONES */
+
+@media (max-width: 380px) {
+
+  .iv-root.iv-horizontal .iv-cover {
+    flex-basis: 390px;
+    min-height: 390px;
+  }
+
+  .iv-root .iv-kinetic .iv-kinetic-stage {
+    height: 290px;
+    min-height: 290px;
+  }
+
+  .iv-root .iv-kinetic-layer-icons {
+    gap: 5px;
+  }
+
+  .iv-root .iv-kinetic-layer-label {
+    font-size: 7px;
+  }
+
+  .iv-root .iv-live-visual {
+    height: 180px;
+  }
+
+  .iv-root .iv-spotlight {
+    padding: 14px;
+  }
+
+  .iv-root .iv-finale-copy h2 {
+    font-size: 36px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .iv-root *,
+  .iv-root *::before,
+  .iv-root *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media (max-width: 760px) {
+
+  .iv-root .iv-live-scene {
+    position: relative !important;
+    isolation: isolate;
+  }
+
+  .iv-root .iv-live-watermark,
+  .iv-root .iv-live-visual,
+  .iv-root .iv-project-object {
+    pointer-events: none !important;
+  }
+
+  .iv-root .iv-live-copy {
+    position: relative !important;
+    z-index: 10 !important;
+    min-width: 0;
+    pointer-events: auto !important;
+  }
+
+  .iv-root .iv-live-links,
+  .iv-root .iv-project-reader-tabs {
+    position: relative !important;
+    z-index: 20 !important;
+    pointer-events: auto !important;
+  }
+
+  .iv-root .iv-live-links button,
+  .iv-root .iv-project-reader-tabs button {
+    pointer-events: auto !important;
+    touch-action: manipulation;
+    cursor: pointer;
+    min-height: 44px;
+  }
+
+  .iv-root .iv-live-scene.iv-live-expanded {
+    display: flex !important;
+    flex-direction: column !important;
+    height: auto !important;
+    min-height: 100%;
+    overflow: visible !important;
+  }
+
+  .iv-root .iv-live-expanded .iv-live-copy {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  .iv-root .iv-project-title-mask h2 {
+    font-size: clamp(28px, 8vw, 42px) !important;
+    line-height: 1.1 !important;
+    letter-spacing: -0.025em !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    text-shadow: none !important;
+  }
+
+  .iv-root .iv-project-title-mask {
+    height: auto !important;
+    overflow: hidden;
+  }
+}
+@media (max-width: 760px) {
+
+  .iv-root .iv-kinetic-stage {
+    position: relative;
+    min-height: 370px !important;
+    overflow: hidden !important;
+    margin-bottom: 20px !important;
+  }
+
+  .iv-root .iv-kinetic-machine {
+    max-width: 85% !important;
+    max-height: 90% !important;
+  }
+
+  .iv-root .iv-kinetic-belt {
+    position: relative;
+    overflow-x: auto !important;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .iv-root .iv-kinetic-belt::-webkit-scrollbar {
+    display: none;
+  }
+
+  .iv-root .iv-kinetic {
+    row-gap: 16px !important;
+    padding-bottom: 24px;
+  }
+}

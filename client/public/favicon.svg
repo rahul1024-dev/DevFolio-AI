@@ -1,0 +1,22 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 100 100"
+>
+  <rect
+    width="100"
+    height="100"
+    rx="22"
+    fill="#0a0a0a"
+  />
+
+  <path
+    d="M20 15H48L80 47L48 85H20V15ZM32 29V71H42L63 47L42 29Z"
+    fill="#ffffff"
+    fill-rule="evenodd"
+  />
+
+  <path
+    d="M49 15H82V27H61Z"
+    fill="#aaaaaa"
+  />
+</svg>

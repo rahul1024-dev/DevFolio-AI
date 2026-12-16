@@ -1,0 +1,453 @@
+
+/* =========================================================
+   DevFolio-AI | MODERN TIMELINE RESUME
+   File: ModernTimeline.css
+========================================================= */
+
+/* =========================================================
+   MAIN RESUME
+========================================================= */
+
+.mt-resume {
+  --rd-primary: #17365d;
+  --rd-accent: #2878bc;
+  --rd-text: #263449;
+  --rd-muted: #64748b;
+  --rd-border: #d9e5ef;
+
+  width: 100%;
+  min-height: 1123px;
+
+  padding: 48px 55px 55px;
+
+  background: #ffffff;
+  color: var(--rd-text);
+
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.mt-header {
+  position: relative;
+
+  margin-bottom: 28px;
+  padding: 0 0 22px;
+
+  border-bottom: 1px solid #d9e5ef;
+}
+
+.mt-header-accent {
+  width: 62px;
+  height: 5px;
+
+  margin-bottom: 19px;
+
+  border-radius: 3px;
+
+  background: #2878bc;
+}
+
+.mt-name {
+  margin: 0;
+
+  color: #17365d;
+
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.15;
+
+  letter-spacing: -0.9px;
+}
+
+.mt-job-title {
+  margin: 8px 0 14px;
+
+  color: #2878bc;
+
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+
+  letter-spacing: 0.5px;
+}
+
+/* =========================================================
+   CONTACT INFORMATION
+========================================================= */
+
+.mt-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+
+  gap: 7px 16px;
+
+  color: #52657b;
+
+  font-size: 10.5px;
+  line-height: 1.6;
+}
+
+.mt-contact-item {
+  position: relative;
+  overflow-wrap: anywhere;
+}
+
+.mt-contact-item:not(:last-child)::after {
+  content: "";
+
+  position: absolute;
+  top: 6px;
+  right: -9px;
+
+  width: 3px;
+  height: 3px;
+
+  border-radius: 50%;
+
+  background: #2878bc;
+}
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.mt-content {
+  width: 100%;
+  min-width: 0;
+}
+
+.mt-section {
+  margin-bottom: 25px;
+}
+
+.mt-section:last-child {
+  margin-bottom: 0;
+}
+
+.mt-section-title {
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+
+  margin: 0 0 16px;
+
+  color: #17365d;
+
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.3;
+
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.mt-section-title::after {
+  content: "";
+
+  flex: 1;
+  height: 1px;
+
+  background: #cbdce9;
+}
+
+/* =========================================================
+   SUMMARY
+========================================================= */
+
+.mt-summary {
+  margin: 0;
+
+  color: #334155;
+
+  font-size: 12.5px;
+  line-height: 1.75;
+
+  white-space: pre-line;
+}
+
+/* =========================================================
+   VERTICAL TIMELINE
+========================================================= */
+
+.mt-timeline {
+  position: relative;
+
+  margin-left: 8px;
+  padding-left: 24px;
+
+  border-left: 2px solid #b9d4e8;
+}
+
+.mt-timeline-item {
+  position: relative;
+
+  margin-bottom: 22px;
+
+  break-inside: avoid;
+}
+
+.mt-timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.mt-timeline-dot {
+  position: absolute;
+
+  top: 4px;
+  left: -32px;
+
+  width: 14px;
+  height: 14px;
+
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+
+  background: #2878bc;
+
+  box-shadow: 0 0 0 2px #2878bc;
+}
+
+.mt-timeline-content {
+  min-width: 0;
+}
+
+.mt-timeline-date {
+  display: inline-block;
+
+  margin: 0 0 6px;
+  padding: 4px 9px;
+
+  border-radius: 3px;
+
+  background: #eaf3fb;
+  color: #236ca8;
+
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* =========================================================
+   ENTRY DETAILS
+========================================================= */
+
+.mt-entry-title {
+  margin: 0;
+
+  color: #17365d;
+
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.mt-entry-company {
+  margin: 4px 0 0;
+
+  color: #2878bc;
+
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.mt-entry-location {
+  margin: 3px 0 0;
+
+  color: #64748b;
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.mt-entry-description {
+  margin: 6px 0 0;
+
+  color: #334155;
+
+  font-size: 12px;
+  line-height: 1.65;
+
+  white-space: pre-line;
+}
+
+/* =========================================================
+   BULLET POINTS
+========================================================= */
+
+.mt-bullets {
+  margin: 9px 0 0;
+  padding-left: 19px;
+
+  list-style-type: disc;
+}
+
+.mt-bullets li {
+  margin-bottom: 5px;
+  padding-left: 3px;
+
+  color: #334155;
+
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.mt-bullets li:last-child {
+  margin-bottom: 0;
+}
+
+.mt-bullets li::marker {
+  color: #2878bc;
+}
+
+/* =========================================================
+   PROJECTS
+========================================================= */
+
+.mt-projects {
+  display: flex;
+  flex-direction: column;
+
+  gap: 17px;
+}
+
+.mt-project {
+  padding-left: 13px;
+
+  border-left: 3px solid #2878bc;
+
+  break-inside: avoid;
+}
+
+.mt-project-tech {
+  margin: 4px 0 0;
+
+  color: #2878bc;
+
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   SKILLS
+========================================================= */
+
+.mt-skills {
+  display: flex;
+  flex-direction: column;
+
+  gap: 14px;
+}
+
+.mt-skill-group {
+  min-width: 0;
+}
+
+.mt-skill-heading {
+  margin: 0 0 8px;
+
+  color: #17365d;
+
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.mt-skill-list {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 7px;
+}
+
+.mt-skill-tag {
+  display: inline-flex;
+  align-items: center;
+
+  max-width: 100%;
+
+  padding: 6px 10px;
+
+  border: 1px solid #c9dfee;
+  border-radius: 4px;
+
+  background: #edf5fb;
+  color: #245e90;
+
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.4;
+
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   CERTIFICATIONS
+========================================================= */
+
+.mt-certifications {
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+}
+
+.mt-certification {
+  padding-left: 12px;
+
+  border-left: 2px solid #b9d4e8;
+
+  break-inside: avoid;
+}
+
+/* =========================================================
+   ACHIEVEMENTS
+========================================================= */
+
+.mt-achievements {
+  margin-top: 0;
+}
+
+.mt-achievements li {
+  margin-bottom: 8px;
+}
+
+/* =========================================================
+   PRINT / PDF
+========================================================= */
+
+@media print {
+  .mt-resume {
+    width: 210mm;
+    min-height: 297mm;
+
+    margin: 0;
+    padding: 14mm 15mm;
+
+    background: #ffffff;
+
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .mt-timeline-item,
+  .mt-project,
+  .mt-certification {
+    break-inside: avoid;
+  }
+
+  .mt-section-title {
+    break-after: avoid;
+  }
+
+  .mt-bullets li {
+    break-inside: avoid;
+  }
+}

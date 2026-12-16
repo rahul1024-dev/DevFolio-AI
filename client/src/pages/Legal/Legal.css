@@ -1,0 +1,844 @@
+/* =====================================================
+   DEVFOLIO-AI — OFFICIAL LEGAL CENTER
+   Premium monochrome design system
+===================================================== */
+
+.df-legal-page,
+.df-legal-page *,
+.df-legal-page *::before,
+.df-legal-page *::after {
+  box-sizing: border-box;
+}
+
+.df-legal-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  background: #090909;
+  color: #f5f5f5;
+  font-family: inherit;
+}
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.df-legal-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid #292929;
+  background: rgba(10, 10, 10, 0.94);
+  backdrop-filter: blur(18px);
+}
+
+.df-legal-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: 1320px;
+  min-height: 78px;
+  margin: 0 auto;
+  padding: 14px 40px;
+}
+
+.df-legal-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.df-legal-brand-mark {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #383838;
+  border-radius: 11px;
+  background: #191919;
+}
+
+.df-legal-brand-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.df-legal-brand-copy strong {
+  color: #fff;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+  line-height: 1;
+}
+
+.df-legal-brand-copy small {
+  color: #999;
+  font-size: 8px;
+  font-weight: 650;
+  letter-spacing: 1.5px;
+}
+
+.df-legal-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 15px;
+  border: 1px solid #333;
+  border-radius: 8px;
+  background: #151515;
+  color: #ccc;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    color 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.df-legal-home:hover {
+  color: #fff;
+  background: #222;
+  border-color: #555;
+}
+
+/* =====================================================
+   LEGAL HERO
+===================================================== */
+
+.df-legal-hero {
+  border-bottom: 1px solid #292929;
+  background: #0d0d0d;
+}
+
+.df-legal-hero-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 52px 40px 48px;
+}
+
+.df-legal-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 30px;
+  color: #999;
+  font-size: 11px;
+}
+
+.df-legal-breadcrumb a {
+  color: #aaa;
+  text-decoration: none;
+}
+
+.df-legal-breadcrumb a:hover {
+  color: #fff;
+}
+
+.df-legal-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 17px;
+  color: #aaa;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.df-legal-eyebrow svg {
+  font-size: 15px;
+}
+
+.df-legal-hero h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(36px, 5vw, 58px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -2.5px;
+}
+
+.df-legal-hero h1 span {
+  color: #777;
+}
+
+.df-legal-hero-inner > p {
+  max-width: 690px;
+  margin: 18px 0 0;
+  color: #aaa;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.df-legal-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 25px;
+  color: #999;
+  font-size: 11px;
+}
+
+.df-legal-release {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border: 1px solid #343434;
+  border-radius: 6px;
+  background: #171717;
+  color: #ccc;
+  font-size: 10px;
+}
+
+.df-legal-release-dot {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4ade80;
+}
+
+/* =====================================================
+   LEGAL WORKSPACE
+===================================================== */
+
+.df-legal-workspace {
+  display: grid;
+  grid-template-columns: 255px minmax(0, 1fr);
+  align-items: start;
+  gap: 50px;
+  max-width: 1320px;
+  min-height: 60vh;
+  margin: 0 auto;
+  padding: 45px 40px 65px;
+}
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+.df-legal-sidebar {
+  position: sticky;
+  top: 110px;
+  max-height: calc(100vh - 140px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #333 transparent;
+}
+
+.df-legal-sidebar-label {
+  margin: 0 0 15px;
+  color: #999;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1.2px;
+}
+
+.df-legal-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.df-legal-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 43px;
+  padding: 11px 13px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: #aaa;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.df-legal-nav-link svg {
+  flex-shrink: 0;
+  font-size: 16px;
+}
+
+.df-legal-nav-link:hover {
+  color: #fff;
+  background: #171717;
+}
+
+.df-legal-nav-link.active {
+  color: #fff;
+  background: #222;
+  border-color: #383838;
+  font-weight: 650;
+}
+
+/* =====================================================
+   TABLE OF CONTENTS
+===================================================== */
+
+.df-legal-contents {
+  margin-top: 27px;
+  padding-top: 25px;
+  border-top: 1px solid #292929;
+}
+
+.df-legal-section-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.df-legal-section-nav button {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 5px;
+  border: 0;
+  background: transparent;
+  color: #aaa;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.df-legal-section-nav button span {
+  flex-shrink: 0;
+  color: #777;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.df-legal-section-nav button:hover {
+  color: #fff;
+}
+
+/* =====================================================
+   SUPPORT CARD
+===================================================== */
+
+.df-legal-support {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 28px;
+  padding: 18px;
+  border: 1px solid #303030;
+  border-radius: 11px;
+  background: #141414;
+}
+
+.df-legal-support-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #383838;
+  border-radius: 8px;
+  background: #222;
+  color: #ddd;
+  font-size: 16px;
+}
+
+.df-legal-support strong {
+  color: #eee;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.df-legal-support p {
+  margin: 0;
+  color: #999;
+  font-size: 11px;
+  line-height: 1.75;
+}
+
+.df-legal-support a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.df-legal-support a:hover {
+  text-decoration: underline;
+}
+
+/* =====================================================
+   MAIN LEGAL DOCUMENT
+===================================================== */
+
+.df-legal-document {
+  min-width: 0;
+  padding: 36px 40px;
+  border: 1px solid #292929;
+  border-radius: 14px;
+  background: #101010;
+  overflow-wrap: anywhere;
+}
+
+.df-legal-section {
+  padding: 28px 0;
+  border-bottom: 1px solid #292929;
+  scroll-margin-top: 110px;
+}
+
+.df-legal-section:first-child {
+  padding-top: 0;
+}
+
+.df-legal-section:last-of-type {
+  border-bottom: 0;
+}
+
+.df-legal-section-number {
+  display: block;
+  margin-bottom: 12px;
+  color: #999;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.df-legal-document h2 {
+  margin: 0 0 16px;
+  color: #f5f5f5;
+  font-size: clamp(20px, 2vw, 25px);
+  font-weight: 750;
+  line-height: 1.35;
+  letter-spacing: -0.6px;
+}
+
+.df-legal-document h3 {
+  margin: 22px 0 12px;
+  color: #e5e5e5;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.df-legal-document p {
+  margin: 0 0 14px;
+  color: #b0b0b0;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.df-legal-document p:last-child {
+  margin-bottom: 0;
+}
+
+.df-legal-document strong {
+  color: #eee;
+  font-weight: 650;
+}
+
+.df-legal-document ul,
+.df-legal-document ol {
+  margin: 12px 0 18px;
+  padding-left: 23px;
+  color: #b0b0b0;
+}
+
+.df-legal-document li {
+  margin-bottom: 10px;
+  padding-left: 4px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.df-legal-document li::marker {
+  color: #888;
+}
+
+.df-legal-document a {
+  color: #eee;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.df-legal-document a:hover {
+  color: #fff;
+}
+
+/* =====================================================
+   INFORMATION PANEL
+===================================================== */
+
+.df-legal-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin: 20px 0;
+  padding: 18px;
+  border: 1px solid #383838;
+  border-radius: 9px;
+  background: #191919;
+}
+
+.df-legal-notice > svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: #ddd;
+  font-size: 18px;
+}
+
+.df-legal-notice strong {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 13px;
+}
+
+.df-legal-notice p {
+  margin: 0;
+  color: #aaa;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* =====================================================
+   LEGAL ACTION BUTTON
+===================================================== */
+
+.df-legal-document .df-legal-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 10px;
+  padding: 12px 19px;
+  border: 1px solid #fff;
+  border-radius: 8px;
+  background: #fff;
+  color: #111;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 750;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.df-legal-document .df-legal-action:hover {
+  background: #ddd;
+  color: #111;
+}
+
+/* =====================================================
+   DOCUMENT END
+===================================================== */
+
+.df-legal-document-end {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 30px;
+  padding: 20px;
+  border: 1px solid #303030;
+  border-radius: 10px;
+  background: #171717;
+}
+
+.df-legal-document-end > svg {
+  flex-shrink: 0;
+  color: #ccc;
+  font-size: 25px;
+}
+
+.df-legal-document-end strong {
+  display: block;
+  margin-bottom: 5px;
+  color: #eee;
+  font-size: 13px;
+}
+
+.df-legal-document-end p {
+  margin: 0;
+  color: #999;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* =====================================================
+   LEGAL FOOTER
+===================================================== */
+
+.df-legal-footer {
+  border-top: 1px solid #292929;
+  background: #0c0c0c;
+}
+
+.df-legal-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 22px;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 25px 40px;
+}
+
+.df-legal-footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #999;
+  font-size: 10px;
+}
+
+.df-legal-footer-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.df-legal-footer-links a {
+  color: #aaa;
+  font-size: 11px;
+  text-decoration: none;
+}
+
+.df-legal-footer-links a:hover {
+  color: #fff;
+}
+
+.df-legal-back-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #aaa;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.df-legal-back-top:hover {
+  color: #fff;
+}
+
+/* =====================================================
+   ACCESSIBILITY
+===================================================== */
+
+.df-legal-page a:focus-visible,
+.df-legal-page button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 1000px) {
+  .df-legal-workspace {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 25px;
+    padding: 32px 25px 45px;
+  }
+
+  .df-legal-header-inner,
+  .df-legal-hero-inner,
+  .df-legal-footer-inner {
+    padding-left: 25px;
+    padding-right: 25px;
+  }
+
+  .df-legal-document {
+    padding: 28px;
+  }
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 700px) {
+  .df-legal-header-inner {
+    min-height: 68px;
+    padding: 12px 18px;
+    gap: 12px;
+  }
+
+  .df-legal-brand-mark {
+    width: 38px;
+    height: 38px;
+  }
+
+  .df-legal-brand-mark img {
+    max-width: 31px;
+    max-height: 31px;
+  }
+
+  .df-legal-brand-copy strong {
+    font-size: 18px;
+  }
+
+  .df-legal-brand-copy small {
+    font-size: 7px;
+  }
+
+  .df-legal-home {
+    padding: 9px 10px;
+    font-size: 10px;
+    gap: 5px;
+  }
+
+  .df-legal-hero-inner {
+    padding: 32px 20px;
+  }
+
+  .df-legal-breadcrumb {
+    margin-bottom: 23px;
+  }
+
+  .df-legal-eyebrow {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .df-legal-hero h1 {
+    font-size: 36px;
+    letter-spacing: -1.5px;
+  }
+
+  .df-legal-hero-inner > p {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .df-legal-meta {
+    gap: 12px;
+  }
+
+  .df-legal-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 25px;
+    padding: 25px 18px 35px;
+  }
+
+  .df-legal-sidebar {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .df-legal-navigation {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .df-legal-nav-link {
+    min-height: 44px;
+    padding: 10px;
+    gap: 8px;
+    border-color: #292929;
+    font-size: 11px;
+  }
+
+  .df-legal-nav-link svg {
+    font-size: 14px;
+  }
+
+  .df-legal-contents {
+    display: none;
+  }
+
+  .df-legal-support {
+    display: none;
+  }
+
+  .df-legal-document {
+    padding: 24px 20px;
+    border-radius: 11px;
+  }
+
+  .df-legal-section {
+    padding: 24px 0;
+    scroll-margin-top: 90px;
+  }
+
+  .df-legal-document h2 {
+    font-size: 21px;
+  }
+
+  .df-legal-document p,
+  .df-legal-document li {
+    font-size: 13px;
+  }
+
+  .df-legal-footer-inner {
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    padding: 25px 18px;
+    text-align: center;
+  }
+
+  .df-legal-footer-links {
+    justify-content: center;
+    gap: 13px;
+  }
+}
+
+@media (max-width: 360px) {
+  .df-legal-header-inner {
+    padding: 10px 12px;
+  }
+
+  .df-legal-brand {
+    gap: 7px;
+  }
+
+  .df-legal-brand-copy strong {
+    font-size: 16px;
+  }
+
+  .df-legal-home {
+    padding: 8px;
+  }
+
+  .df-legal-document {
+    padding: 20px 16px;
+  }
+}
+
+/* =====================================================
+   REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .df-legal-page *,
+  .df-legal-page *::before,
+  .df-legal-page *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,444 @@
+
+/* =========================================================
+   DevFolio-AI | ELEGANT MINIMAL RESUME
+   File: ElegantMinimal.css
+========================================================= */
+
+/* =========================================================
+   MAIN RESUME
+========================================================= */
+
+.em-resume {
+  --rd-primary: #273c35;
+  --rd-accent: #789583;
+  --rd-text: #303a35;
+  --rd-muted: #6c7971;
+  --rd-border: #dce5de;
+
+  width: 100%;
+  min-height: 1123px;
+
+  padding: 54px 60px 58px;
+
+  background: #ffffff;
+  color: var(--rd-text);
+
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12.5px;
+  line-height: 1.65;
+
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.em-header {
+  margin-bottom: 34px;
+}
+
+.em-header-main {
+  margin-bottom: 17px;
+}
+
+.em-name {
+  margin: 0;
+
+  color: #273c35;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 38px;
+  font-weight: 500;
+  line-height: 1.2;
+
+  letter-spacing: -0.6px;
+}
+
+.em-job-title {
+  margin: 9px 0 0;
+
+  color: #789583;
+
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+}
+
+/* =========================================================
+   CONTACT INFORMATION
+========================================================= */
+
+.em-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+
+  gap: 7px 17px;
+
+  color: #65756b;
+
+  font-size: 10.5px;
+  line-height: 1.65;
+}
+
+.em-contact-item {
+  position: relative;
+
+  overflow-wrap: anywhere;
+}
+
+.em-contact-item:not(:last-child)::after {
+  content: "";
+
+  position: absolute;
+
+  top: 7px;
+  right: -10px;
+
+  width: 3px;
+  height: 3px;
+
+  border-radius: 50%;
+
+  background: #789583;
+}
+
+.em-header-rule {
+  width: 100%;
+  height: 1px;
+
+  margin-top: 23px;
+
+  background: #c9d7cd;
+}
+
+/* =========================================================
+   SECTIONS
+========================================================= */
+
+.em-section {
+  margin-bottom: 28px;
+}
+
+.em-section:last-child {
+  margin-bottom: 0;
+}
+
+.em-section-title {
+  display: flex;
+  align-items: center;
+
+  gap: 13px;
+
+  margin: 0 0 15px;
+
+  color: #405b4c;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+
+  letter-spacing: 0.3px;
+}
+
+.em-section-title::after {
+  content: "";
+
+  flex: 1;
+  height: 1px;
+
+  background: #dce5de;
+}
+
+/* =========================================================
+   PROFESSIONAL SUMMARY
+========================================================= */
+
+.em-summary {
+  margin: 0;
+
+  color: #455149;
+
+  font-size: 12.5px;
+  line-height: 1.85;
+
+  white-space: pre-line;
+}
+
+/* =========================================================
+   EXPERIENCE / PROJECT ENTRIES
+========================================================= */
+
+.em-entry {
+  margin-bottom: 20px;
+
+  break-inside: avoid;
+}
+
+.em-entry:last-child {
+  margin-bottom: 0;
+}
+
+.em-entry-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  gap: 16px;
+}
+
+.em-entry-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.em-entry-title {
+  margin: 0;
+
+  color: #273c35;
+
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.em-entry-subtitle {
+  margin: 4px 0 0;
+
+  color: #789583;
+
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.em-entry-date {
+  flex: none;
+
+  max-width: 175px;
+
+  color: #78877d;
+
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.5;
+
+  text-align: right;
+}
+
+.em-entry-location {
+  margin: 4px 0 0;
+
+  color: #78877d;
+
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+.em-entry-description {
+  margin: 7px 0 0;
+
+  color: #455149;
+
+  font-size: 12px;
+  line-height: 1.75;
+
+  white-space: pre-line;
+}
+
+/* =========================================================
+   BULLET POINTS
+========================================================= */
+
+.em-bullets {
+  margin: 10px 0 0;
+  padding-left: 18px;
+
+  list-style-type: disc;
+}
+
+.em-bullets li {
+  margin-bottom: 6px;
+  padding-left: 3px;
+
+  color: #455149;
+
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.em-bullets li:last-child {
+  margin-bottom: 0;
+}
+
+.em-bullets li::marker {
+  color: #789583;
+}
+
+/* =========================================================
+   EDUCATION TIMELINE
+========================================================= */
+
+.em-education-timeline {
+  position: relative;
+
+  margin-left: 7px;
+  padding-left: 25px;
+
+  border-left: 1.5px solid #b9cbbd;
+}
+
+.em-education-item {
+  position: relative;
+
+  margin-bottom: 21px;
+
+  break-inside: avoid;
+}
+
+.em-education-item:last-child {
+  margin-bottom: 0;
+}
+
+.em-timeline-dot {
+  position: absolute;
+
+  top: 6px;
+  left: -32px;
+
+  width: 12px;
+  height: 12px;
+
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+
+  background: #789583;
+
+  box-shadow: 0 0 0 1.5px #789583;
+}
+
+.em-education-content {
+  min-width: 0;
+}
+
+.em-education-date {
+  margin: 0 0 6px;
+
+  color: #789583;
+
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   PROJECT TECHNOLOGIES
+========================================================= */
+
+.em-project-tech {
+  margin: 5px 0 0;
+
+  color: #789583;
+
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   SKILLS
+========================================================= */
+
+.em-skills {
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+}
+
+.em-skill-row {
+  display: grid;
+
+  grid-template-columns: 105px minmax(0, 1fr);
+
+  gap: 14px;
+  align-items: start;
+}
+
+.em-skill-label {
+  margin: 0;
+
+  color: #405b4c;
+
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+.em-skill-values {
+  margin: 0;
+
+  color: #455149;
+
+  font-size: 11.5px;
+  line-height: 1.7;
+
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   CERTIFICATIONS
+========================================================= */
+
+.em-compact {
+  margin-bottom: 12px;
+}
+
+.em-compact .em-entry-title {
+  font-size: 12.5px;
+}
+
+.em-compact .em-entry-description {
+  margin-top: 3px;
+
+  color: #78877d;
+
+  font-size: 11px;
+}
+
+/* =========================================================
+   PRINT / PDF
+========================================================= */
+
+@media print {
+  .em-resume {
+    width: 210mm;
+    min-height: 297mm;
+
+    margin: 0;
+    padding: 14mm 16mm;
+
+    background: #ffffff;
+
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .em-entry,
+  .em-education-item {
+    break-inside: avoid;
+  }
+
+  .em-section-title {
+    break-after: avoid;
+  }
+
+  .em-bullets li {
+    break-inside: avoid;
+  }
+}

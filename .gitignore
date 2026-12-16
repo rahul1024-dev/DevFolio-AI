@@ -1,4 +1,40 @@
+# Dependencies
 node_modules/
+
+# Environment variables and secrets
 .env
+.env.*
+!.env.example
+
+# Production builds
 dist/
 build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Backup files
+*.bak
+*.backup
+/authController-copy.txt
+/client/src/components/PortfolioStudio/AboutEditor.zip
+
+# Local API testing
+/.postman/
+/postman/
+/server/testProvider.js
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+
+# Test coverage
+coverage/
+
+# Hosting configuration
+.vercel/

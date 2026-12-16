@@ -1,0 +1,54 @@
+/* DEVFOLIO-AI — RESUME STUDIO | BLACK AND WHITE */
+.rp-fit-page,.rp-fit-page *{box-sizing:border-box}
+.rp-fit-page{width:100%;height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden;background:#090909;color:#fff;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.rp-fit-page button{font-family:inherit;cursor:pointer}
+.rp-fit-page button:disabled{opacity:.55;cursor:not-allowed}
+.rp-studio-top{flex:0 0 auto;min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:15px 28px;background:#101010;border-bottom:1px solid #303030}
+.rp-studio-heading{min-width:0}
+.rp-studio-kicker{font-size:10px;font-weight:800;letter-spacing:1.7px;color:#a3a3a3}
+.rp-studio-heading h1{margin:3px 0 4px;color:#fff;font-size:26px;font-weight:800;line-height:1.15;letter-spacing:-.6px}
+.rp-studio-heading p{margin:0;color:#a3a3a3;font-size:12px;line-height:1.4}
+.rp-header-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.rp-header-actions button{min-height:40px;padding:9px 16px;border-radius:9px;font-size:12px;font-weight:750;white-space:nowrap}
+.rp-studio-back{background:#242424;border:1px solid #484848;color:#fff}
+.rp-studio-back:hover{background:#333}
+.rp-studio-download{background:#fff;border:1px solid #fff;color:#090909}
+.rp-studio-download:hover:not(:disabled){background:#e5e5e5}
+.rp-notice{flex:none;padding:10px 28px;background:#262626;color:#fff;border-bottom:1px solid #525252;font-size:13px}
+.rp-studio-body{flex:1 1 0;min-height:0;display:grid;grid-template-columns:minmax(230px,25%) minmax(0,75%);overflow:hidden}
+.rp-studio-tools{min-width:0;min-height:0;overflow-y:auto;padding:22px 15px;background:#141414;border-right:1px solid #333;scrollbar-width:thin;scrollbar-color:#555 #141414}
+.rp-studio-tools-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 18px}
+.rp-studio-tools-heading strong{font-size:15px;color:#fff}
+.rp-studio-tools-heading span{font-size:11px;color:#a3a3a3;white-space:nowrap}
+.rp-studio-themes{display:flex;flex-direction:column;gap:9px}
+.rp-studio-theme{width:100%;min-width:0;min-height:66px;display:flex;align-items:center;gap:13px;padding:10px 12px;background:#202020;border:1px solid #3d3d3d;border-radius:10px;color:#e5e5e5;text-align:left;transition:background .18s,border-color .18s}
+.rp-studio-theme:hover:not(:disabled){background:#303030;border-color:#777}
+.rp-studio-theme.is-active{background:#343434;border-color:#fff;box-shadow:inset 0 0 0 1px #fff;color:#fff}
+.rp-theme-mini{flex:0 0 34px;width:34px;height:45px;display:flex;flex-direction:column;gap:4px;padding:8px 5px;background:#f5f5f5;border:1px solid #d4d4d4;border-radius:3px}
+.rp-theme-mini i{display:block;height:3px;width:100%;background:#bdbdbd;border-radius:1px}
+.rp-theme-mini i:first-child{height:5px;background:#555}
+.rp-theme-mini i:last-child{width:70%}
+.rp-theme-name{flex:1;min-width:0;font-size:12px;font-weight:700;line-height:1.35}
+.rp-theme-check{flex:none;font-size:17px;font-weight:800;color:#fff}
+.rp-sidebar-hint{margin:20px 4px 0;color:#a3a3a3;font-size:11px;line-height:1.6}
+.rp-studio{min-width:0;min-height:0;display:flex;flex-direction:column;background:#0e0e0e;overflow:hidden}
+.rp-zoom-bar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 22px;background:#191919;border-bottom:1px solid #343434}
+.rp-zoom-bar>span{color:#ddd;font-size:12px;font-weight:700}
+.rp-zoom-actions{display:flex;align-items:center;gap:8px}
+.rp-zoom-actions button{min-height:34px;padding:7px 11px;background:#262626;border:1px solid #505050;border-radius:7px;color:#fff;font-size:12px;font-weight:700}
+.rp-zoom-actions button:hover{background:#404040}
+.rp-zoom-actions strong{min-width:40px;color:#fff;text-align:center;font-size:12px}
+.rp-fit-page .rp-preview-scroll{flex:1 1 0;min-width:0;min-height:0;display:flex;overflow:hidden;background:#242424}
+.rp-fit-page .rp-preview-viewport{flex:1;min-width:0;min-height:0;overflow:auto;padding:24px 20px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#737373 #242424}
+.rp-fit-page .rp-preview-stage{position:relative;flex:none;margin:0 auto 28px;box-shadow:0 12px 32px rgba(0,0,0,.5)}
+.rp-fit-page .rp-resume-document{position:absolute;top:0;left:0;width:794px;min-width:794px;min-height:1123px;margin:0;transform-origin:top left;background:#fff;color:#111}
+.rp-resume-document>*{width:100%;max-width:100%;min-height:1123px;margin:0}
+.rp-resume-document img{max-width:100%}
+.rp-fit-page button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.rp-empty-state{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;background:#090909;color:#fff;text-align:center}
+.rp-empty-state h2{margin:0;font-size:22px}
+.rp-empty-state button{padding:12px 18px;background:#fff;border:0;border-radius:8px;color:#111;font-weight:700;cursor:pointer}
+@media(max-width:900px){.rp-studio-body{grid-template-columns:minmax(200px,30%) minmax(0,70%)}.rp-studio-top{padding:12px 16px}.rp-studio-tools{padding:16px 10px}.rp-fit-page .rp-preview-viewport{padding:16px 12px}}
+@media(max-width:650px){.rp-fit-page{height:100dvh}.rp-studio-top{min-height:0;flex-wrap:wrap;gap:10px;padding:12px}.rp-studio-heading h1{font-size:21px}.rp-studio-heading p{font-size:11px}.rp-header-actions{width:100%}.rp-header-actions button{flex:1;padding:8px}.rp-studio-body{display:flex;flex-direction:column}.rp-studio-tools{flex:0 0 auto;max-height:170px;overflow-y:auto;border-right:0;border-bottom:1px solid #333;padding:10px 12px}.rp-studio-tools-heading{margin-bottom:8px}.rp-studio-themes{display:flex;flex-direction:row;overflow-x:auto;gap:8px;padding-bottom:6px}.rp-studio-theme{flex:0 0 155px;min-height:54px;padding:7px}.rp-theme-mini{flex-basis:25px;width:25px;height:34px;padding:5px 4px;gap:3px}.rp-theme-name{font-size:10px}.rp-sidebar-hint{display:none}.rp-studio{flex:1 1 0}.rp-zoom-bar{padding:8px 10px}.rp-zoom-actions{gap:5px}.rp-zoom-actions button{padding:6px 8px}.rp-fit-page .rp-preview-viewport{padding:12px}}
+@media(prefers-reduced-motion:reduce){.rp-studio-theme{transition:none}}
+

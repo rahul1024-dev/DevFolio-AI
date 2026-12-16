@@ -1,0 +1,281 @@
+/* ==========================================
+   PUBLIC PORTFOLIO — LOADING & ERROR
+========================================== */
+
+.pp-state {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: #0b0b0b;
+  color: #ffffff;
+  padding: 24px;
+  box-sizing: border-box;
+  font-family: system-ui, sans-serif;
+  text-align: center;
+}
+
+.pp-state-card {
+  width: min(100%, 520px);
+  padding: 40px 24px;
+  box-sizing: border-box;
+}
+
+.pp-kicker {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: #aaaaaa;
+}
+
+.pp-state-card h1 {
+  font-size: clamp(30px, 5vw, 48px);
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+  margin: 20px 0;
+}
+
+.pp-state-card p {
+  color: #aaaaaa;
+  line-height: 1.65;
+}
+
+/* ==========================================
+   LOADING ANIMATION
+========================================== */
+
+.pp-spinner {
+  width: 42px;
+  height: 42px;
+  border: 2px solid #333333;
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  margin: 0 auto 32px;
+  animation: pp-spin 0.8s linear infinite;
+}
+
+@keyframes pp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================
+   ACTION BUTTONS
+========================================== */
+
+.pp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.pp-actions a,
+.pp-actions button,
+.pp-share button {
+  background: #ffffff;
+  color: #111111;
+  border: 1px solid #dddddd;
+  border-radius: 10px;
+  padding: 12px 20px;
+  font: 600 14px system-ui, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* ==========================================
+   SHARE PORTFOLIO
+========================================== */
+
+.pp-share {
+  position: fixed;
+  z-index: 1000;
+  right: 16px;
+  bottom: max(16px, env(safe-area-inset-bottom));
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  max-width: calc(100vw - 32px);
+
+  font: 13px system-ui, sans-serif;
+}
+
+.pp-share span:not(:empty) {
+  background: #111111;
+  color: #ffffff;
+  padding: 8px;
+  border-radius: 8px;
+}
+
+.pp-share button {
+  box-shadow: 0 3px 18px #0003;
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+.pp-actions :focus-visible,
+.pp-share button:focus-visible {
+  outline: 3px solid #888888;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-spinner {
+    animation: none;
+  }
+}
+/* ==========================================
+   PUBLIC PORTFOLIO — MOBILE SUPPORT
+========================================== */
+
+@media (max-width: 768px) {
+  .pp-state {
+    width: 100%;
+    min-height: 100dvh;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+
+  .pp-state-card {
+    width: 100%;
+    max-width: 420px;
+    min-width: 0;
+    padding: 26px 20px;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+  }
+
+  .pp-state-card h1 {
+    font-size: 24px;
+    line-height: 1.2;
+  }
+
+  .pp-state-card p {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .pp-kicker {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
+
+  .pp-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .pp-actions button,
+  .pp-actions a {
+    min-height: 44px;
+    font-size: 13px;
+  }
+
+  .pp-share {
+    position: fixed;
+    top: auto;
+    left: auto;
+
+    right: max(
+      14px,
+      env(safe-area-inset-right)
+    );
+
+    bottom: calc(
+      14px + env(safe-area-inset-bottom, 0px)
+    );
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+
+    gap: 8px;
+
+    max-width: calc(100vw - 28px);
+
+    z-index: 9999;
+  }
+
+  .pp-share button {
+    min-height: 44px;
+    padding: 10px 18px;
+
+    border-radius: 30px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    touch-action: manipulation;
+  }
+
+  .pp-share span {
+    max-width: 240px;
+
+    font-size: 12px;
+    line-height: 1.5;
+
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+
+  .pp-share span:empty {
+    margin: 0;
+    padding: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-spinner {
+    animation: none !important;
+  }
+
+  .pp-share button {
+    transition: none !important;
+  }
+}
+/* FINAL PUBLIC PORTFOLIO POLISH */
+
+.pp-actions a,
+.pp-actions button,
+.pp-share button {
+  min-height: 44px;
+  box-sizing: border-box;
+  touch-action: manipulation;
+}
+
+.pp-share span:empty {
+  display: none;
+}
+
+.pp-share {
+  pointer-events: none;
+}
+
+.pp-share button,
+.pp-share span:not(:empty) {
+  pointer-events: auto;
+}
+
+@media (max-width: 768px) {
+  .pp-share {
+    top: calc(64px + env(safe-area-inset-top, 0px));
+    right: max(12px, env(safe-area-inset-right, 0px));
+    bottom: auto;
+    z-index: 1000;
+  }
+
+  .pp-share button {
+    min-height: 44px;
+    padding: 10px 15px;
+    background: #ffffff;
+    color: #111111;
+    border: 1px solid #dddddd;
+    box-shadow: 0 4px 16px #0002;
+  }
+}

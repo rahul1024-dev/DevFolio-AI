@@ -1,68 +1,1166 @@
-.profile-page{
-    min-height:100vh;
-    background:#0f172a;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    padding:40px;
+
+/* =====================================================
+   DEVFOLIO-AI
+   PREMIUM ACCOUNT SETTINGS WORKSPACE
+===================================================== */
+
+.ps-page {
+  --ps-bg: #090909;
+  --ps-panel: #111111;
+  --ps-border: #292929;
+  --ps-text: #f1f1f1;
+  --ps-muted: #929292;
+  --ps-danger: #ef8585;
+
+  min-height: 100vh;
+  padding: 48px 28px 40px;
+  background: var(--ps-bg);
+  color: var(--ps-text);
+  font-family: Inter, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  font-size: 14px;
+  color-scheme: dark;
 }
 
-.profile-card{
-    width:420px;
-    background:white;
-    border-radius:20px;
-    padding:40px;
-    text-align:center;
-    box-shadow:0 20px 40px rgba(0,0,0,.2);
+.ps-page *,
+.ps-page *::before,
+.ps-page *::after {
+  box-sizing: border-box;
 }
 
-.profile-avatar{
-    width:110px;
-    height:110px;
-    border-radius:50%;
-    background:#2563eb;
-    color:white;
-    font-size:42px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    margin:auto;
-    margin-bottom:20px;
+.ps-page button,
+.ps-page input {
+  font: inherit;
 }
 
-.profile-card h1{
-    margin-bottom:25px;
-    color:#111827;
+.ps-page a {
+  text-decoration: none;
+  color: inherit;
 }
 
-.profile-info{
-    text-align:left;
-    margin-top:20px;
+.ps-container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
 }
 
-.profile-info p{
-    font-size:18px;
-    margin:15px 0;
-    color:#374151;
+/* =====================================================
+   PAGE HEADER
+===================================================== */
+
+.ps-page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 32px;
 }
 
-.profile-info strong{
-    color:#111827;
+.ps-eyebrow {
+  display: block;
+  margin-bottom: 14px;
+  color: #777;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
 }
 
-.logout-btn{
-    margin-top:30px;
-    width:100%;
-    padding:14px;
-    border:none;
-    border-radius:10px;
-    background:#ef4444;
-    color:white;
-    font-size:17px;
-    cursor:pointer;
-    transition:.3s;
+.ps-page-header h1 {
+  margin: 0;
+  color: #fafafa;
+  font-size: clamp(28px, 4vw, 38px);
+  font-weight: 600;
+  letter-spacing: -1.5px;
+  line-height: 1.2;
 }
 
-.logout-btn:hover{
-    background:#dc2626;
+.ps-page-header p {
+  margin: 10px 0 0;
+  color: var(--ps-muted);
+  font-size: 13px;
+  line-height: 1.6;
 }
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+
+.ps-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 10px 15px;
+  border: 1px solid #343434;
+  border-radius: 8px;
+  background: #171717;
+  color: #e7e7e7;
+  font-size: 12px !important;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.ps-btn:hover:not(:disabled) {
+  background: #252525;
+  border-color: #515151;
+}
+
+.ps-btn-primary {
+  background: #f2f2f2;
+  border-color: #f2f2f2;
+  color: #111;
+  font-weight: 600;
+}
+
+.ps-btn-primary:hover:not(:disabled) {
+  background: #d6d6d6;
+  border-color: #d6d6d6;
+}
+
+.ps-btn:disabled,
+.ps-icon-button:disabled,
+.ps-text-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* =====================================================
+   ACCOUNT IDENTITY
+===================================================== */
+
+.ps-identity-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 25px;
+  border: 1px solid var(--ps-border);
+  border-radius: 14px;
+  background: var(--ps-panel);
+  animation: ps-enter 350ms ease both;
+}
+
+.ps-identity {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+}
+
+.ps-avatar {
+  width: 70px;
+  height: 70px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: 1px solid #414141;
+  border-radius: 18px;
+  background: #252525;
+  color: #f5f5f5;
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -1px;
+}
+
+.ps-identity-info {
+  min-width: 0;
+}
+
+.ps-identity-info h2 {
+  margin: 0;
+  color: #f4f4f4;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  overflow-wrap: anywhere;
+}
+
+.ps-identity-info p {
+  margin: 5px 0 10px;
+  color: #9d9d9d;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.ps-identity-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ps-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  border: 1px solid #363636;
+  border-radius: 5px;
+  background: #1b1b1b;
+  color: #c7c7c7;
+  font-size: 10px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.ps-verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #a8c9ad;
+  font-size: 11px;
+}
+
+.ps-unverified {
+  color: #e3b77d;
+  font-size: 11px;
+}
+
+/* =====================================================
+   WORKSPACE LAYOUT
+===================================================== */
+
+.ps-workspace {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  align-items: start;
+  gap: 38px;
+  margin-top: 36px;
+}
+
+.ps-sidebar {
+  position: sticky;
+  top: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ps-sidebar-label {
+  padding: 0 12px 12px;
+  color: #717171;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+.ps-sidebar a {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: #a3a3a3;
+  font-size: 12px;
+  transition:
+    background 180ms ease,
+    color 180ms ease;
+}
+
+.ps-sidebar a:hover {
+  background: #181818;
+  border-color: #292929;
+  color: #fff;
+}
+
+.ps-sidebar .ps-danger-link {
+  color: #d68181;
+  margin-top: 12px;
+}
+
+.ps-content {
+  min-width: 0;
+}
+
+.ps-section {
+  margin-bottom: 32px;
+  scroll-margin-top: 110px;
+  animation: ps-enter 350ms ease both;
+}
+
+.ps-section-heading {
+  margin-bottom: 15px;
+}
+
+.ps-section-heading h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.35px;
+}
+
+.ps-section-heading p {
+  margin: 6px 0 0;
+  color: var(--ps-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.ps-panel {
+  border: 1px solid var(--ps-border);
+  border-radius: 12px;
+  background: var(--ps-panel);
+  overflow: hidden;
+}
+
+/* =====================================================
+   PERSONAL INFORMATION
+===================================================== */
+
+.ps-info-row {
+  display: grid;
+  grid-template-columns: minmax(110px, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: 18px;
+  padding: 19px 22px;
+  border-bottom: 1px solid #242424;
+}
+
+.ps-info-row:last-child {
+  border-bottom: 0;
+}
+
+.ps-info-row span {
+  color: #939393;
+  font-size: 12px;
+}
+
+.ps-info-row strong {
+  color: #e6e6e6;
+  font-size: 13px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+/* =====================================================
+   SETTINGS ROWS
+===================================================== */
+
+.ps-settings-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 20px 22px;
+  border-bottom: 1px solid #242424;
+}
+
+.ps-settings-row:last-child {
+  border-bottom: 0;
+}
+
+.ps-row-icon {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  border: 1px solid #303030;
+  border-radius: 9px;
+  background: #1b1b1b;
+  color: #b7b7b7;
+}
+
+.ps-row-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.ps-row-content h3 {
+  margin: 0 0 5px;
+  color: #e8e8e8;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ps-row-content p {
+  margin: 0;
+  color: #8d8d8d;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.ps-row-action {
+  flex-shrink: 0;
+}
+
+.ps-arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #bdbdbd !important;
+  font-size: 12px;
+  transition: color 180ms ease;
+}
+
+.ps-arrow-link:hover {
+  color: #fff !important;
+}
+
+/* =====================================================
+   PASSWORD FORM
+===================================================== */
+
+.ps-password-form {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  padding: 24px;
+  background: #0d0d0d;
+  border-bottom: 1px solid #292929;
+  animation: ps-enter 200ms ease both;
+}
+
+.ps-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.ps-field label {
+  color: #cfcfcf;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.ps-field input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 12px 13px;
+  border: 1px solid #363636;
+  border-radius: 8px;
+  outline: none;
+  background: #141414;
+  color: #f1f1f1;
+  font-size: 13px;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.ps-field input::placeholder {
+  color: #737373;
+}
+
+.ps-field input:focus {
+  border-color: #8d8d8d;
+  box-shadow: 0 0 0 3px rgba(255,255,255,.04);
+}
+
+.ps-field input:disabled {
+  opacity: 0.5;
+}
+
+.ps-password-input {
+  position: relative;
+  width: 100%;
+}
+
+.ps-password-input input {
+  padding-right: 68px;
+}
+
+.ps-password-input button {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  padding: 5px;
+  border: 0;
+  background: transparent;
+  color: #bdbdbd;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.ps-text-button {
+  align-self: flex-end;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #d4d4d4;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.ps-text-button:hover {
+  text-decoration: underline;
+}
+
+.ps-help {
+  margin: 0;
+  color: #929292;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.ps-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  padding-top: 6px;
+}
+
+.ps-error,
+.ps-success {
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.ps-error {
+  border: 1px solid #593131;
+  background: #201414;
+  color: #efa0a0;
+}
+
+.ps-success {
+  border: 1px solid #34483a;
+  background: #151d17;
+  color: #a6c8ad;
+}
+
+/* =====================================================
+   PRIVACY
+===================================================== */
+
+.ps-policy-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 17px 22px;
+  border-bottom: 1px solid #252525;
+  color: #c6c6c6 !important;
+  font-size: 13px;
+  transition: background 180ms ease;
+}
+
+.ps-policy-row:last-child {
+  border-bottom: 0;
+}
+
+.ps-policy-row:hover {
+  background: #1a1a1a;
+  color: #fff !important;
+}
+
+/* =====================================================
+   DANGER ZONE
+===================================================== */
+
+.ps-danger-heading {
+  color: #e49a9a;
+}
+
+.ps-danger-panel {
+  background: #141010;
+  border: 1px solid #492929;
+  border-radius: 12px;
+}
+
+.ps-danger-panel .ps-row-icon {
+  background: #241717;
+  border-color: #482b2b;
+  color: #e38d8d;
+}
+
+.ps-btn-danger-outline {
+  border-color: #683b3b;
+  background: #231515;
+  color: #f0a0a0;
+}
+
+.ps-btn-danger-outline:hover:not(:disabled) {
+  background: #382020;
+  border-color: #a25252;
+  color: #ffc2c2;
+}
+
+/* =====================================================
+   NATIVE DELETE DIALOG
+===================================================== */
+
+.ps-delete-dialog {
+  position: fixed;
+  inset: 0;
+  width: calc(100% - 32px);
+  max-width: 490px;
+  max-height: 90vh;
+  max-height: 90dvh;
+  margin: auto;
+  padding: 28px;
+  overflow-y: auto;
+  border: 1px solid #3c3030;
+  border-radius: 16px;
+  background: #131313;
+  color: #f0f0f0;
+  box-shadow: 0 30px 100px rgba(0,0,0,.6);
+  scrollbar-width: thin;
+}
+
+.ps-delete-dialog[open] {
+  animation: ps-modal-enter 200ms ease both;
+}
+
+.ps-delete-dialog::backdrop {
+  background: rgba(0,0,0,.76);
+  backdrop-filter: blur(7px);
+}
+
+.ps-modal-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.ps-warning-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #623333;
+  border-radius: 12px;
+  background: #291919;
+  color: #ed8e8e;
+}
+
+.ps-icon-button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid #333;
+  border-radius: 7px;
+  background: #1c1c1c;
+  color: #a9a9a9;
+  cursor: pointer;
+}
+
+.ps-icon-button:hover:not(:disabled) {
+  background: #292929;
+  color: #fff;
+}
+
+.ps-delete-dialog h2 {
+  margin: 0 0 9px;
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: -0.7px;
+  line-height: 1.3;
+}
+
+.ps-delete-dialog > form > p {
+  margin: 0 0 20px;
+  color: #a3a3a3;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.ps-delete-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+  border: 1px solid #2c2c2c;
+  border-radius: 10px;
+  background: #0e0e0e;
+}
+
+.ps-delete-list > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #bdbdbd;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.ps-delete-list svg {
+  flex-shrink: 0;
+  color: #d78181;
+}
+
+.ps-delete-email {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 20px;
+  padding-bottom: 17px;
+  border-bottom: 1px solid #292929;
+}
+
+.ps-delete-email span {
+  color: #818181;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.ps-delete-email strong {
+  color: #e2e2e2;
+  font-size: 13px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.ps-delete-dialog .ps-field {
+  margin-bottom: 17px;
+}
+
+.ps-delete-dialog .ps-field strong {
+  color: #f0a0a0;
+}
+
+.ps-delete-dialog .ps-field input:focus {
+  border-color: #aa6868;
+  box-shadow: 0 0 0 3px rgba(239,68,68,.06);
+}
+
+.ps-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 23px;
+}
+
+.ps-btn-danger {
+  background: #b83b3b;
+  border-color: #b83b3b;
+  color: #fff;
+  font-weight: 600;
+}
+
+.ps-btn-danger:hover:not(:disabled) {
+  background: #d04444;
+  border-color: #d04444;
+}
+
+.ps-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px;
+  border: 1px solid #3a3a3a;
+  border-radius: 9px;
+  background: #1b1b1b;
+  color: #bdbdbd;
+}
+
+.ps-notice svg {
+  flex-shrink: 0;
+}
+
+.ps-notice strong {
+  font-size: 12px;
+  color: #dedede;
+}
+
+.ps-notice p {
+  margin: 7px 0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.ps-notice a {
+  font-size: 12px;
+  text-decoration: underline;
+}
+
+/* =====================================================
+   LOADING
+===================================================== */
+
+.ps-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  min-height: 60vh;
+  text-align: center;
+}
+
+.ps-loading h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.ps-loading p {
+  margin: 0;
+  color: #969696;
+  font-size: 13px;
+}
+
+.ps-spinner {
+  width: 32px;
+  height: 32px;
+  border: 2px solid #303030;
+  border-top-color: #eee;
+  border-radius: 50%;
+  animation: ps-spin 800ms linear infinite;
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.ps-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 23px 0 0;
+  border-top: 1px solid #242424;
+  color: #777;
+  font-size: 11px;
+}
+
+/* =====================================================
+   ANIMATIONS
+===================================================== */
+
+@keyframes ps-enter {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ps-modal-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ps-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =====================================================
+   ACCESSIBILITY
+===================================================== */
+
+.ps-page button:focus-visible,
+.ps-page a:focus-visible,
+.ps-page input:focus-visible {
+  outline: 2px solid #aaa;
+  outline-offset: 3px;
+}
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 900px) {
+  .ps-workspace {
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .ps-sidebar a {
+    font-size: 11px;
+    gap: 8px;
+  }
+
+  .ps-settings-row {
+    padding: 18px;
+  }
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 700px) {
+  .ps-page {
+    padding: 28px 16px 30px;
+  }
+
+  .ps-page-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .ps-page-header h1 {
+    font-size: 29px;
+  }
+
+  .ps-workspace {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 24px;
+  }
+
+  .ps-sidebar {
+    position: static;
+    width: 100%;
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scrollbar-width: thin;
+  }
+
+  .ps-sidebar-label {
+    display: none;
+  }
+
+  .ps-sidebar a {
+    flex-shrink: 0;
+    white-space: nowrap;
+    border-color: #292929;
+    background: #141414;
+  }
+
+  .ps-sidebar .ps-danger-link {
+    margin-top: 0;
+  }
+
+  .ps-content {
+    width: 100%;
+  }
+
+  .ps-identity-card {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 20px;
+    gap: 18px;
+  }
+
+  .ps-avatar {
+    width: 57px;
+    height: 57px;
+    border-radius: 13px;
+    font-size: 21px;
+  }
+
+  .ps-identity-info h2 {
+    font-size: 19px;
+  }
+
+  .ps-identity-card > .ps-btn {
+    width: 100%;
+  }
+
+  .ps-settings-row {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .ps-row-content {
+    flex-basis: calc(100% - 55px);
+  }
+
+  .ps-row-action {
+    margin-left: 51px;
+  }
+
+  .ps-info-row {
+    padding: 17px;
+    gap: 10px;
+  }
+
+  .ps-password-form {
+    padding: 18px;
+  }
+
+  .ps-delete-dialog {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 420px) {
+  .ps-info-row {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+
+  .ps-identity {
+    gap: 12px;
+  }
+
+  .ps-delete-dialog {
+    padding: 19px;
+  }
+
+  .ps-delete-dialog h2 {
+    font-size: 20px;
+  }
+
+  .ps-modal-actions,
+  .ps-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .ps-modal-actions .ps-btn,
+  .ps-form-actions .ps-btn {
+    width: 100%;
+  }
+
+  .ps-field input {
+    font-size: 16px;
+  }
+}
+
+/* =====================================================
+   REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .ps-page *,
+  .ps-page *::before,
+  .ps-page *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* =====================================================
+   SECURE ACCOUNT DELETION — OTP INTERFACE
+===================================================== */
+
+.ps-delete-dialog {
+  max-height: 90dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #333 transparent;
+}
+
+.ps-delete-dialog .ps-eyebrow {
+  display: block;
+  margin-top: 18px;
+  margin-bottom: 10px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  color: #858585;
+}
+
+.ps-delete-dialog .ps-otp-input {
+  width: 100%;
+  height: 66px;
+  padding: 12px 16px;
+  border: 1px solid #303030;
+  border-radius: 10px;
+  background: #101010;
+  color: #ffffff;
+  text-align: center;
+  font-family: inherit;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 12px;
+  font-variant-numeric: tabular-nums;
+  transition:
+    border-color 180ms ease,
+    background 180ms ease;
+}
+
+.ps-delete-dialog .ps-otp-input::placeholder {
+  color: #444444;
+}
+
+.ps-delete-dialog .ps-otp-input:focus {
+  outline: none;
+  border-color: #999999;
+  background: #141414;
+}
+
+.ps-otp-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.ps-otp-meta .ps-help {
+  font-size: 12px;
+  color: #929292;
+  font-variant-numeric: tabular-nums;
+}
+
+.ps-otp-meta .ps-text-button {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.ps-otp-meta .ps-text-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ps-delete-dialog .ps-success,
+.ps-delete-dialog .ps-error {
+  margin-top: 14px;
+}
+
+.ps-delete-dialog .ps-modal-actions {
+  margin-top: 22px;
+}
+
+.ps-delete-dialog .ps-modal-actions button {
+  min-height: 42px;
+}
+
+@media (max-width: 480px) {
+  .ps-delete-dialog {
+    max-width: calc(100vw - 24px);
+    max-height: 92dvh;
+  }
+
+  .ps-delete-dialog .ps-otp-input {
+    height: 58px;
+    font-size: 24px;
+    letter-spacing: 8px;
+  }
+
+  .ps-delete-dialog .ps-modal-actions {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 10px;
+  }
+
+  .ps-delete-dialog .ps-modal-actions button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ps-delete-dialog .ps-otp-input {
+    transition: none;
+  }
+}
+

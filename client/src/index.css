@@ -31,3 +31,8 @@ img {
   max-width: 100%;
   display: block;
 }
+@media screen and (max-width: 760px) {
+  .login-page .login-showcase {
+    display: none !important;
+  }
+}

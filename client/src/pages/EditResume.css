@@ -1,0 +1,92 @@
+/* DEVFOLIO-AI | EDIT RESUME — BLACK & WHITE STUDIO */
+.edit-resume-page{--er-bg:#090909;--er-surface:#151515;--er-card:#1b1b1b;--er-border:#303030;--er-text:#f8f8f8;--er-muted:#a3a3a3;min-height:100vh;background:var(--er-bg);color:var(--er-text);padding:42px 24px 90px;font-family:Inter,Arial,Helvetica,sans-serif}
+.edit-resume-page *{box-sizing:border-box}
+.edit-resume-container{max-width:1440px;margin:0 auto}
+.edit-resume-header{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:32px}
+.edit-resume-eyebrow{display:block;font-size:11px;letter-spacing:2px;font-weight:800;color:#a3a3a3;margin-bottom:12px}
+.edit-resume-header h1{font-size:clamp(28px,3vw,40px);line-height:1.1;font-weight:800;letter-spacing:-1.3px;margin:0;color:#fff}
+.edit-resume-header p{font-size:14px;line-height:1.6;color:var(--er-muted);margin:11px 0 0}
+.edit-resume-header-actions{display:flex;gap:10px;flex-wrap:wrap}
+.edit-resume-button,.edit-save-button,.edit-add-button,.edit-remove-button{font-family:inherit;font-weight:700;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.edit-resume-button{background:#1c1c1c;border:1px solid #424242;color:#fff;border-radius:10px;padding:12px 17px;font-size:13px}
+.edit-resume-button:hover{background:#2c2c2c;border-color:#777}
+.edit-resume-button.preview,.edit-resume-button.primary{background:#fff;color:#111;border-color:#fff}
+.edit-resume-button.preview:hover,.edit-resume-button.primary:hover{background:#dedede}
+.edit-resume-workspace{display:grid;grid-template-columns:275px minmax(0,1fr);gap:24px;align-items:start}
+.edit-resume-sidebar{position:sticky;top:24px;background:var(--er-surface);border:1px solid var(--er-border);border-radius:17px;padding:18px}
+.edit-sidebar-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 8px 17px;font-size:10px;letter-spacing:1.4px;font-weight:800;color:#c5c5c5}
+.edit-sidebar-heading small{color:#777;font-size:10px;letter-spacing:0}
+.edit-resume-tabs{display:flex;flex-direction:column;gap:5px}
+.edit-resume-tabs button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;border:1px solid transparent;background:transparent;color:#b8b8b8;border-radius:10px;padding:11px 10px;font-size:13px;font-weight:650;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.edit-resume-tabs button:hover{background:#252525;color:#fff}
+.edit-resume-tabs button.active{background:#fff;color:#111;border-color:#fff;box-shadow:0 4px 15px #0003}
+.edit-step-number{display:flex;align-items:center;justify-content:center;flex:none;width:28px;height:28px;border-radius:8px;background:#292929;color:#bdbdbd;font-size:11px;font-weight:800}
+.edit-resume-tabs button.active .edit-step-number{background:#e8e8e8;color:#111}
+.edit-step-arrow{margin-left:auto;font-size:20px;line-height:1;opacity:0}
+.edit-resume-tabs button.active .edit-step-arrow{opacity:1}
+.edit-sidebar-tip{margin-top:20px;padding:17px;border:1px solid #353535;background:#202020;border-radius:12px}
+.edit-sidebar-tip strong{font-size:12px;color:#fff}
+.edit-sidebar-tip p{font-size:12px;color:#aaa;line-height:1.6;margin:7px 0 0}
+.edit-resume-main{min-width:0}
+.edit-section-progress{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:3px 2px 14px;font-size:10px;letter-spacing:1.5px;font-weight:800;color:#aaa}
+.edit-resume-section{background:var(--er-surface);border:1px solid var(--er-border);border-radius:17px;padding:32px;margin-bottom:20px;box-shadow:0 18px 55px #0003}
+.edit-resume-section h2{font-size:23px;line-height:1.3;letter-spacing:-.6px;font-weight:800;color:#fff;margin:0 0 10px}
+.edit-resume-section-description{font-size:13px;line-height:1.7;color:#a3a3a3;margin:0 0 28px;max-width:680px}
+.edit-input-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.edit-input-grid.full{grid-template-columns:1fr}
+.edit-resume-section input:not([type="checkbox"]),.edit-resume-section textarea,.edit-resume-section select{width:100%;min-width:0;background:#101010;color:#fff;border:1px solid #393939;border-radius:10px;padding:14px 15px;font:inherit;font-size:13px;outline:none;transition:border-color .2s,box-shadow .2s}
+.edit-resume-section input:not([type="checkbox"]){min-height:49px}
+.edit-resume-section textarea{min-height:135px;resize:vertical;line-height:1.65}
+.edit-resume-section input::placeholder,.edit-resume-section textarea::placeholder{color:#888}
+.edit-resume-section input:focus,.edit-resume-section textarea:focus,.edit-resume-section select:focus{border-color:#eee;box-shadow:0 0 0 3px #ffffff14}
+.edit-resume-section select option{background:#151515;color:#fff}
+.edit-resume-section input:disabled{opacity:.45;cursor:not-allowed}
+.edit-repeatable-card{padding:21px;background:#111;border:1px solid #343434;border-radius:12px;margin-bottom:17px}
+.edit-repeatable-header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}
+.edit-repeatable-header h2,.edit-repeatable-header h3{margin:0}
+.edit-repeatable-header h3{font-size:15px;font-weight:750}
+.edit-repeatable-header .edit-resume-section-description{margin:7px 0 0}
+.edit-add-button{background:#fff;color:#111;border:1px solid #fff;border-radius:9px;padding:10px 14px;font-size:12px;white-space:nowrap}
+.edit-add-button:hover{background:#ddd}
+.edit-remove-button{background:#252525;color:#eee;border:1px solid #555;border-radius:8px;padding:8px 12px;font-size:12px}
+.edit-remove-button:hover{background:#383838}
+.edit-repeatable-card>input,.edit-repeatable-card>textarea{margin-bottom:13px}
+.edit-bullet-editor{margin-top:20px}
+.edit-bullet-editor h4{margin:0 0 12px;font-size:13px;color:#eee}
+.edit-bullet-row{display:grid;grid-template-columns:12px minmax(0,1fr) 35px;gap:9px;align-items:center;margin-bottom:10px}
+.edit-bullet-row>span{color:#aaa}
+.edit-bullet-row button{height:35px;width:35px;border-radius:8px;border:1px solid #444;background:#242424;color:#eee;font-size:19px;cursor:pointer}
+.edit-bullet-row button:hover{background:#383838}
+.edit-small-add-button{background:none;border:none;padding:8px 0;color:#fff;text-decoration:underline;text-underline-offset:4px;font-size:12px;font-weight:700;cursor:pointer}
+.edit-checkbox-row{display:flex;align-items:center;gap:9px;margin-top:15px;color:#ddd;font-size:13px}
+.edit-checkbox-row input{accent-color:#fff;width:16px;height:16px}
+.edit-empty-section{border:1px dashed #444;border-radius:11px;text-align:center;padding:25px;color:#aaa;line-height:1.6;font-size:13px}
+.edit-theme-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.edit-theme-card{min-width:0;min-height:145px;text-align:left;padding:20px;border-radius:12px;border:1px solid #414141;background:#101010;color:#ddd;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.edit-theme-card:hover{border-color:#aaa;background:#232323;transform:translateY(-2px)}
+.edit-theme-card.selected{background:#282828;border-color:#fff;box-shadow:inset 0 0 0 1px #fff}
+.edit-theme-card h3{font-size:14px;margin:0 0 9px;color:#fff}
+.edit-theme-card p{font-size:12px;line-height:1.55;color:#aaa;margin:0}
+.theme-selected-badge{display:inline-block;margin-top:13px;font-size:11px;font-weight:800;color:#fff}
+.edit-theme-note{margin-top:17px;padding:15px 17px;background:#222;border-left:3px solid #fff;border-radius:7px;font-size:12px;line-height:1.6;color:#ccc}
+.edit-theme-note strong{color:#fff}
+.edit-save-section{position:sticky;bottom:16px;z-index:15;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 20px;background:#1b1b1bf2;border:1px solid #424242;border-radius:13px;backdrop-filter:blur(15px);box-shadow:0 15px 40px #0008}
+.edit-save-section>div{display:flex;flex-direction:column;gap:5px;min-width:0}
+.edit-save-section strong{font-size:13px;color:#fff}
+.edit-save-theme{font-size:12px;color:#aaa;overflow-wrap:anywhere}
+.edit-save-theme b{color:#fff}
+.edit-save-button{background:#fff;color:#111;border:1px solid #fff;border-radius:9px;padding:13px 19px;font-size:13px;white-space:nowrap}
+.edit-save-button:hover:not(:disabled){background:#dedede}
+.edit-save-button:disabled{opacity:.5;cursor:not-allowed}
+.df-inline-notice{background:#272727;color:#fff;border:1px solid #777;border-left:3px solid #fff;border-radius:9px;padding:14px 17px;margin-bottom:18px;font-size:13px}
+.edit-resume-loading{min-height:100vh;background:#090909;color:#fff;display:grid;place-items:center;text-align:center}
+.edit-resume-loading p{color:#aaa}
+.edit-loading-spinner{font-size:32px;animation:editSpin 1.5s linear infinite}
+@keyframes editSpin{to{transform:rotate(360deg)}}
+.edit-resume-page button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:1100px){.edit-resume-workspace{grid-template-columns:235px minmax(0,1fr);gap:16px}.edit-resume-section{padding:25px}.edit-theme-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.edit-resume-page{padding:25px 15px 65px}.edit-resume-header{align-items:flex-start;flex-direction:column}.edit-resume-workspace{grid-template-columns:1fr}.edit-resume-sidebar{position:static;padding:12px}.edit-sidebar-heading,.edit-sidebar-tip{display:none}.edit-resume-tabs{flex-direction:row;overflow-x:auto;padding-bottom:4px}.edit-resume-tabs button{width:auto;flex-shrink:0;white-space:nowrap}.edit-step-arrow{display:none}.edit-input-grid{grid-template-columns:1fr}.edit-resume-section{padding:22px}}
+@media(max-width:520px){.edit-resume-header h1{font-size:28px}.edit-resume-header-actions{width:100%}.edit-resume-button{flex:1}.edit-resume-section{padding:18px}.edit-theme-grid{grid-template-columns:1fr}.edit-repeatable-header{align-items:flex-start;flex-direction:column}.edit-save-section{bottom:8px;flex-direction:column;align-items:stretch}.edit-save-button{width:100%}}
+@media(prefers-reduced-motion:reduce){.edit-resume-page *{transition:none!important;animation:none!important}}
+
+

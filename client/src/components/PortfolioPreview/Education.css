@@ -1,0 +1,133 @@
+
+.education-section {
+  padding: 100px 7%;
+  background: #101010;
+  color: #ffffff;
+}
+
+.education-section .section-title {
+  margin-bottom: 45px;
+}
+
+.education-section .section-title span {
+  display: block;
+  margin-bottom: 12px;
+  color: #a3a3a3;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.education-section .section-title h2 {
+  margin: 0 0 15px;
+  color: #ffffff;
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 800;
+}
+
+.education-section .section-title p {
+  color: #a3a3a3;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.education-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.education-section .education-card {
+  padding: 30px;
+  background: #171717;
+  border: 1px solid #303030;
+  border-radius: 18px;
+  transition: border-color 0.3s ease;
+}
+
+.education-section .education-card:hover {
+  border-color: #777777;
+}
+
+.education-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 50px;
+  height: 50px;
+  margin-bottom: 25px;
+  border-radius: 12px;
+  background: #292929;
+  color: #ffffff;
+  font-size: 22px;
+}
+
+.education-section .education-card h3 {
+  margin: 0 0 10px;
+  color: #ffffff;
+  font-size: 22px;
+}
+
+.education-section .education-card h4 {
+  margin: 0 0 22px;
+  color: #d4d4d4;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.education-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0;
+  color: #a3a3a3;
+  font-size: 14px;
+}
+
+.education-cgpa {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 16px;
+  background: #292929;
+  border: 1px solid #404040;
+  border-radius: 8px;
+  color: #d4d4d4;
+  font-size: 14px;
+}
+
+.education-cgpa strong {
+  color: #ffffff;
+}
+
+.education-empty {
+  grid-column: 1 / -1;
+  padding: 50px 25px;
+  border: 1px dashed #404040;
+  border-radius: 18px;
+  text-align: center;
+  color: #a3a3a3;
+}
+
+.education-empty svg {
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.education-empty h3 {
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 768px) {
+  .education-section {
+    padding: 70px 5%;
+  }
+
+  .education-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .education-section .education-card {
+    padding: 22px;
+  }
+}

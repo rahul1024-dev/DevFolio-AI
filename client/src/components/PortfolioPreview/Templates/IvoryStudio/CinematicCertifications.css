@@ -1,0 +1,194 @@
+/* Chapter 07 only — loaded after IvoryStudio.css */
+.iv-root .iv-achievements{position:relative;isolation:isolate;overflow:hidden;color:#111;background:#e5e0d3}
+.iv-root .iv-achievement-layout{position:relative;z-index:2;min-height:0}
+.iv-root .iv-achievement-mast{position:relative;z-index:3;color:#111}
+.iv-root .iv-achievement-copy{min-width:0}
+.iv-root .iv-achievement-title{color:#111!important;font-size:clamp(32px,5.2vw,88px);line-height:.98;letter-spacing:-.045em}
+.iv-root .iv-achievement-detail h3{color:#111!important;font-weight:800;overflow-wrap:anywhere}
+.iv-root .iv-achievement-detail p,.iv-root .iv-achievement-kicker{color:#514d43!important}
+.iv-root .iv-achievement-detail a{color:#111!important}
+.iv-root .iv-cert-watermark{position:absolute;z-index:0;pointer-events:none;top:35%;left:4%;font:clamp(80px,15vw,240px)/1 Georgia,serif;letter-spacing:-.07em;color:#756c58;opacity:.10;white-space:nowrap}
+.iv-root .iv-achievement-bg{pointer-events:none}
+.iv-root .iv-achievement-bg-photo img{filter:grayscale(1) blur(12px);opacity:.32}
+.iv-root .iv-achievement-shade{background:radial-gradient(ellipse at 77% 38%,#fff9e899,transparent 55%),linear-gradient(90deg,#e5e0d3 5%,#e5e0d3c9 60%,#e5e0d388);pointer-events:none}
+.iv-root .iv-achievement-fan{perspective:1100px;transform-style:preserve-3d}
+.iv-root .iv-achievement-card{background:linear-gradient(145deg,#49463d,#161713);border:3px solid #f0ebdf;border-radius:3px;box-shadow:12px 24px 40px #302b2355;overflow:hidden}
+.iv-root .iv-achievement-photo{position:absolute;inset:0;z-index:1}
+.iv-root .iv-achievement-photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(.85) brightness(.8);opacity:1}
+.iv-root .iv-cert-fallback{position:absolute;inset:0;display:grid;place-items:center;font:clamp(70px,10vw,160px)/1 Georgia,serif;color:#e5e0d355;z-index:0}
+.iv-root .iv-achievement-card .iv-achievement-card-name{position:absolute;bottom:0;left:0;right:0;padding:32px 12px 15px;background:linear-gradient(transparent,#111e);color:#fff!important;z-index:4;text-shadow:0 1px 4px #000}
+.iv-root .iv-achievement-card .iv-achievement-card-no{color:#fff!important;z-index:4;text-shadow:0 1px 4px #000}
+.iv-root .iv-achievement-reflection{position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(115deg,transparent 30%,#fff3 48%,transparent 65%);background-size:250% 100%;background-position:100% 0}
+.iv-root .iv-achievements.is-active .iv-achievement-title{animation:ivCertReveal 1.15s cubic-bezier(.16,1,.3,1) both}
+.iv-root .iv-achievements.is-active .iv-cert-watermark{animation:ivCertDrift 18s ease-in-out infinite alternate}
+.iv-root .iv-achievements.is-active .iv-achievement-bg-photo img{animation:ivCertZoom 14s ease-in-out infinite alternate}
+.iv-root .iv-achievements.is-active .iv-achievement-card.is-selected .iv-achievement-reflection{animation:ivCertLight 4s ease-in-out infinite}
+@keyframes ivCertReveal{from{clip-path:inset(100% 0 0);transform:translateY(28px);opacity:0}to{clip-path:inset(0);transform:translateY(0);opacity:1}}
+@keyframes ivCertDrift{to{transform:translateX(-8%)}}
+@keyframes ivCertZoom{from{transform:scale(1.04)}to{transform:scale(1.18)}}
+@keyframes ivCertLight{0%,20%{background-position:100% 0}65%,100%{background-position:0% 0}}
+@media(max-width:700px){.iv-root .iv-achievement-title{font-size:clamp(27px,8vw,54px)}.iv-root .iv-cert-watermark{display:none}}
+@media(prefers-reduced-motion:reduce){.iv-root .iv-achievements *{animation:none!important;transition:none!important}}
+/* CERTIFICATIONS — CINEMATIC ENHANCEMENT */
+
+.iv-root .iv-achievement-fan {
+  perspective: 1600px;
+  transform-style: preserve-3d;
+}
+
+.iv-root .iv-achievement-card {
+  isolation: isolate;
+  transform-origin: center 85%;
+  will-change: transform;
+  background: #252822;
+  box-shadow:
+    0 30px 60px #00000035,
+    0 8px 18px #00000020;
+}
+
+.iv-root .iv-achievement-card.is-selected {
+  border-color: #938570;
+  box-shadow:
+    0 40px 80px #00000045,
+    0 12px 24px #00000025;
+}
+
+.iv-root .iv-achievement-photo {
+  overflow: hidden;
+  transform: perspective(900px)
+    rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg));
+
+  transition: transform 0.45s ease-out;
+}
+
+.iv-root .iv-achievement-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(0.85) brightness(0.85);
+  transition: filter 0.7s ease;
+}
+
+.iv-root .iv-achievement-card.is-selected
+.iv-achievement-photo img {
+  animation: ivCertificateBreathing 9s
+    ease-in-out infinite alternate;
+}
+
+.iv-root .iv-achievement-card:hover
+.iv-achievement-photo img {
+  filter: grayscale(0.2) brightness(1);
+}
+
+/* Moving atmospheric light */
+
+.iv-root .iv-achievements::before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  pointer-events: none;
+  z-index: 1;
+
+  background: radial-gradient(
+    ellipse at center,
+    #fffdf580,
+    transparent 55%
+  );
+
+  animation: ivCertificateAtmosphere 12s
+    ease-in-out infinite alternate;
+}
+
+/* Cinematic background typography */
+
+.iv-root .iv-cert-watermark {
+  opacity: 0.07;
+  font-size: clamp(100px, 18vw, 280px);
+}
+
+.iv-root .iv-achievements.is-active
+.iv-cert-watermark {
+  animation: ivCertificateTypography 16s
+    ease-in-out infinite alternate;
+}
+
+/* Black editorial heading */
+
+.iv-root .iv-achievement-title {
+  color: #111 !important;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+/* Animations */
+
+@keyframes ivCertificateBreathing {
+  from {
+    transform: scale(1.02);
+  }
+
+  to {
+    transform: scale(1.15);
+  }
+}
+
+@keyframes ivCertificateAtmosphere {
+  from {
+    transform: translate(-12%, -8%);
+  }
+
+  to {
+    transform: translate(15%, 10%);
+  }
+}
+
+@keyframes ivCertificateTypography {
+  from {
+    transform: translateX(4%);
+  }
+
+  to {
+    transform: translateX(-12%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iv-root .iv-achievements::before,
+  .iv-root .iv-achievements * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.iv-root .iv-achievements .iv-achievement-card {
+  background: linear-gradient(
+    145deg,
+    #48443b,
+    #171714
+  ) !important;
+}
+
+.iv-root .iv-achievements .iv-cert-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #e5e0d3;
+  font-size: 110px;
+  opacity: 0.5;
+}
+
+.iv-root .iv-achievements .iv-achievement-photo {
+  position: absolute;
+  inset: 0;
+  background: transparent !important;
+  z-index: 1;
+}
+
+.iv-root .iv-achievements .iv-achievement-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 1 !important;
+}

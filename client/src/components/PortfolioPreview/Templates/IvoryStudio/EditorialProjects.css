@@ -1,0 +1,53 @@
+    /* Single-screen cinematic project reader */
+.iv-root.iv-horizontal .iv-works-spread{padding:0 5% 8px;container-type:size;overflow:hidden;min-height:0}
+.iv-root .iv-live-work{height:100%;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(6px,2cqh,18px);position:relative;color:var(--iv-ink)}
+.iv-root .iv-live-mast{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px;letter-spacing:.06em;padding:8px 0;border-bottom:1px solid var(--iv-line)}
+.iv-root .iv-live-footer{border-bottom:0;border-top:1px solid var(--iv-line)}
+.iv-root .iv-live-stage{position:relative;min-height:0;overflow:hidden}
+.iv-root .iv-live-scene{position:relative;height:100%;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4%;align-items:stretch;isolation:isolate}
+.iv-root .iv-live-watermark{position:absolute;top:10%;left:0;width:100%;font:400 clamp(60px,15cqw,240px)/1 Georgia,serif;letter-spacing:-.06em;text-transform:uppercase;white-space:nowrap;color:var(--iv-ink);opacity:.055!important;z-index:-1;pointer-events:none}
+.iv-root .iv-live-copy{grid-column:1;grid-row:1;min-width:0;min-height:0;display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto;gap:clamp(4px,1.5cqh,12px);padding:clamp(4px,2cqh,16px) 0}
+.iv-root .iv-live-copy>small{font-size:10px;letter-spacing:.12em;color:var(--iv-muted)}
+.iv-root .iv-live-copy h2{font:800 clamp(22px,min(4.5cqw,9cqh),64px)/1.08 Manrope,Arial,sans-serif;letter-spacing:-.045em;margin:0;overflow-wrap:anywhere}
+.iv-root .iv-live-visual{grid-column:2;grid-row:1;display:grid;place-items:center;min-height:0;min-width:0;overflow:hidden;padding:12px}
+.iv-root .iv-live-visual img{width:100%;height:100%;min-height:0;object-fit:contain;filter:drop-shadow(0 20px 22px #0003)}
+.iv-root .iv-live-no-image,.iv-root .iv-live-expanded{grid-template-columns:minmax(0,1fr)}
+.iv-root .iv-live-expanded .iv-live-copy,.iv-root .iv-live-no-image .iv-live-copy{width:100%;max-width:1100px}
+.iv-root .iv-project-reader{min-height:0;display:grid;grid-template-rows:minmax(0,1fr)}
+.iv-root .iv-project-reader .iv-living-text{display:grid;grid-template-rows:auto minmax(0,1fr) 34px;gap:6px;min-height:0;padding:0;border:0;margin:0}
+.iv-root .iv-project-reader .iv-living-copy{position:relative;min-height:0;overflow:hidden;font:400 clamp(13px,min(1.45cqw,3.1cqh),19px)/1.55 Manrope,Arial,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.iv-root .iv-project-reader .iv-living-copy p,.iv-root .iv-project-reader .iv-living-probe{margin:0;font:inherit;white-space:inherit;overflow-wrap:inherit}
+.iv-root .iv-project-reader .iv-living-probe{position:absolute;visibility:hidden;width:100%;height:auto;pointer-events:none}
+.iv-root .iv-project-reader .iv-living-pages,.iv-root .iv-live-controls,.iv-root .iv-live-links,.iv-root .iv-project-reader-tabs{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.iv-root .iv-live-work button{background:transparent;color:inherit;border:0;cursor:pointer;font-size:11px;padding:6px 0}
+.iv-root .iv-live-work button:disabled{opacity:.3;cursor:default}
+.iv-root .iv-live-controls button,.iv-root .iv-project-reader .iv-living-pages button{width:32px;height:32px;border:1px solid var(--iv-line);border-radius:50%;font-size:16px;padding:0}
+.iv-root .iv-live-links a,.iv-root .iv-live-links button,.iv-root .iv-project-reader-tabs button[aria-pressed=true]{border-bottom:1px solid currentColor;font-size:11px}
+.iv-root .iv-project-reader-tabs button[aria-pressed=false]{opacity:.55}
+@media(max-width:700px){.iv-root .iv-live-scene{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,2fr);gap:5px}.iv-root .iv-live-visual{grid-column:1;grid-row:1;padding:0}.iv-root .iv-live-copy{grid-row:2;padding:0}.iv-root .iv-live-no-image,.iv-root .iv-live-expanded{grid-template-rows:minmax(0,1fr)}.iv-root .iv-live-no-image .iv-live-copy,.iv-root .iv-live-expanded .iv-live-copy{grid-row:1}.iv-root .iv-live-mast{font-size:9px}.iv-root .iv-live-footer>span{display:none}.iv-root .iv-live-copy h2{font-size:clamp(20px,6cqw,34px)}}
+
+/* Cinematic editorial layer — scoped to Projects */
+.iv-root .iv-live-stage{isolation:isolate;background:radial-gradient(ellipse at 78% 42%,#fffdf47a,transparent 60%)}
+.iv-root .iv-live-scene{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:5%}
+.iv-root .iv-live-expanded{grid-template-columns:minmax(0,1fr)}
+.iv-root .iv-live-copy{position:relative;z-index:2;gap:clamp(5px,1.5cqh,12px)}
+.iv-root .iv-project-title-mask{overflow:hidden;padding-bottom:.12em}
+.iv-root .iv-live-copy h2{font-size:clamp(28px,min(6cqw,11cqh),88px);letter-spacing:-.065em;line-height:1.08}
+.iv-root .iv-live-watermark{top:28%;opacity:.075!important;animation:ivProjectDrift 18s ease-in-out infinite alternate}
+.iv-root .iv-project-object{width:100%;height:100%;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;place-items:center;gap:12px}
+.iv-root .iv-project-object img{max-height:100%;max-width:100%;object-fit:contain;filter:drop-shadow(0 24px 24px #302b2440);animation:ivProjectFloat 7s ease-in-out infinite}
+.iv-root .iv-project-monogram{font:italic 400 clamp(65px,min(27cqw,60cqh),420px)/.9 Georgia,serif;letter-spacing:-.12em;color:#24231f;text-shadow:2px 3px #fff9,10px 16px 25px #49433438;animation:ivProjectFloat 7s ease-in-out infinite;user-select:none}
+.iv-root .iv-project-visual-caption{font-size:10px;letter-spacing:.22em;text-align:center}
+.iv-root .iv-project-reader-tabs{border-top:1px solid var(--iv-line);border-bottom:1px solid var(--iv-line);gap:clamp(8px,2cqw,24px)}
+.iv-root .iv-project-reader-tabs button{padding:10px 0;text-transform:uppercase;letter-spacing:.06em}
+.iv-root .iv-project-reader-tabs button span{opacity:.55;margin-right:4px}
+.iv-root .iv-project-reader .iv-living-copy p{animation:ivProjectRead .45s ease both}
+.iv-root .iv-live-links{gap:18px}
+.iv-root .iv-live-links button{background:#24231f;color:#f4efe2;padding:9px 15px;border:0;letter-spacing:.04em}
+.iv-root .iv-live-work button:focus-visible,.iv-root .iv-live-work a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@keyframes ivProjectFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes ivProjectDrift{from{translate:-2% 0}to{translate:2% 0}}
+@keyframes ivProjectRead{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.iv-root .iv-live-work:not(.is-active) *{animation-play-state:paused!important}
+@media(max-width:700px){.iv-root .iv-live-scene{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,2.5fr);gap:5px}.iv-root .iv-live-expanded{grid-template-rows:minmax(0,1fr)}.iv-root .iv-live-copy h2{font-size:clamp(22px,7cqw,36px)}.iv-root .iv-project-monogram{font-size:clamp(42px,18cqh,130px)}.iv-root .iv-project-reader-tabs button{padding:5px 0;font-size:10px}.iv-root .iv-project-visual-caption{font-size:8px}.iv-root .iv-project-object{gap:3px}}
+@media(prefers-reduced-motion:reduce){.iv-root .iv-live-work *{animation:none!important}}

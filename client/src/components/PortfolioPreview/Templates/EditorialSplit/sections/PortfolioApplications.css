@@ -1,0 +1,3176 @@
+
+/* =========================================
+   EDITORIAL SPLIT
+   PREMIUM APPLICATION DESIGN SYSTEM
+========================================= */
+
+.esa-root {
+  --esa-ink: #17263e;
+  --esa-muted: #63748e;
+  --esa-line: #d5deeb;
+  --esa-blue: #294b7b;
+
+  width: 100%;
+  min-height: 100%;
+  padding: clamp(22px, 4vw, 48px);
+  background: #f0f3f9;
+  color: var(--esa-ink);
+  overflow-wrap: anywhere;
+}
+
+.esa-root,
+.esa-root * {
+  box-sizing: border-box;
+}
+
+.esa-root button,
+.esa-root input {
+  font-family: inherit;
+}
+
+.esa-root button {
+  cursor: pointer;
+}
+
+.esa-root a {
+  text-decoration: none;
+}
+
+.esa-root button:focus-visible,
+.esa-root a:focus-visible,
+.esa-root input:focus-visible {
+  outline: 2px solid #345d98;
+  outline-offset: 3px;
+}
+
+.esa-root h1,
+.esa-root h2,
+.esa-root h3,
+.esa-root p {
+  margin: 0;
+}
+
+.esa-root p {
+  color: var(--esa-muted);
+  font-size: 14px;
+  line-height: 1.85;
+  white-space: pre-line;
+}
+
+.esa-root small {
+  color: #6a7e9d;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+}
+
+/* =========================================
+   APPLICATION HEADINGS
+========================================= */
+
+.esa-heading {
+  margin-bottom: 30px;
+}
+
+.esa-kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  color: #637b9d;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.17em;
+}
+
+.esa-kicker > span {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border: 1px solid #cad6e7;
+  border-radius: 50%;
+  font-size: 10px;
+  letter-spacing: 0;
+}
+
+.esa-heading h1 {
+  margin-bottom: 12px;
+  font-family: Georgia, serif;
+  font-size: clamp(35px, 4.5vw, 62px);
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+  color: #17263e;
+}
+
+/* =========================================
+   SHARED BUTTONS
+========================================= */
+
+.esa-primary,
+.esa-link,
+.esa-contact-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 17px;
+  background: #213b60;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.esa-primary:hover,
+.esa-link:hover,
+.esa-contact-cta:hover {
+  transform: translateY(-3px);
+  background: #345b8e;
+  box-shadow: 0 8px 20px #213b6020;
+}
+
+.esa-link > svg:last-child,
+.esa-social > svg:last-child {
+  font-size: 10px;
+  transform: rotate(45deg);
+}
+
+.esa-text-button {
+  padding: 10px;
+  border: 0;
+  background: transparent;
+  color: #315782;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* =========================================
+   EMPTY STATES
+========================================= */
+
+.esa-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 180px;
+  padding: 30px;
+  border: 1px dashed #c6d3e5;
+  border-radius: 15px;
+  background: #e8edf5;
+  text-align: center;
+}
+
+.esa-empty > svg {
+  font-size: 32px;
+  color: #7d98bd;
+}
+
+/* =========================================
+   01 — ABOUT APPLICATION
+========================================= */
+
+.esa-about-grid {
+  display: grid;
+  grid-template-columns:
+    minmax(160px, 0.7fr)
+    minmax(0, 1.3fr);
+  gap: 30px;
+  align-items: start;
+}
+
+.esa-portrait {
+  padding: 9px;
+  border: 1px solid var(--esa-line);
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 10px 30px #203b600a;
+}
+
+.esa-portrait > img,
+.esa-monogram {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 4.5;
+  border-radius: 9px;
+  object-fit: cover;
+}
+
+.esa-monogram {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(
+    135deg,
+    #243b60,
+    #7696c0
+  );
+  color: #ffffff;
+  font-family: Georgia, serif;
+  font-size: 65px;
+}
+
+.esa-portrait > span {
+  display: block;
+  padding: 12px 5px 5px;
+  color: #7488a4;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+}
+
+.esa-biography {
+  padding: 12px 0;
+}
+
+.esa-biography h2 {
+  margin: 10px 0;
+  font-family: Georgia, serif;
+  font-size: clamp(26px, 3vw, 40px);
+  font-weight: 400;
+  text-transform: capitalize;
+}
+
+.esa-biography h3 {
+  margin-bottom: 16px;
+  color: #456a98;
+  font-size: 15px;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.esa-biography > p {
+  margin-bottom: 22px;
+}
+
+.esa-location {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 14px;
+  color: #657c9d;
+  font-size: 12px;
+}
+
+.esa-objective {
+  padding: 16px;
+  margin-bottom: 20px;
+  border-left: 2px solid #7d9ac3;
+  background: #e4ebf5;
+}
+
+.esa-objective p {
+  margin-top: 8px;
+}
+
+.esa-statistics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.esa-stat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 100%;
+  padding: 20px 16px;
+  border: 1px solid var(--esa-line);
+  border-radius: 12px;
+  background: #ffffff;
+  color: var(--esa-ink);
+  text-align: left;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.esa-stat:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px #203b6012;
+}
+
+.esa-stat strong {
+  font-family: Georgia, serif;
+  font-size: 34px;
+  font-weight: 400;
+}
+
+.esa-stat > span {
+  color: #63748e;
+  font-size: 11px;
+}
+
+.esa-stat > svg {
+  position: absolute;
+  top: 15px;
+  right: 13px;
+  transform: rotate(45deg);
+  font-size: 10px;
+  color: #718bad;
+}
+
+/* =========================================
+   SEARCH TOOLBAR
+========================================= */
+
+.esa-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 22px;
+  padding: 12px 0;
+  border-top: 1px solid var(--esa-line);
+  border-bottom: 1px solid var(--esa-line);
+}
+
+.esa-toolbar > span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #587295;
+  font-size: 12px;
+}
+
+.esa-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 13px;
+  border: 1px solid var(--esa-line);
+  border-radius: 8px;
+  background: #ffffff;
+  color: #7890af;
+  font-size: 12px;
+}
+
+.esa-search input {
+  width: min(170px, 100%);
+  border: 0;
+  background: transparent;
+  color: #263c5a;
+  font-size: 12px;
+}
+
+.esa-search input::placeholder {
+  color: #8b9bb0;
+}
+
+/* =========================================
+   02 — PROJECT APPLICATION
+========================================= */
+
+.esa-project-grid,
+.esa-certificate-grid,
+.esa-skill-grid,
+.esa-education-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.esa-project-card,
+.esa-certificate-card {
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--esa-line);
+  border-radius: 14px;
+  background: #ffffff;
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.esa-project-card:hover,
+.esa-certificate-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px #203b6012;
+}
+
+.esa-project-cover {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 165px;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 80% 10%,
+      #6e8eb9,
+      transparent 55%
+    ),
+    linear-gradient(
+      135deg,
+      #14243f,
+      #3d5c87
+    );
+
+  color: #d9e8ff;
+}
+
+.esa-project-cover > svg {
+  font-size: 48px;
+  transition: transform 0.5s ease;
+}
+
+.esa-project-card:hover .esa-project-cover > svg {
+  transform: scale(1.15) rotate(-8deg);
+}
+
+.esa-cover-number {
+  position: absolute;
+  left: 15px;
+  bottom: -20px;
+  font-family: Georgia, serif;
+  font-size: 115px;
+  color: #ffffff12;
+}
+
+.esa-project-cover img,
+.esa-certificate-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.esa-project-card:hover img {
+  transform: scale(1.05);
+}
+
+.esa-project-body,
+.esa-certificate-body {
+  padding: 22px;
+}
+
+.esa-project-body h2,
+.esa-certificate-body h2 {
+  margin: 10px 0;
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: 400;
+}
+
+.esa-clamped {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.esa-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 15px;
+}
+
+.esa-tags > span {
+  padding: 6px 9px;
+  border: 1px solid #d6e0ed;
+  border-radius: 6px;
+  background: #edf2f9;
+  color: #456387;
+  font-size: 11px;
+}
+
+.esa-project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+/* =========================================
+   03 — SKILLS APPLICATION
+========================================= */
+
+.esa-skill-group,
+.esa-education-card,
+.esa-experience-card {
+  padding: 24px;
+  border: 1px solid var(--esa-line);
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.esa-skill-header,
+.esa-record-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.esa-skill-header > span:last-child,
+.esa-record-top > span {
+  color: #7890ad;
+  font-size: 11px;
+}
+
+.esa-category-icon {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  border: 1px solid #d4dfed;
+  border-radius: 12px;
+
+  background: linear-gradient(
+    145deg,
+    #eaf0f9,
+    #dce6f4
+  );
+
+  color: #426995;
+  font-size: 19px;
+}
+
+.esa-skill-group h2 {
+  margin-bottom: 20px;
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: 400;
+  text-transform: capitalize;
+}
+
+.esa-skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.esa-skill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 11px 7px 7px;
+  border: 1px solid #d9e3ef;
+  border-radius: 8px;
+  background: #f0f4fa;
+  color: #38577d;
+  font-size: 12px;
+  font-weight: 500;
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.esa-skill:hover {
+  transform: translateY(-4px);
+  background: #dfe9f8;
+  box-shadow: 0 7px 15px #203b6012;
+}
+
+.esa-skill-letter {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 6px;
+  background: #28466e;
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+/* =========================================
+   04 — EXPERIENCE APPLICATION
+========================================= */
+
+.esa-timeline {
+  position: relative;
+  display: grid;
+  gap: 20px;
+  padding-left: 25px;
+  margin-left: 8px;
+  border-left: 1px solid #bdcde2;
+}
+
+.esa-timeline-item {
+  position: relative;
+}
+
+.esa-timeline-dot {
+  position: absolute;
+  top: 28px;
+  left: -32px;
+  width: 13px;
+  height: 13px;
+  border: 3px solid #f0f3f9;
+  border-radius: 50%;
+  background: #5377a8;
+  box-shadow: 0 0 0 1px #8fa9cc;
+}
+
+.esa-experience-card h2,
+.esa-education-card h2 {
+  margin: 10px 0;
+  font-family: Georgia, serif;
+  font-size: 27px;
+  font-weight: 400;
+}
+
+.esa-experience-card h3,
+.esa-education-card h3,
+.esa-certificate-body h3 {
+  margin: 8px 0 15px;
+  color: #50719a;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.esa-experience-card ul {
+  padding-left: 20px;
+  color: #63748e;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   05 — EDUCATION APPLICATION
+========================================= */
+
+.esa-education-card {
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.esa-education-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px #203b6010;
+}
+
+.esa-grade {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 16px;
+  margin-top: 20px;
+  border: 1px solid #d9e3f0;
+  border-radius: 10px;
+  background: #edf2f9;
+}
+
+.esa-grade strong {
+  color: #294b77;
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: 400;
+}
+
+/* =========================================
+   06 — CERTIFICATIONS APPLICATION
+========================================= */
+
+.esa-certificate-cover {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  height: 160px;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at center,
+      #526d96,
+      transparent 70%
+    ),
+    #1b304e;
+
+  color: #e4c992;
+}
+
+.esa-certificate-cover > svg {
+  font-size: 52px;
+  transition: transform 0.4s ease;
+}
+
+.esa-certificate-card:hover
+.esa-certificate-cover > svg {
+  transform: scale(1.15);
+}
+
+.esa-certificate-cover > span {
+  color: #d8e3f5;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+}
+
+.esa-certificate-cover img {
+  object-fit: contain;
+}
+
+.esa-certificate-body .esa-link {
+  margin-top: 15px;
+}
+
+/* =========================================
+   07 — CONTACT APPLICATION
+========================================= */
+
+.esa-contact-hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(25px, 4vw, 45px);
+  border-radius: 16px;
+
+  background:
+    radial-gradient(
+      circle at 90% 0%,
+      #5478ac,
+      transparent 60%
+    ),
+    linear-gradient(
+      135deg,
+      #14243d,
+      #2c486f
+    );
+
+  color: #ffffff;
+}
+
+.esa-contact-hero > small {
+  position: relative;
+  color: #a9c4e9;
+}
+
+.esa-contact-hero h2 {
+  position: relative;
+  margin: 18px 0 25px;
+  font-family: Georgia, serif;
+  font-size: clamp(30px, 4vw, 52px);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+.esa-contact-hero h2 em {
+  color: #b8d1f4;
+}
+
+.esa-contact-decoration {
+  position: absolute;
+  right: 5%;
+  top: 10%;
+  font-size: clamp(100px, 18vw, 220px);
+  color: #ffffff08;
+  transform: rotate(-15deg);
+  pointer-events: none;
+
+  animation: esaContactFloat 6s ease-in-out infinite;
+}
+
+@keyframes esaContactFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-15deg);
+  }
+
+  50% {
+    transform: translateY(-15px) rotate(-10deg);
+  }
+}
+
+.esa-contact-cta {
+  position: relative;
+  background: #e2edff;
+  color: #1b3456;
+}
+
+.esa-contact-cta:hover {
+  background: #ffffff;
+}
+
+.esa-contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.esa-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid var(--esa-line);
+  border-radius: 11px;
+  background: #ffffff;
+}
+
+.esa-contact-item > svg {
+  flex-shrink: 0;
+  color: #6687b3;
+  font-size: 18px;
+}
+
+.esa-contact-item > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.esa-contact-item small,
+.esa-contact-item a,
+.esa-contact-item strong {
+  display: block;
+}
+
+.esa-contact-item a,
+.esa-contact-item strong {
+  margin-top: 6px;
+  color: #294b77;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.esa-contact-item button {
+  border: 0;
+  background: transparent;
+  color: #52739e;
+  padding: 6px;
+}
+
+.esa-copy-status {
+  margin-top: 8px !important;
+  min-height: 20px;
+}
+
+.esa-social-heading {
+  margin: 15px 0 !important;
+  font-family: Georgia, serif;
+  font-size: 24px;
+  font-weight: 400;
+}
+
+.esa-social-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.esa-social {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px;
+  border: 1px solid var(--esa-line);
+  border-radius: 10px;
+  background: #ffffff;
+  color: #294b77;
+  font-size: 12px;
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease;
+}
+
+.esa-social:hover {
+  transform: translateY(-4px);
+  background: #e4edf9;
+}
+
+.esa-social > svg:first-child {
+  flex-shrink: 0;
+  font-size: 19px;
+}
+
+.esa-social > span {
+  flex: 1;
+}
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 900px) {
+  .esa-root {
+    padding: 28px;
+  }
+
+  .esa-about-grid {
+    gap: 20px;
+  }
+
+  .esa-social-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 650px) {
+  .esa-root {
+    padding: 22px 18px;
+  }
+
+  .esa-heading {
+    margin-bottom: 22px;
+  }
+
+  .esa-about-grid,
+  .esa-project-grid,
+  .esa-certificate-grid,
+  .esa-skill-grid,
+  .esa-education-grid,
+  .esa-contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .esa-portrait {
+    width: min(250px, 100%);
+    margin: auto;
+  }
+
+  .esa-statistics,
+  .esa-social-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .esa-stat {
+    padding: 16px 12px;
+  }
+
+  .esa-stat strong {
+    font-size: 28px;
+  }
+
+  .esa-toolbar {
+    align-items: stretch;
+  }
+
+  .esa-search {
+    width: 100%;
+  }
+
+  .esa-search input {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .esa-project-body,
+  .esa-certificate-body,
+  .esa-skill-group,
+  .esa-education-card,
+  .esa-experience-card {
+    padding: 18px;
+  }
+
+  .esa-timeline {
+    padding-left: 17px;
+    margin-left: 4px;
+  }
+
+  .esa-timeline-dot {
+    left: -24px;
+  }
+
+  .esa-heading h1 {
+    font-size: 38px;
+  }
+
+  .esa-biography h2 {
+    font-size: 29px;
+  }
+
+  .esa-contact-hero h2 {
+    font-size: 34px;
+  }
+}
+
+@media (max-width: 360px) {
+  .esa-root {
+    padding: 18px 12px;
+  }
+
+  .esa-social-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .esa-heading h1 {
+    font-size: 32px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY — REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .esa-root *,
+  .esa-root *::before,
+  .esa-root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* =========================================
+   EDITORIAL SPLIT — FINAL PREMIUM POLISH
+========================================= */
+
+.esa-root {
+  padding: clamp(20px, 2.5vw, 36px);
+  min-width: 0;
+  background: #f0f3f9;
+}
+
+.esa-root p {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   APPLICATION HEADINGS
+========================================= */
+
+.esa-heading {
+  margin-bottom: 22px;
+}
+
+.esa-kicker {
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 10px;
+}
+
+.esa-kicker > span {
+  width: 26px;
+  height: 26px;
+}
+
+.esa-heading h1 {
+  font-size: clamp(32px, 3.2vw, 48px);
+  line-height: 1.08;
+  margin-bottom: 8px;
+  letter-spacing: -0.045em;
+}
+
+.esa-heading > p {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   01 — ABOUT APPLICATION
+========================================= */
+
+.esa-about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.esa-portrait {
+  width: 100%;
+  max-width: 220px;
+  padding: 7px;
+  border-radius: 13px;
+  overflow: hidden;
+  background: #ffffff;
+
+  box-shadow:
+    0 8px 25px rgba(24, 45, 75, 0.08);
+}
+
+.esa-portrait > img,
+.esa-monogram {
+  width: 100%;
+  height: clamp(160px, 25vh, 240px);
+  aspect-ratio: auto;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 8px;
+  background-color: #e1e8f2;
+}
+
+.esa-monogram {
+  background: linear-gradient(
+    145deg,
+    #243b60,
+    #7696c0
+  );
+
+  font-size: 52px;
+}
+
+.esa-portrait > span {
+  padding: 9px 4px 4px;
+  font-size: 8px;
+}
+
+.esa-biography {
+  padding: 4px 0;
+  min-width: 0;
+}
+
+.esa-biography h2 {
+  font-size: clamp(25px, 2.6vw, 36px);
+  line-height: 1.15;
+  margin: 7px 0;
+}
+
+.esa-biography h3 {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.esa-biography > p {
+  margin-bottom: 15px;
+  line-height: 1.75;
+}
+
+.esa-location {
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+
+.esa-objective {
+  padding: 12px 15px;
+  margin-bottom: 14px;
+  border-radius: 0 8px 8px 0;
+}
+
+.esa-objective p {
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.esa-primary {
+  padding: 10px 15px;
+}
+
+/* ABOUT STATISTICS */
+
+.esa-statistics {
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.esa-stat {
+  padding: 14px 16px;
+  gap: 4px;
+  border-radius: 10px;
+  min-height: 85px;
+
+  background: linear-gradient(
+    145deg,
+    #ffffff,
+    #f7f9fc
+  );
+}
+
+.esa-stat strong {
+  font-size: 29px;
+  line-height: 1.2;
+}
+
+.esa-stat > span {
+  font-size: 11px;
+}
+
+.esa-stat:hover {
+  transform: translateY(-4px);
+  border-color: #9bb3d3;
+
+  box-shadow:
+    0 10px 24px rgba(34, 61, 98, 0.1);
+}
+
+/* =========================================
+   SEARCH TOOLBAR
+========================================= */
+
+.esa-toolbar {
+  padding: 9px 0;
+  margin-bottom: 16px;
+  gap: 12px;
+}
+
+.esa-search {
+  padding: 9px 12px;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.esa-search:focus-within {
+  border-color: #8ba7cc;
+  box-shadow: 0 0 0 3px #8ba7cc20;
+}
+
+.esa-search input {
+  min-width: 0;
+}
+
+/* =========================================
+   02 — PROJECT APPLICATION
+========================================= */
+
+.esa-project-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.esa-project-grid > div {
+  min-width: 0;
+}
+
+.esa-project-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+}
+
+.esa-project-cover {
+  height: clamp(120px, 18vh, 170px);
+}
+
+.esa-project-cover > svg {
+  font-size: 38px;
+}
+
+.esa-cover-number {
+  font-size: 90px;
+  bottom: -15px;
+}
+
+.esa-project-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 16px;
+}
+
+.esa-project-body h2 {
+  font-size: 23px;
+  margin: 7px 0 9px;
+}
+
+.esa-project-body p {
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.esa-tags {
+  gap: 5px;
+  margin-top: 12px;
+}
+
+.esa-tags > span {
+  padding: 5px 8px;
+  font-size: 10px;
+  border-radius: 5px;
+}
+
+.esa-project-actions {
+  margin-top: auto;
+  padding-top: 15px;
+  gap: 7px;
+}
+
+.esa-link {
+  padding: 9px 12px;
+  font-size: 11px;
+}
+
+.esa-project-card:hover {
+  border-color: #a7bddb;
+
+  box-shadow:
+    0 12px 30px rgba(32, 59, 96, 0.1);
+}
+
+/* =========================================
+   03 — SKILLS APPLICATION
+========================================= */
+
+.esa-skill-grid {
+  gap: 15px;
+}
+
+.esa-skill-group {
+  min-width: 0;
+  padding: 18px;
+  border-radius: 12px;
+
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.esa-skill-group:hover {
+  border-color: #9eb7d8;
+
+  box-shadow:
+    0 10px 25px rgba(32, 59, 96, 0.07);
+}
+
+.esa-skill-header {
+  margin-bottom: 12px;
+}
+
+.esa-category-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  font-size: 16px;
+}
+
+.esa-skill-group h2 {
+  font-size: 23px;
+  margin-bottom: 14px;
+}
+
+.esa-skill-list {
+  gap: 7px;
+}
+
+.esa-skill {
+  padding: 6px 9px 6px 6px;
+  font-size: 12px;
+  border-radius: 7px;
+  max-width: 100%;
+}
+
+.esa-skill-letter {
+  width: 23px;
+  height: 23px;
+  flex-shrink: 0;
+  font-size: 9px;
+}
+
+.esa-skill:hover {
+  transform: translateY(-3px);
+  border-color: #a0b7d6;
+  background: #e0eaf8;
+}
+
+/* =========================================
+   04 — EXPERIENCE APPLICATION
+========================================= */
+
+.esa-timeline {
+  gap: 16px;
+}
+
+.esa-experience-card {
+  padding: 18px 20px;
+  border-radius: 12px;
+
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.esa-experience-card:hover {
+  border-color: #9eb7d8;
+
+  box-shadow:
+    0 10px 25px rgba(32, 59, 96, 0.08);
+}
+
+.esa-record-top {
+  margin-bottom: 12px;
+}
+
+.esa-experience-card h2 {
+  font-size: 25px;
+  margin: 7px 0;
+}
+
+.esa-experience-card h3 {
+  font-size: 14px;
+  margin: 6px 0 12px;
+}
+
+.esa-experience-card p {
+  font-size: 13px;
+}
+
+.esa-experience-card ul {
+  margin: 12px 0;
+  line-height: 1.7;
+}
+
+.esa-timeline-dot {
+  top: 24px;
+}
+
+/* =========================================
+   05 — EDUCATION APPLICATION
+========================================= */
+
+.esa-education-grid {
+  gap: 15px;
+}
+
+.esa-education-card {
+  min-width: 0;
+  padding: 18px;
+  border-radius: 12px;
+}
+
+.esa-education-card h2 {
+  font-size: 24px;
+  margin: 8px 0;
+}
+
+.esa-education-card h3 {
+  font-size: 13px;
+  margin: 6px 0 10px;
+}
+
+.esa-education-card p {
+  font-size: 13px;
+}
+
+.esa-grade {
+  margin-top: 14px;
+  padding: 11px 13px;
+  border-radius: 8px;
+}
+
+.esa-grade strong {
+  font-size: 23px;
+}
+
+.esa-grade small {
+  font-size: 9px;
+}
+
+/* =========================================
+   06 — CERTIFICATIONS APPLICATION
+========================================= */
+
+.esa-certificate-grid {
+  gap: 15px;
+}
+
+.esa-certificate-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+}
+
+.esa-certificate-cover {
+  height: clamp(125px, 20vh, 180px);
+  gap: 10px;
+}
+
+.esa-certificate-cover > svg {
+  font-size: 42px;
+}
+
+.esa-certificate-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 7px;
+}
+
+.esa-certificate-body {
+  padding: 16px;
+  flex: 1;
+}
+
+.esa-certificate-body h2 {
+  font-size: 23px;
+  margin: 7px 0;
+}
+
+.esa-certificate-body h3 {
+  font-size: 13px;
+  margin: 7px 0;
+}
+
+.esa-certificate-body p {
+  font-size: 12px;
+}
+
+.esa-certificate-body .esa-link {
+  margin-top: 12px;
+}
+
+/* =========================================
+   07 — CONTACT APPLICATION
+========================================= */
+
+.esa-contact-hero {
+  padding: clamp(22px, 3vw, 34px);
+  border-radius: 14px;
+
+  background:
+    radial-gradient(
+      circle at 90% 0%,
+      #5478ac,
+      transparent 60%
+    ),
+    linear-gradient(
+      135deg,
+      #14243d,
+      #2c486f
+    );
+}
+
+.esa-contact-hero h2 {
+  font-size: clamp(30px, 3.5vw, 46px);
+  margin: 12px 0 18px;
+}
+
+.esa-contact-decoration {
+  font-size: clamp(90px, 15vw, 180px);
+}
+
+.esa-contact-cta {
+  padding: 10px 15px;
+}
+
+.esa-contact-grid {
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.esa-contact-item {
+  padding: 13px;
+  gap: 10px;
+  border-radius: 10px;
+}
+
+.esa-contact-item > svg {
+  font-size: 16px;
+}
+
+.esa-contact-item a,
+.esa-contact-item strong {
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.esa-copy-status {
+  min-height: 0;
+}
+
+.esa-copy-status:empty {
+  display: none;
+}
+
+.esa-social-heading {
+  font-size: 23px;
+  margin: 18px 0 12px !important;
+}
+
+.esa-social-grid {
+  gap: 9px;
+}
+
+.esa-social {
+  padding: 12px;
+  border-radius: 9px;
+  font-size: 12px;
+}
+
+.esa-social > svg:first-child {
+  font-size: 17px;
+}
+
+.esa-social:hover {
+  border-color: #9eb7d8;
+  transform: translateY(-3px);
+}
+
+/* =========================================
+   EMPTY APPLICATION STATES
+========================================= */
+
+.esa-empty {
+  min-height: 150px;
+  padding: 22px;
+  gap: 12px;
+}
+
+.esa-empty > svg {
+  font-size: 28px;
+}
+
+/* =========================================
+   SMOOTH APPLICATION INTERACTIONS
+========================================= */
+
+.esa-root button:active {
+  transform: scale(0.97);
+}
+
+.esa-root a,
+.esa-root button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.esa-project-card,
+.esa-certificate-card,
+.esa-skill-group,
+.esa-education-card,
+.esa-experience-card {
+  min-width: 0;
+}
+
+/* =========================================
+   SMALL LAPTOP SCREENS
+========================================= */
+
+@media (min-width: 901px) and (max-height: 800px) {
+  .esa-root {
+    padding: 22px 28px;
+  }
+
+  .esa-heading {
+    margin-bottom: 17px;
+  }
+
+  .esa-heading h1 {
+    font-size: 38px;
+  }
+
+  .esa-about-grid {
+    grid-template-columns: 185px minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .esa-portrait > img,
+  .esa-monogram {
+    height: 185px;
+  }
+
+  .esa-biography h2 {
+    font-size: 29px;
+  }
+
+  .esa-statistics {
+    margin-top: 16px;
+  }
+
+  .esa-stat {
+    min-height: 75px;
+    padding: 11px 13px;
+  }
+
+  .esa-stat strong {
+    font-size: 26px;
+  }
+}
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 900px) {
+  .esa-root {
+    padding: 24px;
+  }
+
+  .esa-about-grid {
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .esa-social-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 650px) {
+  .esa-root {
+    padding: 20px 16px;
+  }
+
+  .esa-heading {
+    margin-bottom: 20px;
+  }
+
+  .esa-heading h1 {
+    font-size: 34px;
+  }
+
+  .esa-about-grid,
+  .esa-project-grid,
+  .esa-skill-grid,
+  .esa-education-grid,
+  .esa-certificate-grid,
+  .esa-contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .esa-about-grid {
+    gap: 18px;
+  }
+
+  .esa-portrait {
+    width: 100%;
+    max-width: 200px;
+    margin: 0 auto;
+  }
+
+  .esa-portrait > img,
+  .esa-monogram {
+    height: 210px;
+  }
+
+  .esa-biography {
+    padding: 0;
+  }
+
+  .esa-biography h2 {
+    font-size: 28px;
+  }
+
+  .esa-statistics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    margin-top: 18px;
+  }
+
+  .esa-stat {
+    padding: 12px;
+  }
+
+  .esa-stat strong {
+    font-size: 26px;
+  }
+
+  .esa-toolbar {
+    gap: 10px;
+  }
+
+  .esa-search {
+    width: 100%;
+  }
+
+  .esa-search input {
+    width: 100%;
+  }
+
+  .esa-project-cover,
+  .esa-certificate-cover {
+    height: 155px;
+  }
+
+  .esa-project-body,
+  .esa-certificate-body,
+  .esa-skill-group,
+  .esa-education-card,
+  .esa-experience-card {
+    padding: 16px;
+  }
+
+  .esa-contact-hero {
+    padding: 24px 18px;
+  }
+
+  .esa-contact-hero h2 {
+    font-size: 32px;
+  }
+
+  .esa-social-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .esa-social {
+    padding: 11px;
+  }
+}
+
+@media (max-width: 360px) {
+  .esa-root {
+    padding: 16px 12px;
+  }
+
+  .esa-heading h1 {
+    font-size: 30px;
+  }
+
+  .esa-social-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .esa-root *,
+  .esa-root *::before,
+  .esa-root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* =========================================
+   ABOUT — PREMIUM PROFILE PHOTO
+========================================= */
+
+.esa-about-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+  gap: 36px;
+  align-items: center;
+}
+
+.esa-portrait {
+  width: 100%;
+  max-width: 340px;
+  padding: 8px;
+  border-radius: 16px;
+  box-sizing: border-box;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.esa-portrait > img {
+  display: block;
+  width: 100%;
+  height: 320px;
+  aspect-ratio: auto;
+  object-fit: cover;
+  object-position: center 40%;
+  border-radius: 10px;
+}
+
+.esa-monogram {
+  width: 100%;
+  height: 320px;
+  aspect-ratio: auto;
+  font-size: 85px;
+  border-radius: 10px;
+}
+
+.esa-portrait > span {
+  padding: 12px 6px 6px;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+}
+
+.esa-biography {
+  padding: 10px 0;
+}
+
+.esa-biography > p {
+  max-width: 950px;
+  line-height: 1.8;
+}
+
+/* MAXIMIZED WINDOW */
+
+.es-app-window.is-maximized .esa-about-grid {
+  grid-template-columns: 380px minmax(0, 1fr);
+  gap: 42px;
+}
+
+.es-app-window.is-maximized .esa-portrait {
+  max-width: 380px;
+}
+
+.es-app-window.is-maximized .esa-portrait > img,
+.es-app-window.is-maximized .esa-monogram {
+  height: 350px;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .esa-about-grid,
+  .es-app-window.is-maximized .esa-about-grid {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .esa-portrait > img,
+  .esa-monogram,
+  .es-app-window.is-maximized .esa-portrait > img,
+  .es-app-window.is-maximized .esa-monogram {
+    height: 280px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .esa-about-grid,
+  .es-app-window.is-maximized .esa-about-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .esa-portrait,
+  .es-app-window.is-maximized .esa-portrait {
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  .esa-portrait > img,
+  .esa-monogram,
+  .es-app-window.is-maximized .esa-portrait > img,
+  .es-app-window.is-maximized .esa-monogram {
+    height: 300px;
+  }
+}
+/* =========================================
+   EDITORIAL SPLIT — CINEMATIC MOTION SYSTEM
+========================================= */
+
+/* ANIMATION KEYFRAMES */
+
+@keyframes esaPhotoReveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0;
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+}
+
+@keyframes esaTextReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes esaLightSweep {
+  0% {
+    transform: translateX(-160%) skewX(-20deg);
+  }
+
+  100% {
+    transform: translateX(260%) skewX(-20deg);
+  }
+}
+
+@keyframes esaTimelineReveal {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes esaAmbientMotion {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes esaIconFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* =========================================
+   GLOBAL CINEMATIC HEADINGS
+========================================= */
+
+.esa-heading h1 {
+  animation: esaTextReveal 0.75s
+    cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.esa-heading > p {
+  animation: esaTextReveal 0.7s
+    cubic-bezier(0.22, 1, 0.36, 1)
+    0.12s both;
+}
+
+.esa-kicker {
+  animation: esaTextReveal 0.6s ease both;
+}
+
+/* =========================================
+   01 — ABOUT APPLICATION
+========================================= */
+
+.esa-portrait > img,
+.esa-monogram {
+  animation: esaPhotoReveal 0.95s
+    cubic-bezier(0.77, 0, 0.175, 1) both;
+}
+
+.esa-portrait > img {
+  transition: transform 0.8s
+    cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.esa-portrait:hover > img {
+  transform: scale(1.035);
+}
+
+.esa-biography > small,
+.esa-biography > h2,
+.esa-biography > h3,
+.esa-biography > p,
+.esa-biography > button {
+  animation: esaTextReveal 0.7s
+    cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.esa-biography > h2 {
+  animation-delay: 0.1s;
+}
+
+.esa-biography > h3 {
+  animation-delay: 0.18s;
+}
+
+.esa-biography > p {
+  animation-delay: 0.25s;
+}
+
+.esa-biography > button {
+  animation-delay: 0.32s;
+}
+
+.esa-stat {
+  position: relative;
+  overflow: hidden;
+
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
+}
+
+.esa-stat strong {
+  animation: esaTextReveal 0.8s ease 0.2s both;
+}
+
+.esa-stat:hover {
+  transform: translateY(-5px);
+}
+
+/* =========================================
+   02 — PROJECT EXPLORER
+========================================= */
+
+.esa-project-card {
+  overflow: hidden;
+
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.5s ease,
+    border-color 0.4s ease;
+}
+
+.esa-project-cover {
+  position: relative;
+  overflow: hidden;
+}
+
+.esa-project-cover img {
+  transition: transform 0.9s
+    cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.esa-project-cover > svg {
+  transition: transform 0.6s ease;
+}
+
+.esa-project-card:hover {
+  transform: translateY(-5px);
+
+  box-shadow:
+    0 18px 35px rgba(25, 48, 82, 0.13);
+}
+
+.esa-project-card:hover .esa-project-cover img {
+  transform: scale(1.08);
+}
+
+.esa-project-card:hover .esa-project-cover > svg {
+  transform: scale(1.15) rotate(-5deg);
+}
+
+.esa-cover-number {
+  transition: transform 0.7s ease;
+}
+
+.esa-project-card:hover .esa-cover-number {
+  transform: translateY(-8px);
+}
+
+/* =========================================
+   03 — TECHNICAL TOOLKIT
+========================================= */
+
+.esa-skill {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.esa-skill:hover {
+  transform: translateY(-4px) scale(1.035);
+
+  box-shadow:
+    0 6px 15px rgba(34, 61, 98, 0.12);
+}
+
+.esa-skill-letter {
+  transition:
+    transform 0.4s ease,
+    background 0.4s ease;
+}
+
+.esa-skill:hover .esa-skill-letter {
+  transform: rotate(-8deg) scale(1.1);
+}
+
+.esa-skill-group:hover .esa-category-icon {
+  animation: esaIconFloat 1.8s ease-in-out infinite;
+}
+
+/* =========================================
+   04 — EXPERIENCE TIMELINE
+========================================= */
+
+.esa-timeline {
+  animation: esaTimelineReveal 0.85s
+    cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.esa-timeline-dot {
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.esa-timeline-item:hover .esa-timeline-dot {
+  transform: scale(1.3);
+
+  box-shadow:
+    0 0 0 6px rgba(113, 153, 210, 0.2);
+}
+
+.esa-experience-card {
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.esa-experience-card:hover {
+  transform: translateX(4px);
+}
+
+/* =========================================
+   05 — EDUCATION
+========================================= */
+
+.esa-education-card {
+  transition:
+    transform 0.5s ease,
+    box-shadow 0.5s ease;
+}
+
+.esa-education-card:hover {
+  transform: translateY(-5px);
+
+  box-shadow:
+    0 15px 30px rgba(25, 48, 82, 0.1);
+}
+
+.esa-grade {
+  position: relative;
+  overflow: hidden;
+}
+
+.esa-grade strong {
+  animation: esaTextReveal 0.8s ease 0.2s both;
+}
+
+/* =========================================
+   06 — CERTIFICATION GALLERY
+========================================= */
+
+.esa-certificate-card {
+  overflow: hidden;
+
+  transition:
+    transform 0.5s ease,
+    box-shadow 0.5s ease;
+}
+
+.esa-certificate-cover {
+  position: relative;
+  overflow: hidden;
+}
+
+.esa-certificate-cover img {
+  transition: transform 0.8s
+    cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.esa-certificate-card:hover {
+  transform: translateY(-5px);
+
+  box-shadow:
+    0 16px 35px rgba(25, 48, 82, 0.12);
+}
+
+.esa-certificate-card:hover img {
+  transform: scale(1.045);
+}
+
+/* CINEMATIC LIGHT REFLECTION */
+
+.esa-certificate-cover::after,
+.esa-project-cover::after,
+.esa-grade::after,
+.esa-stat::after {
+  content: "";
+
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 45%;
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.32),
+    transparent
+  );
+
+  transform: translateX(-160%) skewX(-20deg);
+
+  pointer-events: none;
+}
+
+.esa-certificate-card:hover .esa-certificate-cover::after,
+.esa-project-card:hover .esa-project-cover::after,
+.esa-grade:hover::after,
+.esa-stat:hover::after {
+  animation: esaLightSweep 0.9s ease both;
+}
+
+/* =========================================
+   07 — CONTACT APPLICATION
+========================================= */
+
+.esa-contact-hero {
+  position: relative;
+  overflow: hidden;
+
+  background: linear-gradient(
+    125deg,
+    #14243d,
+    #2c486f,
+    #5478ac,
+    #14243d
+  );
+
+  background-size: 250% 250%;
+
+  animation: esaAmbientMotion 14s
+    ease-in-out infinite;
+}
+
+.esa-contact-hero h2 {
+  animation: esaTextReveal 0.9s
+    cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.esa-contact-decoration {
+  animation: esaIconFloat 6s
+    ease-in-out infinite;
+}
+
+.esa-contact-cta,
+.esa-primary,
+.esa-social,
+.esa-link {
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    background-color 0.35s ease;
+}
+
+.esa-contact-cta:hover,
+.esa-primary:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 8px 24px rgba(20, 36, 61, 0.22);
+}
+
+.esa-social:hover {
+  transform: translateY(-4px);
+}
+
+/* =========================================
+   TOUCH DEVICE OPTIMIZATION
+========================================= */
+
+@media (hover: none), (pointer: coarse) {
+
+  .esa-project-card:hover,
+  .esa-certificate-card:hover,
+  .esa-education-card:hover,
+  .esa-experience-card:hover,
+  .esa-stat:hover,
+  .esa-skill:hover,
+  .esa-social:hover {
+    transform: none;
+  }
+
+  .esa-contact-hero,
+  .esa-contact-decoration,
+  .esa-skill-group:hover .esa-category-icon {
+    animation: none;
+  }
+
+  .esa-project-cover img,
+  .esa-certificate-cover img,
+  .esa-portrait > img {
+    transform: none !important;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .esa-root *,
+  .esa-root *::before,
+  .esa-root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .esa-portrait > img,
+  .esa-monogram,
+  .esa-timeline {
+    clip-path: none !important;
+  }
+}
+/* =========================================
+   EDITORIAL SPLIT
+   FINAL RESPONSIVE APPLICATION SYSTEM
+========================================= */
+
+@media (max-width: 900px) {
+
+  .esa-root {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 100%;
+    padding: 24px;
+    overflow-wrap: anywhere;
+  }
+
+  .esa-root img {
+    max-width: 100%;
+  }
+
+  .esa-root p {
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  /* APPLICATION HEADINGS */
+
+  .esa-heading {
+    margin-bottom: 24px;
+  }
+
+  .esa-heading h1 {
+    font-size: clamp(32px, 5vw, 46px);
+    line-height: 1.12;
+  }
+
+  .esa-heading > p {
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  /* TOUCH FRIENDLY BUTTONS */
+
+  .esa-primary,
+  .esa-link,
+  .esa-contact-cta,
+  .esa-text-button {
+    min-height: 44px;
+    max-width: 100%;
+    padding: 11px 15px;
+    font-size: 13px;
+    white-space: normal;
+    touch-action: manipulation;
+  }
+
+  /* GRID SAFETY */
+
+  .esa-about-grid > *,
+  .esa-project-grid > *,
+  .esa-skill-grid > *,
+  .esa-education-grid > *,
+  .esa-certificate-grid > *,
+  .esa-contact-grid > *,
+  .esa-social-grid > *,
+  .esa-statistics > *,
+  .esa-timeline-item {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* SEARCH */
+
+  .esa-search {
+    min-height: 46px;
+    max-width: 100%;
+  }
+
+  .esa-search > svg {
+    flex-shrink: 0;
+  }
+
+  .esa-search input {
+    min-width: 0;
+    font-size: 16px;
+  }
+
+  /* LIGHTER MOBILE ANIMATIONS */
+
+  .esa-contact-hero,
+  .esa-contact-decoration {
+    animation: none;
+  }
+
+  .esa-heading h1,
+  .esa-heading > p,
+  .esa-kicker,
+  .esa-biography > small,
+  .esa-biography > h2,
+  .esa-biography > h3,
+  .esa-biography > p,
+  .esa-biography > button,
+  .esa-stat strong,
+  .esa-grade strong,
+  .esa-contact-hero h2 {
+    animation-duration: 0.4s;
+    animation-delay: 0s;
+  }
+
+  .esa-portrait > img,
+  .esa-monogram {
+    animation-duration: 0.45s;
+  }
+
+  .esa-timeline {
+    animation: none;
+    clip-path: none;
+  }
+}
+
+
+/* =========================================
+   MOBILE APPLICATION LAYOUT
+========================================= */
+
+@media (max-width: 650px) {
+
+  .esa-root {
+    padding: 22px 16px 28px;
+  }
+
+  .esa-heading {
+    margin-bottom: 22px;
+  }
+
+  .esa-heading h1 {
+    font-size: clamp(30px, 8vw, 40px);
+    letter-spacing: -0.045em;
+  }
+
+  .esa-kicker {
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    gap: 8px;
+  }
+
+  .esa-kicker > span {
+    flex-shrink: 0;
+    width: 27px;
+    height: 27px;
+  }
+
+  /* =====================================
+     01 — ABOUT APPLICATION
+  ===================================== */
+
+  .esa-about-grid,
+  .es-app-window.is-maximized .esa-about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+  }
+
+  .esa-portrait,
+  .es-app-window.is-maximized .esa-portrait {
+    width: 100%;
+    max-width: 280px;
+    margin: 0 auto;
+    padding: 7px;
+    border-radius: 14px;
+  }
+
+  .esa-portrait > img,
+  .esa-monogram,
+  .es-app-window.is-maximized .esa-portrait > img,
+  .es-app-window.is-maximized .esa-monogram {
+    width: 100%;
+    height: clamp(220px, 65vw, 290px);
+    object-fit: contain;
+    object-position: center;
+    border-radius: 9px;
+  }
+
+  .esa-monogram {
+    font-size: 65px;
+  }
+
+  .esa-portrait > span {
+    padding: 10px 4px 5px;
+    font-size: 9px;
+  }
+
+  .esa-biography {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+  }
+
+  .esa-biography h2 {
+    font-size: 29px;
+    line-height: 1.2;
+  }
+
+  .esa-biography h3 {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .esa-biography > p {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .esa-location {
+    flex-wrap: wrap;
+  }
+
+  .esa-objective {
+    padding: 15px;
+    margin-bottom: 18px;
+  }
+
+  .esa-objective p {
+    font-size: 13px;
+  }
+
+  .esa-statistics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .esa-stat {
+    min-height: 95px;
+    padding: 15px 12px;
+  }
+
+  .esa-stat strong {
+    font-size: 30px;
+  }
+
+  .esa-stat > span {
+    font-size: 11px;
+  }
+
+
+  /* =====================================
+     02 — PROJECT APPLICATION
+  ===================================== */
+
+  .esa-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .esa-search {
+    width: 100%;
+    padding: 11px 13px;
+  }
+
+  .esa-search input {
+    width: 100%;
+    flex: 1;
+    min-width: 0;
+    font-size: 16px;
+  }
+
+  .esa-project-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .esa-project-card {
+    height: auto;
+    min-width: 0;
+    border-radius: 13px;
+  }
+
+  .esa-project-cover {
+    height: auto;
+    aspect-ratio: 16 / 10;
+    min-height: 150px;
+  }
+
+  .esa-project-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .esa-project-cover > svg {
+    font-size: 40px;
+  }
+
+  .esa-cover-number {
+    font-size: 90px;
+  }
+
+  .esa-project-body {
+    padding: 17px;
+  }
+
+  .esa-project-body h2 {
+    font-size: 25px;
+    line-height: 1.2;
+  }
+
+  .esa-project-body p {
+    font-size: 13px;
+    line-height: 1.75;
+  }
+
+  .esa-tags {
+    gap: 6px;
+    margin-top: 14px;
+  }
+
+  .esa-tags > span {
+    max-width: 100%;
+    padding: 6px 9px;
+    font-size: 11px;
+  }
+
+  .esa-project-actions {
+    flex-wrap: wrap;
+    gap: 9px;
+    padding-top: 18px;
+  }
+
+  .esa-project-actions > * {
+    max-width: 100%;
+    min-height: 44px;
+  }
+
+
+  /* =====================================
+     03 — SKILLS APPLICATION
+  ===================================== */
+
+  .esa-skill-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .esa-skill-group {
+    padding: 18px;
+    border-radius: 12px;
+  }
+
+  .esa-skill-header {
+    gap: 10px;
+    margin-bottom: 15px;
+  }
+
+  .esa-category-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+
+  .esa-skill-group h2 {
+    font-size: 25px;
+    margin-bottom: 16px;
+  }
+
+  .esa-skill-list {
+    gap: 8px;
+  }
+
+  .esa-skill {
+    min-width: 0;
+    max-width: 100%;
+    min-height: 36px;
+    padding: 7px 10px 7px 7px;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  .esa-skill-letter {
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+  }
+
+
+  /* =====================================
+     04 — EXPERIENCE APPLICATION
+  ===================================== */
+
+  .esa-timeline {
+    width: calc(100% - 5px);
+    margin-left: 5px;
+    padding-left: 16px;
+    gap: 16px;
+  }
+
+  .esa-timeline-dot {
+    top: 23px;
+    left: -23px;
+    width: 13px;
+    height: 13px;
+  }
+
+  .esa-experience-card {
+    padding: 17px;
+    border-radius: 12px;
+  }
+
+  .esa-record-top {
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .esa-record-top > span {
+    font-size: 11px;
+  }
+
+  .esa-experience-card h2 {
+    font-size: 24px;
+    line-height: 1.2;
+  }
+
+  .esa-experience-card h3 {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .esa-experience-card p,
+  .esa-experience-card ul {
+    font-size: 13px;
+    line-height: 1.75;
+  }
+
+  .esa-experience-card ul {
+    padding-left: 17px;
+  }
+
+
+  /* =====================================
+     05 — EDUCATION APPLICATION
+  ===================================== */
+
+  .esa-education-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .esa-education-card {
+    padding: 18px;
+    border-radius: 12px;
+  }
+
+  .esa-education-card h2 {
+    font-size: 25px;
+    line-height: 1.2;
+  }
+
+  .esa-education-card h3 {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .esa-education-card p {
+    font-size: 13px;
+    line-height: 1.75;
+  }
+
+  .esa-grade {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 13px;
+    margin-top: 16px;
+  }
+
+  .esa-grade strong {
+    font-size: 25px;
+  }
+
+
+  /* =====================================
+     06 — CERTIFICATIONS APPLICATION
+  ===================================== */
+
+  .esa-certificate-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .esa-certificate-card {
+    height: auto;
+    border-radius: 13px;
+  }
+
+  .esa-certificate-cover {
+    height: auto;
+    aspect-ratio: 16 / 10;
+    min-height: 155px;
+  }
+
+  .esa-certificate-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 8px;
+    object-fit: contain;
+  }
+
+  .esa-certificate-cover > svg {
+    font-size: 45px;
+  }
+
+  .esa-certificate-body {
+    padding: 17px;
+  }
+
+  .esa-certificate-body h2 {
+    font-size: 24px;
+    line-height: 1.25;
+  }
+
+  .esa-certificate-body h3 {
+    font-size: 14px;
+  }
+
+  .esa-certificate-body p {
+    font-size: 13px;
+  }
+
+  .esa-certificate-body .esa-link {
+    margin-top: 16px;
+  }
+
+
+  /* =====================================
+     07 — CONTACT APPLICATION
+  ===================================== */
+
+  .esa-contact-hero {
+    padding: 25px 20px;
+    border-radius: 14px;
+  }
+
+  .esa-contact-hero h2 {
+    font-size: clamp(30px, 8vw, 39px);
+    line-height: 1.15;
+    margin: 16px 0 22px;
+  }
+
+  .esa-contact-decoration {
+    font-size: 110px;
+  }
+
+  .esa-contact-cta {
+    min-height: 46px;
+  }
+
+  .esa-contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .esa-contact-item {
+    min-width: 0;
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .esa-contact-item > div {
+    min-width: 0;
+  }
+
+  .esa-contact-item a,
+  .esa-contact-item strong {
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  .esa-contact-item button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    font-size: 15px;
+    touch-action: manipulation;
+  }
+
+  .esa-copy-status {
+    font-size: 12px;
+  }
+
+  .esa-social-heading {
+    font-size: 25px;
+    margin: 24px 0 14px !important;
+  }
+
+  .esa-social-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .esa-social {
+    min-width: 0;
+    min-height: 48px;
+    padding: 12px 10px;
+    gap: 8px;
+    font-size: 12px;
+    touch-action: manipulation;
+  }
+
+  .esa-social > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .esa-social > svg {
+    flex-shrink: 0;
+  }
+
+
+  /* EMPTY STATES */
+
+  .esa-empty {
+    min-height: 160px;
+    padding: 22px 15px;
+  }
+
+  .esa-empty p {
+    font-size: 13px;
+  }
+}
+
+
+/* =========================================
+   SMALL MOBILE DEVICES
+========================================= */
+
+@media (max-width: 380px) {
+
+  .esa-root {
+    padding: 18px 12px 24px;
+  }
+
+  .esa-heading h1 {
+    font-size: 30px;
+  }
+
+  .esa-portrait,
+  .es-app-window.is-maximized .esa-portrait {
+    max-width: 240px;
+  }
+
+  .esa-portrait > img,
+  .esa-monogram,
+  .es-app-window.is-maximized .esa-portrait > img,
+  .es-app-window.is-maximized .esa-monogram {
+    height: 240px;
+  }
+
+  .esa-biography h2 {
+    font-size: 26px;
+  }
+
+  .esa-project-body,
+  .esa-certificate-body,
+  .esa-skill-group,
+  .esa-education-card,
+  .esa-experience-card {
+    padding: 14px;
+  }
+
+  .esa-stat {
+    min-height: 85px;
+    padding: 12px;
+  }
+
+  .esa-stat strong {
+    font-size: 27px;
+  }
+
+  .esa-contact-hero {
+    padding: 22px 16px;
+  }
+
+  .esa-contact-hero h2 {
+    font-size: 29px;
+  }
+
+  .esa-social-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+/* =========================================
+   TOUCH INTERACTION OPTIMIZATION
+========================================= */
+
+@media (hover: none), (pointer: coarse) {
+
+  .esa-primary:hover,
+  .esa-link:hover,
+  .esa-contact-cta:hover,
+  .esa-project-card:hover,
+  .esa-certificate-card:hover,
+  .esa-stat:hover,
+  .esa-skill:hover,
+  .esa-education-card:hover,
+  .esa-experience-card:hover,
+  .esa-social:hover,
+  .esa-skill:hover .esa-skill-letter,
+  .esa-project-card:hover .esa-project-cover > svg,
+  .esa-certificate-card:hover .esa-certificate-cover > svg,
+  .esa-project-card:hover .esa-cover-number,
+  .esa-timeline-item:hover .esa-timeline-dot {
+    transform: none;
+  }
+
+  .esa-certificate-cover::after,
+  .esa-project-cover::after,
+  .esa-grade::after,
+  .esa-stat::after {
+    display: none;
+  }
+
+  .esa-root button,
+  .esa-root a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .esa-root button:active,
+  .esa-link:active,
+  .esa-social:active {
+    transform: scale(0.98);
+  }
+}
+
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .esa-root *,
+  .esa-root *::before,
+  .esa-root *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .esa-portrait > img,
+  .esa-monogram,
+  .esa-timeline {
+    clip-path: none !important;
+  }
+}

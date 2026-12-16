@@ -1,0 +1,62 @@
+/* DevFolio-AI — My Resumes | Black & White */
+.my-resumes-page{min-height:100vh;padding:42px 24px 76px;background:#090909;color:#f5f5f5;font-family:Inter,Arial,sans-serif}
+.my-resumes-page *{box-sizing:border-box}
+.my-resumes-container{max-width:1280px;margin:0 auto}
+.my-resumes-header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-bottom:28px;border-bottom:1px solid #292929;margin-bottom:25px}
+.my-resumes-eyebrow{display:block;color:#9b9b9b;font-size:11px;font-weight:750;letter-spacing:1.8px;margin-bottom:12px}
+.my-resumes-header h1{margin:0;font-size:36px;font-weight:800;letter-spacing:-1.2px;color:#fff}
+.my-resumes-header p{margin:10px 0 0;color:#a9a9a9;font-size:14px;line-height:1.6}
+.my-resumes-header-actions{display:flex;gap:10px;flex-wrap:wrap}
+.my-resumes-page .mr-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:11px 17px;border-radius:10px;font:700 13px Inter,Arial,sans-serif;text-align:center;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.my-resumes-page .mr-btn:disabled{opacity:.5;cursor:not-allowed}
+.my-resumes-page .mr-primary{background:#fff;color:#111;border:1px solid #fff}
+.my-resumes-page .mr-primary:hover:not(:disabled){background:#dedede;border-color:#dedede}
+.my-resumes-page .mr-outline{background:#222;color:#f3f3f3;border:1px solid #494949}
+.my-resumes-page .mr-outline:hover:not(:disabled){background:#323232;border-color:#777}
+.my-resumes-page .mr-danger{background:#1d1d1d;color:#dedede;border:1px solid #555}
+.my-resumes-page .mr-danger:hover:not(:disabled){background:#353535;color:#fff}
+.my-resumes-page .mr-danger-solid{background:#fff;color:#111;border:1px solid #fff}
+.my-resumes-page .mr-danger-solid:hover:not(:disabled){background:#dedede}
+.my-resumes-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:35px}
+.my-resumes-overview .mr-stat{display:flex;flex-direction:column;gap:9px;padding:22px 24px;border:1px solid #303030;border-radius:14px;background:#161616}
+.my-resumes-overview .mr-stat span{color:#a4a4a4;font-size:10px;letter-spacing:1.4px;font-weight:800}
+.my-resumes-overview .mr-stat strong{font-size:30px;line-height:1.2;color:#fff;font-weight:800}
+.my-resumes-overview .mr-stat small{color:#a9a9a9;font-size:12px}
+.mr-section-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:19px}
+.mr-section-heading h2{margin:0;color:#fff;font-size:22px;font-weight:750}
+.mr-section-heading p{margin:7px 0 0;color:#999;font-size:13px}
+.mr-section-heading>span{color:#ccc;font-size:12px;padding:8px 12px;background:#202020;border:1px solid #393939;border-radius:30px;white-space:nowrap}
+.mr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.mr-card{min-width:0;display:flex;flex-direction:column;padding:24px;border:1px solid #353535;border-radius:16px;background:#171717;transition:border-color .2s}
+.mr-card:hover{border-color:#777}
+.mr-card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.mr-document-icon{display:grid;place-items:center;width:46px;height:46px;border:1px solid #484848;border-radius:12px;background:#292929;color:#fff;font-size:25px}
+.mr-saved{padding:6px 11px;background:#292929;border:1px solid #505050;border-radius:30px;color:#e8e8e8;font-size:11px;font-weight:750}
+.mr-card h3{margin:0;color:#fff;font-size:21px;line-height:1.35;font-weight:750;overflow-wrap:anywhere}
+.mr-email{margin:8px 0 20px;color:#aaa;font-size:12px;overflow-wrap:anywhere}
+.mr-meta{display:flex;flex-direction:column;gap:13px;padding:17px 0;border-top:1px solid #303030;border-bottom:1px solid #303030}
+.mr-meta>div{display:flex;align-items:flex-start;justify-content:space-between;gap:15px}
+.mr-meta span{color:#999;font-size:12px;flex-shrink:0}
+.mr-meta strong{color:#eee;font-size:12px;text-align:right;font-weight:700;overflow-wrap:anywhere}
+.mr-skills{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.mr-skills span{padding:6px 9px;background:#2a2a2a;border:1px solid #484848;border-radius:8px;color:#ddd;font-size:11px;font-weight:600;overflow-wrap:anywhere}
+.mr-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:auto;padding-top:22px}
+.mr-actions .mr-btn{width:100%;padding:10px 8px;min-width:0}
+.mr-empty{padding:64px 22px;text-align:center;background:#161616;border:1px solid #303030;border-radius:16px;color:#aaa}
+.mr-empty-icon{font-size:45px;color:#fff;margin-bottom:12px}
+.mr-empty h2{margin:0 0 9px;color:#fff;font-size:23px}
+.mr-empty p{margin:0 0 22px;font-size:14px;line-height:1.6}
+.mr-notice,.mr-error{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;padding:14px 17px;background:#232323;border:1px solid #555;border-radius:10px;color:#eee;font-size:13px;line-height:1.5}
+.mr-notice button{background:transparent;border:0;color:#fff;font-size:22px;cursor:pointer}
+.mr-modal-backdrop{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.8);backdrop-filter:blur(5px)}
+.mr-modal{width:100%;max-width:450px;padding:28px;background:#191919;border:1px solid #494949;border-radius:17px;box-shadow:0 25px 70px rgba(0,0,0,.5)}
+.mr-modal h2{margin:0 0 13px;font-size:22px;color:#fff}
+.mr-modal p{margin:0;color:#aaa;font-size:14px;line-height:1.7}
+.mr-modal p strong{color:#fff}
+.mr-modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:25px}
+.my-resumes-page button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:1100px){.mr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:750px){.my-resumes-page{padding:26px 16px 55px}.my-resumes-header{flex-direction:column;align-items:flex-start}.my-resumes-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.mr-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.my-resumes-header h1{font-size:28px}.my-resumes-header-actions{width:100%}.my-resumes-header-actions .mr-btn{flex:1}.my-resumes-overview{grid-template-columns:1fr}.mr-card{padding:18px}.mr-actions{grid-template-columns:1fr}.mr-modal-actions{flex-direction:column}.mr-modal-actions .mr-btn{width:100%}.mr-section-heading{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.my-resumes-page *{transition:none!important;animation:none!important}}
+

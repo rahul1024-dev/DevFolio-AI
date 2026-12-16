@@ -1,0 +1,202 @@
+
+/* ==========================================
+   DEVFOLIO-AI — RESUME PREVIEW PAGE
+========================================== */
+
+.resume-preview-page {
+  min-height: 100vh;
+  padding: 32px 24px 60px;
+  background: #080808;
+  color: #ffffff;
+  overflow-x: clip;
+}
+
+.resume-preview-container {
+  width: 100%;
+  max-width: 1300px;
+  min-width: 0;
+  margin: 0 auto;
+}
+
+.resume-preview-header {
+  margin-bottom: 24px;
+}
+
+.resume-preview-eyebrow {
+  color: #888888;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.resume-preview-header h1 {
+  margin: 12px 0 8px;
+  color: #ffffff;
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.resume-preview-header p {
+  margin: 0;
+  color: #999999;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* TOOLBAR */
+
+.resume-preview-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 22px;
+  margin-bottom: 24px;
+  background: #111111;
+  border: 1px solid #282828;
+  border-radius: 14px;
+}
+
+.resume-preview-toolbar-info h2 {
+  margin: 0 0 6px;
+  color: #ffffff;
+  font-size: 17px;
+}
+
+.resume-preview-toolbar-info p {
+  margin: 0;
+  color: #999999;
+  font-size: 13px;
+}
+
+.resume-theme-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.resume-theme-buttons button {
+  padding: 11px 17px;
+  background: #1a1a1a;
+  border: 1px solid #333333;
+  border-radius: 9px;
+  color: #bbbbbb;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.resume-theme-buttons button:hover {
+  background: #292929;
+  border-color: #555555;
+  color: #ffffff;
+}
+
+.resume-theme-buttons button.active {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #080808;
+}
+
+/* PREVIEW AREA */
+
+.resume-preview-content {
+  width: 100%;
+  min-width: 0;
+  padding: 28px;
+  background: #111111;
+  border: 1px solid #282828;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.resume-preview-viewport {
+  width: 100%;
+  min-width: 0;
+  max-width: 794px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.resume-preview-stage {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.resume-preview-paper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 794px;
+  min-height: 1123px;
+  transform-origin: top left;
+  background: #ffffff;
+  color: #171717;
+}
+
+.resume-preview-paper > * {
+  width: 794px !important;
+  max-width: none !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+}
+
+.resume-preview-paper,
+.resume-preview-paper * {
+  box-sizing: border-box;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .resume-preview-page {
+    padding: 24px 12px 40px;
+  }
+
+  .resume-preview-header h1 {
+    font-size: 28px;
+  }
+
+  .resume-preview-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 18px;
+  }
+
+  .resume-theme-buttons button {
+    flex: 1 1 auto;
+    padding: 10px 12px;
+  }
+
+  .resume-preview-content {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .resume-preview-page {
+    padding-inline: 8px;
+  }
+
+  .resume-preview-content {
+    padding: 8px;
+  }
+
+  .resume-preview-toolbar {
+    padding: 14px;
+  }
+
+  .resume-theme-buttons {
+    gap: 6px;
+  }
+
+  .resume-theme-buttons button {
+    font-size: 12px;
+  }
+}
+
+

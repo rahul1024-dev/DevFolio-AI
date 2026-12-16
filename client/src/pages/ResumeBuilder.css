@@ -1,105 +1,185 @@
-.resume-container {
+/* DevFolio-AI | Resume Builder | Clean layout, no live preview */
+.rb-clean-layout {
+  --rb-bg: #080808;
+  --rb-surface: #111111;
+  --rb-surface-raised: #171717;
+  --rb-input: #0c0c0c;
+  --rb-border: #2b2b2b;
+  --rb-text: #f5f5f5;
+  --rb-muted: #a3a3a3;
+  --rb-subtle: #777777;
+  background: var(--rb-bg);
+  color: var(--rb-text);
   min-height: 100vh;
-  background: linear-gradient(135deg, #020617, #0f172a);
-  padding: 50px;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
+  font-family: inherit;
+  color-scheme: dark;
+}
+.rb-clean-layout *, .rb-clean-layout *::before, .rb-clean-layout *::after { box-sizing: border-box; }
+.rb-clean-layout button, .rb-clean-layout input, .rb-clean-layout textarea, .rb-clean-layout select { font: inherit; }
+.rb-clean-layout button { cursor: pointer; }
+.rb-clean-layout button:disabled { cursor: not-allowed; opacity: .45; }
+.rb-clean-layout .resume-builder-page { background: #080808; min-height: 100vh; padding: 34px clamp(16px, 3vw, 48px) 76px; }
+.rb-clean-layout .resume-builder-container { width: 100%; max-width: 1700px; margin: 0 auto; padding: 0; border: 0; background: transparent; box-shadow: none; }
+.rb-clean-layout .builder-header { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 0 0 24px; margin-bottom: 24px; border-bottom: 1px solid var(--rb-border); background: transparent; }
+.rb-clean-layout .builder-header h1 { margin: 0; font-size: clamp(28px, 3vw, 39px); font-weight: 800; letter-spacing: -.045em; line-height: 1.2; color: #fff; background: none; -webkit-text-fill-color: #fff; }
+.rb-clean-layout .builder-header p { margin: 9px 0 0; color: var(--rb-muted); font-size: 14px; }
+.rb-clean-layout .preview-top-button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 11px 19px; background: #fff; color: #101010; border: 1px solid #fff; border-radius: 10px; font-weight: 750; font-size: 13px; white-space: nowrap; box-shadow: none; }
+.rb-clean-layout .preview-top-button:hover { background: #dedede; border-color: #dedede; transform: none; box-shadow: none; }
+.rb-clean-layout .rb-workspace { display: grid; grid-template-columns: minmax(215px, 260px) minmax(0, 1fr); gap: 20px; align-items: start; }
+.rb-clean-layout .rb-steps, .rb-clean-layout .rb-editor { min-width: 0; padding: 24px; border: 1px solid var(--rb-border); border-radius: 18px; background: var(--rb-surface); box-shadow: none; }
+.rb-clean-layout .rb-steps { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: #444 transparent; }
+.rb-clean-layout .rb-eyebrow { color: #a0a0a0; font-size: 10px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+.rb-clean-layout .rb-steps-heading h2, .rb-clean-layout .rb-editor-heading h2 { margin: 9px 0 6px; color: #fff; font-size: 23px; font-weight: 750; letter-spacing: -.035em; }
+.rb-clean-layout .rb-steps-heading p, .rb-clean-layout .rb-editor-heading p { margin: 0; color: var(--rb-muted); font-size: 12px; line-height: 1.65; }
+.rb-clean-layout .rb-progress-info { display: flex; justify-content: space-between; gap: 12px; margin: 27px 0 10px; font-size: 12px; color: #bdbdbd; }
+.rb-clean-layout .rb-progress-info strong { color: #fff; }
+.rb-clean-layout .rb-progress-track { width: 100%; height: 7px; margin-bottom: 22px; background: #303030; border-radius: 99px; overflow: hidden; }
+.rb-clean-layout .rb-progress-track > div { height: 100%; background: #fff; border-radius: inherit; transition: width .25s ease; }
+.rb-clean-layout .resume-section-tabs { display: flex; flex-direction: column; align-items: stretch; gap: 6px; width: 100%; margin: 0; padding: 0; background: transparent; border: 0; overflow: visible; }
+.rb-clean-layout .resume-section-tabs button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 45px; padding: 9px 10px; text-align: left; border: 1px solid transparent; border-radius: 10px; background: transparent; color: #aaa; font-size: 12px; font-weight: 650; white-space: normal; box-shadow: none; }
+.rb-clean-layout .resume-section-tabs button:hover { color: #fff; background: #222; }
+.rb-clean-layout .resume-section-tabs button.active { color: #fff; background: #292929; border-color: #5c5c5c; box-shadow: none; }
+.rb-clean-layout .rb-step-number { display: grid; place-items: center; flex: 0 0 29px; width: 29px; height: 29px; border: 1px solid #454545; border-radius: 8px; background: #222; color: #e6e6e6; font-size: 11px; }
+.rb-clean-layout .resume-section-tabs button.active .rb-step-number { background: #fff; border-color: #fff; color: #111; }
+.rb-clean-layout .resume-section-tabs button.completed .rb-step-number { background: #333; color: #fff; border-color: #777; }
+.rb-clean-layout .rb-step-name { flex: 1; }
+.rb-clean-layout .rb-step-arrow { color: #999; font-size: 20px; }
+.rb-clean-layout .rb-sidebar-tip { margin-top: 24px; padding: 15px; background: #191919; border: 1px solid #303030; border-radius: 12px; }
+.rb-clean-layout .rb-sidebar-tip strong { color: #eee; font-size: 12px; }
+.rb-clean-layout .rb-sidebar-tip p { margin: 7px 0 0; color: #999; font-size: 11px; line-height: 1.6; }
+.rb-clean-layout .rb-editor { padding: 27px; }
+.rb-clean-layout .rb-editor-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; margin-bottom: 24px; padding-bottom: 22px; border-bottom: 1px solid var(--rb-border); }
+.rb-clean-layout .rb-editor-heading h2 { font-size: 26px; }
+.rb-clean-layout .rb-editor-counter { flex-shrink: 0; padding: 8px 11px; background: #252525; border: 1px solid #444; border-radius: 9px; color: #fff; font-size: 11px; font-weight: 800; }
+.rb-clean-layout .builder-section { margin: 0 0 24px; padding: 0; background: transparent; border: 0; border-radius: 0; box-shadow: none; }
+.rb-clean-layout .builder-section > h2 { margin: 0 0 20px; color: #fff; font-size: 20px; font-weight: 750; }
+.rb-clean-layout .builder-section > h3 { color: #fff; border-left: 3px solid #ddd; padding-left: 10px; }
+.rb-clean-layout .input-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.rb-clean-layout .builder-section input:not([type="checkbox"]), .rb-clean-layout .builder-section textarea, .rb-clean-layout .builder-section select { display: block; width: 100%; min-width: 0; padding: 13px 15px; border: 1px solid #373737; border-radius: 10px; background: var(--rb-input); color: #fff; font-size: 14px; outline: 0; box-shadow: none; }
+.rb-clean-layout .builder-section input::placeholder, .rb-clean-layout .builder-section textarea::placeholder { color: #898989; opacity: 1; }
+.rb-clean-layout .builder-section input:hover, .rb-clean-layout .builder-section textarea:hover, .rb-clean-layout .builder-section select:hover { border-color: #5c5c5c; }
+.rb-clean-layout .builder-section input:focus, .rb-clean-layout .builder-section textarea:focus, .rb-clean-layout .builder-section select:focus { border-color: #c5c5c5; background: #111; box-shadow: 0 0 0 3px rgba(255,255,255,.07); }
+.rb-clean-layout .builder-section textarea { min-height: 120px; resize: vertical; line-height: 1.65; }
+.rb-clean-layout .builder-section select option { background: #161616; color: #fff; }
+.rb-clean-layout .builder-section input[type="month"] { color-scheme: dark; }
+.rb-clean-layout .builder-section input[type="checkbox"] { width: 16px; height: 16px; accent-color: #fff; }
+.rb-clean-layout .field-tip { margin: 10px 0 0; color: #999; font-size: 12px; line-height: 1.55; }
+.rb-clean-layout .section-heading-row, .rb-clean-layout .repeatable-header { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 17px; }
+.rb-clean-layout .section-heading-row h2, .rb-clean-layout .repeatable-header h3 { margin: 0; color: #fff; }
+.rb-clean-layout .add-button, .rb-clean-layout .small-add-button, .rb-clean-layout .custom-skill-button { padding: 9px 13px; border: 1px solid #555; border-radius: 9px; background: #242424; color: #f5f5f5; font-size: 12px; font-weight: 700; }
+.rb-clean-layout .add-button:hover, .rb-clean-layout .small-add-button:hover, .rb-clean-layout .custom-skill-button:hover { background: #333; border-color: #888; }
+.rb-clean-layout .small-add-button { margin-top: 10px; }
+.rb-clean-layout .repeatable-card { margin-bottom: 15px; padding: 20px; background: #181818; border: 1px solid #303030; border-radius: 13px; box-shadow: none; }
+.rb-clean-layout .repeatable-card > input, .rb-clean-layout .repeatable-card > textarea { margin-bottom: 12px; }
+.rb-clean-layout .remove-button { padding: 8px 12px; background: #262626; border: 1px solid #505050; border-radius: 8px; color: #eee; font-size: 12px; }
+.rb-clean-layout .remove-button:hover { background: #383838; border-color: #888; }
+.rb-clean-layout .checkbox-row { display: flex; align-items: center; gap: 9px; margin: 13px 0 18px; color: #b5b5b5; font-size: 13px; cursor: pointer; }
+.rb-clean-layout .bullet-editor { margin-top: 17px; padding-top: 16px; border-top: 1px solid #333; }
+.rb-clean-layout .bullet-editor h4 { margin: 0 0 10px; color: #ddd; font-size: 13px; }
+.rb-clean-layout .bullet-row { display: grid; grid-template-columns: 16px minmax(0,1fr) 32px; align-items: center; gap: 8px; margin-bottom: 8px; }
+.rb-clean-layout .bullet-row > span, .rb-clean-layout .achievement-row > span { color: #ddd; text-align: center; }
+.rb-clean-layout .bullet-row button, .rb-clean-layout .achievement-row > button { width: 32px; height: 32px; padding: 0; border: 1px solid #444; border-radius: 8px; background: #252525; color: #ddd; font-size: 18px; }
+.rb-clean-layout .bullet-row button:hover, .rb-clean-layout .achievement-row > button:hover { background: #333; }
+.rb-clean-layout .achievement-row { display: grid; grid-template-columns: 18px minmax(0,1fr) 32px; align-items: center; gap: 8px; margin-bottom: 9px; }
+.rb-clean-layout .empty-section { padding: 22px; border: 1px dashed #444; border-radius: 12px; background: #171717; color: #aaa; font-size: 13px; text-align: center; }
+/* Skills editor and role-based recommendations */
+.rb-clean-layout .skills-page-section { overflow: visible; }
+.rb-clean-layout .skills-page-header { display: flex; justify-content: space-between; align-items: center; gap: 18px; margin-bottom: 20px; padding: 22px; border: 1px solid #303030; border-radius: 14px; background: #191919; }
+.rb-clean-layout .skills-page-title-row, .rb-clean-layout .target-role-heading, .rb-clean-layout .suggested-skills-title-row, .rb-clean-layout .skill-category-header { display: flex; align-items: center; gap: 13px; }
+.rb-clean-layout .skills-page-header h2, .rb-clean-layout .suggested-skills-header h3, .rb-clean-layout .target-role-heading h3 { margin: 0 0 5px; color: #fff; }
+.rb-clean-layout .skills-page-header p, .rb-clean-layout .suggested-skills-header p, .rb-clean-layout .target-role-heading p { margin: 0; color: #aaa; font-size: 12px; line-height: 1.5; }
+.rb-clean-layout .skills-page-icon, .rb-clean-layout .target-role-icon, .rb-clean-layout .suggested-skills-icon, .rb-clean-layout .skill-category-icon { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; border-radius: 11px; background: #2b2b2b; color: #fff; font-size: 20px; box-shadow: none; }
+.rb-clean-layout .ai-suggestion-badge { padding: 9px 13px; border: 1px solid #4a4a4a; border-radius: 99px; background: #262626; color: #ddd; font-size: 12px; font-weight: 700; }
+.rb-clean-layout .target-role-card, .rb-clean-layout .suggested-skills-section { padding: 22px; margin-bottom: 18px; border: 1px solid #303030; border-radius: 14px; background: #181818; }
+.rb-clean-layout .target-role-heading, .rb-clean-layout .suggested-skills-header { margin-bottom: 17px; }
+.rb-clean-layout .skills-pro-tip { margin-top: 14px; padding: 13px 15px; background: #222; border: 1px solid #3c3c3c; border-radius: 10px; color: #bcbcbc; font-size: 12px; line-height: 1.6; }
+.rb-clean-layout .skills-pro-tip strong { color: #fff; }
+.rb-clean-layout .skills-three-column { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+.rb-clean-layout .skill-category-card { min-width: 0; padding: 16px; border: 1px solid #353535; border-radius: 13px; background: #1b1b1b; box-shadow: none; }
+.rb-clean-layout .skill-category-header { margin-bottom: 15px; }
+.rb-clean-layout .skill-category-header h3 { margin: 0 0 4px; color: #fff; font-size: 14px; }
+.rb-clean-layout .skill-category-header p { margin: 0; color: #999; font-size: 11px; }
+.rb-clean-layout .skill-selector { min-width: 0; }
+.rb-clean-layout .skill-search-wrapper { position: relative; margin-bottom: 13px; }
+.rb-clean-layout .skill-search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 12px; }
+.rb-clean-layout .skill-search-input { padding-left: 35px !important; }
+.rb-clean-layout .selected-skills-section { margin: 14px 0; }
+.rb-clean-layout .selected-skills-title, .rb-clean-layout .available-skills-title, .rb-clean-layout .custom-skill-title { margin-bottom: 9px; color: #bdbdbd; font-size: 11px; font-weight: 750; }
+.rb-clean-layout .selected-skill-tags, .rb-clean-layout .available-skill-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+.rb-clean-layout .selected-skill-tag { display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; background: #e7e7e7; color: #111; border: 1px solid #fff; border-radius: 999px; font-size: 11px; }
+.rb-clean-layout .selected-skill-tag button { border: 0; background: transparent; color: #111; padding: 0; font-size: 15px; }
+.rb-clean-layout .available-skill-tag { padding: 7px 10px; border: 1px solid #444; border-radius: 999px; background: #272727; color: #ddd; font-size: 11px; }
+.rb-clean-layout .available-skill-tag:hover { background: #353535; }
+.rb-clean-layout .available-skill-tag.skill-selected { border-color: #fff; background: #fff; color: #111; }
+.rb-clean-layout .skill-empty-message, .rb-clean-layout .no-skills-found { padding: 12px; color: #999; font-size: 12px; }
+.rb-clean-layout .custom-skill-section { margin-top: 17px; padding-top: 15px; border-top: 1px solid #353535; }
+.rb-clean-layout .custom-skill-row { display: flex; gap: 8px; }
+.rb-clean-layout .custom-skill-row input { min-width: 0; flex: 1; }
+/* Themes */
+.rb-clean-layout .theme-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
+.rb-clean-layout .theme-card { min-width: 0; min-height: 145px; padding: 18px; text-align: left; background: #1b1b1b; border: 1px solid #3b3b3b; border-radius: 12px; color: #ddd; box-shadow: none; }
+.rb-clean-layout .theme-card:hover { border-color: #aaa; background: #242424; transform: translateY(-2px); }
+.rb-clean-layout .theme-card.selected { border-color: #fff; background: #303030; box-shadow: inset 0 0 0 1px #fff; }
+.rb-clean-layout .theme-card:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.rb-clean-layout .theme-card h3 { margin: 0 0 8px; color: #fff; font-size: 14px; }
+.rb-clean-layout .theme-card p { margin: 0; color: #aaa; font-size: 11px; line-height: 1.5; }
+.rb-clean-layout .theme-note { margin-top: 15px; padding: 13px 15px; background: #1c1c1c; border: 1px solid #383838; border-radius: 10px; color: #aaa; font-size: 12px; }
+.rb-clean-layout .theme-note strong { color: #fff; }
+/* Footer and actions */
+.rb-clean-layout .rb-step-footer { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-top: 25px; padding-top: 22px; border-top: 1px solid #303030; }
+.rb-clean-layout .rb-step-footer > span { color: #aaa; font-size: 12px; }
+.rb-clean-layout .rb-step-footer button { min-height: 43px; padding: 10px 17px; border-radius: 10px; font-size: 12px; font-weight: 750; }
+.rb-clean-layout .rb-secondary-action { background: #242424; color: #eee; border: 1px solid #444; }
+.rb-clean-layout .rb-secondary-action:hover:not(:disabled) { background: #333; }
+.rb-clean-layout .rb-primary-action, .rb-clean-layout .generate-button { background: #fff; color: #101010; border: 1px solid #fff; box-shadow: none; }
+.rb-clean-layout .rb-primary-action:hover:not(:disabled), .rb-clean-layout .generate-button:hover:not(:disabled) { background: #dedede; border-color: #dedede; color: #101010; transform: none; box-shadow: none; }
+.rb-clean-layout .generate-section { margin-top: 25px; }
+.rb-clean-layout .generate-button { width: 100%; min-height: 53px; padding: 13px 20px; border-radius: 11px; font-size: 15px; font-weight: 800; }
+/* Responsive */
+@media (max-width: 1320px) {
+  .rb-clean-layout .rb-workspace { grid-template-columns: minmax(200px, 240px) minmax(0, 1fr); }
+  .rb-clean-layout .skills-three-column { grid-template-columns: 1fr; }
+  .rb-clean-layout .theme-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 800px) {
+  .rb-clean-layout .resume-builder-page { padding: 22px 14px 50px; }
+  .rb-clean-layout .rb-workspace { grid-template-columns: 1fr; }
+  .rb-clean-layout .rb-steps { position: static; max-height: none; }
+  .rb-clean-layout .resume-section-tabs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .rb-clean-layout .theme-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 580px) {
+  .rb-clean-layout .resume-builder-page { padding: 16px 10px 42px; }
+  .rb-clean-layout .builder-header { flex-direction: column; align-items: stretch; }
+  .rb-clean-layout .preview-top-button { width: 100%; }
+  .rb-clean-layout .rb-steps, .rb-clean-layout .rb-editor { padding: 17px; border-radius: 13px; }
+  .rb-clean-layout .input-grid { grid-template-columns: 1fr; }
+  .rb-clean-layout .resume-section-tabs { grid-template-columns: 1fr; }
+  .rb-clean-layout .section-heading-row { flex-direction: column; align-items: stretch; }
+  .rb-clean-layout .rb-step-footer { flex-wrap: wrap; }
+  .rb-clean-layout .rb-step-footer > span { order: -1; flex-basis: 100%; text-align: center; }
+  .rb-clean-layout .skills-page-header { flex-direction: column; align-items: flex-start; }
+  .rb-clean-layout .theme-grid { grid-template-columns: 1fr; }
+  .rb-clean-layout .custom-skill-row { flex-direction: column; }
+  .rb-clean-layout .repeatable-card { padding: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rb-clean-layout *, .rb-clean-layout *::before, .rb-clean-layout *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 
-.resume-card {
-  width: 100%;
-  max-width: 700px;
-  background: rgba(30, 41, 59, 0.85);
-  backdrop-filter: blur(18px);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 22px;
-  padding: 40px;
-  box-shadow: 0 20px 60px rgba(0,0,0,.35);
+/* Inline feedback: replaces browser alert dialogs */
+.rb-clean-layout .rb-inline-error {
+  display: flex; align-items: center; gap: 12px;
+  margin: 18px 0 12px; padding: 14px 16px;
+  border: 1px solid #81434a; border-radius: 10px;
+  background: #281719; color: #fecaca; font-size: 13px;
+}
+.rb-clean-layout .rb-inline-error span:nth-child(2) { flex: 1; }
+.rb-clean-layout .rb-inline-error button {
+  background: transparent; border: 0; color: inherit;
+  font-size: 20px; cursor: pointer;
 }
 
-.resume-card h1 {
-  color: white;
-  text-align: center;
-  font-size: 38px;
-  margin-bottom: 10px;
-}
 
-.resume-card p {
-  text-align: center;
-  color: #94a3b8;
-  margin-bottom: 35px;
-}
 
-.resume-card h3 {
-  color: #38bdf8;
-  margin-top: 30px;
-  margin-bottom: 15px;
-  border-left: 4px solid #38bdf8;
-  padding-left: 12px;
-  font-size: 20px;
-}
 
-.resume-card input,
-.resume-card textarea {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 15px 18px;
-  margin-bottom: 18px;
-  background: #0f172a;
-  color: white;
-  border: 1px solid #334155;
-  border-radius: 12px;
-  outline: none;
-  font-size: 15px;
-  transition: .3s;
-}
-
-.resume-card input::placeholder,
-.resume-card textarea::placeholder {
-  color: #94a3b8;
-}
-
-.resume-card input:focus,
-.resume-card textarea:focus {
-  border-color: #38bdf8;
-  box-shadow: 0 0 0 4px rgba(56,189,248,.15);
-}
-
-.resume-card textarea {
-  min-height: 130px;
-  resize: vertical;
-}
-
-.resume-card button {
-  width: 100%;
-  padding: 16px;
-  margin-top: 20px;
-  background: linear-gradient(90deg,#38bdf8,#7c3aed);
-  color: white;
-  border: none;
-  border-radius: 12px;
-  font-size: 17px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: .35s;
-}
-
-.resume-card button:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 15px 35px rgba(56,189,248,.35);
-}
-
-@media (max-width:768px) {
-  .resume-container {
-    padding: 20px;
-  }
-
-  .resume-card {
-    padding: 25px;
-  }
-
-  .resume-card h1 {
-    font-size: 30px;
-  }
-}

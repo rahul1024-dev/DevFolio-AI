@@ -1,182 +1,1027 @@
-.experience-editor{
-    width:100%;
-    color:white;
+
+/* =========================================
+   DEVFOLIO AI — EXPERIENCE STUDIO
+   PREMIUM MONOCHROME WORKSPACE
+========================================= */
+
+.experience-editor {
+  --ee-surface: #141414;
+  --ee-border: #292929;
+  --ee-text: #f5f5f5;
+  --ee-muted: #969696;
+  --ee-motion: cubic-bezier(0.22, 1, 0.36, 1);
+
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 4px 0 32px;
+
+  color: var(--ee-text);
+  font-family: "Inter", sans-serif;
+
+  container-type: inline-size;
 }
 
-.experience-editor h1{
-    font-size:42px;
-    margin-bottom:30px;
+.experience-editor,
+.experience-editor *,
+.experience-editor *::before,
+.experience-editor *::after {
+  box-sizing: border-box;
 }
 
-.experience-editor input,
-.experience-editor textarea{
+/* =========================================
+   PAGE HEADER
+========================================= */
 
-    width:100%;
+.experience-editor .ee-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
 
-    padding:16px;
-
-    margin-bottom:18px;
-
-    border-radius:14px;
-
-    border:1px solid #334155;
-
-    background:#1f2937;
-
-    color:white;
-
-    font-size:15px;
-
-    outline:none;
-
-    transition:.35s;
-
-    box-sizing:border-box;
-
+  margin-bottom: 24px;
 }
 
-.experience-editor input:focus,
-.experience-editor textarea:focus{
+.experience-editor .ee-icon,
+.experience-editor .ee-company {
+  display: grid;
+  place-items: center;
 
-    border-color:#38bdf8;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
 
-    box-shadow:
-        0 0 15px rgba(56,189,248,.25);
+  background: #1b1b1b;
+  border: 1px solid #303030;
+  border-radius: 11px;
 
+  color: #eeeeee;
+  font-size: 20px;
 }
 
-.experience-editor textarea{
+.experience-editor h1,
+.experience-editor h2,
+.experience-editor h3 {
+  margin: 0 0 5px;
 
-    min-height:140px;
-
-    resize:vertical;
-
+  color: var(--ee-text);
+  overflow-wrap: anywhere;
 }
 
-.experience-editor button{
-
-    padding:15px 28px;
-
-    border:none;
-
-    border-radius:14px;
-
-    background:linear-gradient(135deg,#38bdf8,#6366f1);
-
-    color:white;
-
-    font-size:16px;
-
-    cursor:pointer;
-
-    transition:.35s;
-
+.experience-editor h1 {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.8px;
 }
 
-.experience-editor button:hover{
-
-    transform:translateY(-3px);
-
-    box-shadow:
-        0 15px 30px rgba(56,189,248,.35);
-
+.experience-editor h2 {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.35px;
 }
 
-/* List */
-
-.experience-list{
-
-    margin-top:40px;
-
+.experience-editor h3 {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
 }
 
-/* Card */
+.experience-editor p,
+.experience-editor small {
+  margin: 0;
 
-.experience-card{
-
-    background:rgba(255,255,255,.05);
-
-    backdrop-filter:blur(16px);
-
-    -webkit-backdrop-filter:blur(16px);
-
-    border:1px solid rgba(255,255,255,.08);
-
-    border-radius:20px;
-
-    padding:25px;
-
-    margin-bottom:22px;
-
-    transition:.35s;
-
+  color: var(--ee-muted);
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
 }
 
-.experience-card:hover{
+/* =========================================
+   STATISTICS
+========================================= */
 
-    transform:translateY(-6px);
+.experience-editor .ee-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
 
-    border-color:#38bdf8;
-
-    box-shadow:
-        0 20px 45px rgba(56,189,248,.18);
-
+  margin-bottom: 18px;
 }
 
-.experience-card h3{
+.experience-editor .ee-stat {
+  min-width: 0;
+  padding: 16px;
 
-    font-size:24px;
+  background: var(--ee-surface);
+  border: 1px solid var(--ee-border);
+  border-radius: 12px;
 
-    color:white;
-
-    margin-bottom:8px;
-
+  animation: eeReveal 0.5s var(--ee-motion) both;
 }
 
-.experience-card h4{
-
-    color:#38bdf8;
-
-    margin-bottom:12px;
-
+.experience-editor .ee-stat:nth-child(2) {
+  animation-delay: 60ms;
 }
 
-.experience-card p{
-
-    color:#cbd5e1;
-
-    margin:8px 0;
-
-    line-height:1.7;
-
+.experience-editor .ee-stat:nth-child(3) {
+  animation-delay: 120ms;
 }
 
-/* Delete Button */
+.ee-stat-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
 
-.delete-btn{
+  margin-bottom: 13px;
 
-    margin-top:18px;
-
-    background:#ef4444 !important;
-
+  color: #a0a0a0;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
 }
 
-.delete-btn:hover{
+.ee-stat-label svg {
+  flex-shrink: 0;
 
-    background:#dc2626 !important;
-
+  color: #8a8a8a;
+  font-size: 14px;
 }
 
-/* Empty */
+.experience-editor .ee-stat strong {
+  display: block;
 
-.empty-exp{
+  color: #f5f5f5;
+  font-size: 27px;
+  font-weight: 500;
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+}
 
-    color:#94a3b8;
+/* =========================================
+   CARDS
+========================================= */
 
-    font-style:italic;
+.experience-editor .ee-card {
+  min-width: 0;
 
-    text-align:center;
+  padding: 22px;
+  margin-bottom: 18px;
 
-    margin-top:40px;
+  background: var(--ee-surface);
+  border: 1px solid var(--ee-border);
+  border-radius: 12px;
 
+  scroll-margin-top: 24px;
+
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.experience-editor .ee-form-card {
+  animation: eeReveal 0.5s
+    var(--ee-motion) 0.12s both;
+}
+
+.experience-editor .ee-form-card:focus-within {
+  border-color: #404040;
+}
+
+.experience-editor .ee-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+
+  margin-bottom: 20px;
+}
+
+.experience-editor .ee-heading > div {
+  min-width: 0;
+}
+
+.experience-editor .ee-form-card > .ee-heading {
+  padding-bottom: 18px;
+  border-bottom: 1px solid #292929;
+}
+
+.experience-editor .ee-tag {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+
+  padding: 5px 9px;
+
+  background: #1e1e1e;
+  border: 1px solid #303030;
+  border-radius: 6px;
+
+  color: #a0a0a0;
+  font-size: 10px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* =========================================
+   FORM GRID
+========================================= */
+
+.experience-editor .ee-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 16px;
+}
+
+.experience-editor .ee-wide {
+  grid-column: 1 / -1;
+}
+
+.experience-editor .ee-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  min-width: 0;
+}
+
+.experience-editor .ee-field label {
+  color: #dddddd;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.ee-required {
+  color: #bcbcbc;
+}
+
+/* =========================================
+   INPUT FIELDS
+========================================= */
+
+.experience-editor .ee-input {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+}
+
+.experience-editor .ee-input > svg {
+  position: absolute;
+  left: 13px;
+
+  color: #858585;
+  font-size: 15px;
+  pointer-events: none;
+
+  transition: color 0.2s ease;
+}
+
+.experience-editor .ee-input input,
+.experience-editor .ee-field textarea {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+
+  background: #101010;
+  border: 1px solid #343434;
+  border-radius: 8px;
+
+  color: #eeeeee;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 400;
+
+  outline: none;
+  box-shadow: none;
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.experience-editor .ee-input input {
+  height: 42px;
+  padding: 10px 12px 10px 38px;
+}
+
+.experience-editor input[type="month"] {
+  color-scheme: dark;
+}
+
+.experience-editor input[type="month"]::-webkit-calendar-picker-indicator {
+  opacity: 0.55;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.experience-editor input[type="month"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+.experience-editor .ee-input input::placeholder,
+.experience-editor .ee-field textarea::placeholder {
+  color: #818181;
+}
+
+.experience-editor .ee-input input:hover:not(:disabled),
+.experience-editor .ee-field textarea:hover {
+  border-color: #505050;
+}
+
+.experience-editor .ee-input input:focus,
+.experience-editor .ee-field textarea:focus {
+  background: #121212;
+  border-color: #888888;
+
+  box-shadow:
+    0 0 0 3px rgba(255, 255, 255, 0.04);
+}
+
+.experience-editor .ee-input:focus-within > svg {
+  color: #eeeeee;
+}
+
+/* =========================================
+   CURRENTLY WORKING
+========================================= */
+
+.experience-editor .ee-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+
+  padding: 13px 14px;
+
+  background: #101010;
+  border: 1px solid #292929;
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  transition: border-color 0.2s ease;
+}
+
+.experience-editor .ee-check:hover {
+  border-color: #454545;
+}
+
+.experience-editor .ee-check input {
+  appearance: auto;
+  accent-color: #eeeeee;
+
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+
+  margin: 2px 0 0;
+
+  cursor: pointer;
+}
+
+.experience-editor .ee-check span {
+  display: block;
+
+  color: #dddddd;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.experience-editor .ee-check small {
+  display: block;
+
+  margin-top: 3px;
+  font-size: 11px;
+}
+
+/* =========================================
+   EXPERIENCE DURATION
+========================================= */
+
+.experience-editor .ee-duration {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  padding: 11px 13px;
+
+  background: #191919;
+  border: 1px solid #303030;
+  border-radius: 8px;
+
+  color: #aaaaaa;
+  font-size: 12px;
+}
+
+.experience-editor .ee-duration svg {
+  flex-shrink: 0;
+  color: #999999;
+  font-size: 14px;
+}
+
+.experience-editor .ee-duration strong {
+  margin-left: auto;
+
+  color: #eeeeee;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* =========================================
+   DESCRIPTION
+========================================= */
+
+.experience-editor .ee-field textarea {
+  min-height: 145px;
+  padding: 14px 15px;
+
+  resize: vertical;
+  line-height: 1.85;
+
+  scrollbar-width: thin;
+  scrollbar-color: #444444 transparent;
+}
+
+.experience-editor .ee-field textarea::selection {
+  background: #eeeeee;
+  color: #111111;
+}
+
+.experience-editor .ee-field-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.experience-editor .ee-field-footer small {
+  font-size: 11px;
+}
+
+.ee-character-count {
+  flex-shrink: 0;
+
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.experience-editor button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  min-height: 34px;
+  padding: 8px 12px;
+
+  background: #1d1d1d;
+  border: 1px solid #343434;
+  border-radius: 7px;
+
+  color: #cccccc;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s var(--ee-motion);
+}
+
+.experience-editor button svg {
+  flex-shrink: 0;
+  font-size: 14px;
+}
+
+.experience-editor button:hover:not(:disabled) {
+  background: #292929;
+  border-color: #505050;
+  color: #ffffff;
+
+  transform: translateY(-1px);
+}
+
+.experience-editor button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.experience-editor button:disabled,
+.experience-editor input:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.experience-editor button:focus-visible,
+.experience-editor .ee-check input:focus-visible {
+  outline: 2px solid #dddddd;
+  outline-offset: 3px;
+}
+
+.experience-editor .ee-primary {
+  min-height: 39px;
+  padding: 10px 17px;
+
+  background: #f5f5f5;
+  border-color: #f5f5f5;
+
+  color: #111111;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.experience-editor .ee-primary:hover:not(:disabled) {
+  background: #dddddd;
+  border-color: #dddddd;
+  color: #111111;
+}
+
+/* =========================================
+   FORM ACTIONS
+========================================= */
+
+.experience-editor .ee-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.experience-editor .ee-form-actions {
+  margin-top: 22px;
+  padding-top: 18px;
+
+  border-top: 1px solid #292929;
+}
+
+.experience-editor .ee-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+
+  margin-top: 13px;
+
+  color: #929292;
+  font-size: 11px;
+}
+
+.experience-editor .ee-hint svg {
+  flex-shrink: 0;
+
+  margin-top: 2px;
+  font-size: 13px;
+}
+
+/* =========================================
+   NOTIFICATIONS
+========================================= */
+
+.experience-editor .ee-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+
+  padding: 12px 14px;
+  margin-top: 16px;
+
+  border: 1px solid #303030;
+  border-radius: 8px;
+
+  font-size: 12px;
+}
+
+.experience-editor .ee-message.is-success {
+  background: rgba(74, 222, 128, 0.05);
+  border-color: rgba(74, 222, 128, 0.18);
+  color: #86d9a5;
+}
+
+.experience-editor .ee-message.is-error {
+  background: rgba(239, 68, 68, 0.06);
+  border-color: rgba(239, 68, 68, 0.2);
+  color: #f0a0a0;
+}
+
+.experience-editor .ee-message svg {
+  flex-shrink: 0;
+
+  margin-top: 3px;
+  font-size: 14px;
+}
+
+/* =========================================
+   EXPERIENCE HISTORY
+========================================= */
+
+.experience-editor .ee-history-heading {
+  margin-top: 28px;
+  margin-bottom: 15px;
+}
+
+.experience-editor .ee-list {
+  display: grid;
+  gap: 12px;
+}
+
+.experience-editor .ee-entry {
+  margin: 0;
+  padding: 18px;
+}
+
+.experience-editor .ee-entry:hover {
+  border-color: #454545;
+}
+
+.experience-editor .ee-entry.is-editing {
+  border-color: #777777;
+}
+
+.experience-editor .ee-entry-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.experience-editor .ee-company {
+  width: 42px;
+  height: 42px;
+
+  background: #1e1e1e;
+  border-color: #303030;
+  border-radius: 9px;
+
+  color: #bbbbbb;
+  font-size: 18px;
+}
+
+.experience-editor .ee-role {
+  flex: 1;
+  min-width: 0;
+}
+
+.experience-editor .ee-role small {
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: #858585;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 1.1px;
+}
+
+.experience-editor .ee-role h3 {
+  margin-bottom: 4px;
+
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.experience-editor .ee-role p {
+  font-size: 12px;
+}
+
+/* =========================================
+   EMPLOYMENT STATUS
+========================================= */
+
+.experience-editor .ee-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  flex-shrink: 0;
+  padding: 5px 9px;
+
+  background: #1e1e1e;
+  border: 1px solid #303030;
+  border-radius: 6px;
+
+  color: #a0a0a0;
+  font-size: 10px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.ee-status-dot {
+  width: 5px;
+  height: 5px;
+  flex-shrink: 0;
+
+  background: #777777;
+  border-radius: 50%;
+}
+
+.experience-editor .ee-status.is-current {
+  background: rgba(74, 222, 128, 0.05);
+  border-color: rgba(74, 222, 128, 0.18);
+  color: #86d9a5;
+}
+
+.ee-status.is-current .ee-status-dot {
+  background: #55d99b;
+}
+
+/* =========================================
+   EXPERIENCE METADATA
+========================================= */
+
+.experience-editor .ee-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  margin-top: 16px;
+}
+
+.experience-editor .ee-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  min-width: 0;
+  max-width: 100%;
+
+  padding: 6px 9px;
+
+  background: #1b1b1b;
+  border: 1px solid #292929;
+  border-radius: 6px;
+
+  color: #aaaaaa;
+  font-size: 11px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.experience-editor .ee-meta svg {
+  flex-shrink: 0;
+
+  color: #8a8a8a;
+  font-size: 13px;
+}
+
+/* =========================================
+   ENTRY DESCRIPTION
+========================================= */
+
+.experience-editor .ee-description {
+  margin-top: 16px;
+  padding-top: 14px;
+
+  border-top: 1px solid #292929;
+
+  color: #aaaaaa;
+  font-size: 12px;
+  line-height: 1.85;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   ENTRY ACTIONS
+========================================= */
+
+.experience-editor .ee-entry-actions {
+  margin-top: 17px;
+  padding-top: 14px;
+
+  border-top: 1px solid #292929;
+}
+
+.experience-editor .ee-entry-actions button {
+  min-height: 32px;
+  padding: 7px 10px;
+
+  font-size: 11px;
+}
+
+.experience-editor .ee-reorder {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.experience-editor .ee-reorder button {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+}
+
+.experience-editor .ee-delete {
+  margin-left: auto;
+
+  background: transparent;
+  border-color: transparent;
+  color: #999999;
+}
+
+.experience-editor .ee-delete:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.07);
+  border-color: rgba(239, 68, 68, 0.2);
+  color: #f0a0a0;
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.experience-editor .ee-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 34px 20px;
+
+  background: #111111;
+  border: 1px dashed #353535;
+  border-radius: 12px;
+
+  text-align: center;
+}
+
+.experience-editor .ee-empty-icon {
+  display: grid;
+  place-items: center;
+
+  width: 48px;
+  height: 48px;
+
+  margin-bottom: 15px;
+
+  background: #1c1c1c;
+  border: 1px solid #303030;
+  border-radius: 12px;
+
+  color: #999999;
+  font-size: 23px;
+}
+
+.experience-editor .ee-empty h3 {
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.experience-editor .ee-empty p {
+  font-size: 12px;
+}
+
+.experience-editor .ee-empty button {
+  margin-top: 17px;
+}
+
+/* =========================================
+   ENTRANCE ANIMATION
+========================================= */
+
+@keyframes eeReveal {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   NARROW WORKSPACE
+========================================= */
+
+@container (max-width: 560px) {
+  .experience-editor .ee-card {
+    padding: 16px;
+  }
+
+  .experience-editor .ee-form {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .experience-editor .ee-stats {
+    gap: 8px;
+  }
+
+  .experience-editor .ee-stat {
+    padding: 12px;
+  }
+
+  .ee-stat-label {
+    font-size: 10px;
+  }
+
+  .ee-stat-label svg {
+    display: none;
+  }
+
+  .experience-editor .ee-stat strong {
+    font-size: 24px;
+  }
+
+  .experience-editor .ee-entry-head {
+    flex-wrap: wrap;
+  }
+
+  .experience-editor .ee-field-footer {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .ee-character-count {
+    align-self: flex-end;
+  }
+
+  .experience-editor .ee-delete {
+    margin-left: 0;
+  }
+
+  .experience-editor .ee-empty {
+    padding: 30px 15px;
+  }
+}
+
+@container (max-width: 340px) {
+  .experience-editor .ee-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .experience-editor .ee-stat {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .ee-stat-label {
+    margin-bottom: 0;
+  }
+
+  .experience-editor .ee-heading {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 600px) {
+  .experience-editor {
+    padding: 0 0 24px;
+  }
+
+  .experience-editor .ee-header {
+    gap: 11px;
+    margin-bottom: 20px;
+  }
+
+  .experience-editor .ee-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+
+  .experience-editor h1 {
+    font-size: 21px;
+  }
+
+  .experience-editor .ee-input input {
+    height: 44px;
+    font-size: 16px;
+  }
+
+  .experience-editor .ee-field textarea {
+    font-size: 16px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .experience-editor *,
+  .experience-editor *::before,
+  .experience-editor *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

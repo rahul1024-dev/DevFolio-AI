@@ -1,75 +1,323 @@
-.resume-template{
-    width:210mm;
-    min-height:297mm;
+.professional-resume {
+  width: 210mm;
+  min-height: 297mm;
+  box-sizing: border-box;
 
-    margin:40px auto;
-    padding:40px;
+  margin: 0 auto;
+  padding: 16mm 17mm;
 
-    background:#fff;
-    color:#222;
+  background: #ffffff;
+  color: #111827;
 
-    font-family:Arial, Helvetica, sans-serif;
+  font-family:
+    Arial,
+    Helvetica,
+    sans-serif;
 
-    box-shadow:0 10px 30px rgba(0,0,0,.2);
+  font-size: 10.5pt;
+  line-height: 1.45;
 }
 
-/* HEADER */
+/* =========================
+   HEADER
+========================= */
 
-.resume-header{
-    text-align:center;
-    border-bottom:2px solid #0f172a;
-    padding-bottom:20px;
-    margin-bottom:30px;
+.resume-header {
+  text-align: center;
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid #1f2937;
 }
 
-.resume-header h1{
-    font-size:34px;
-    margin-bottom:8px;
-    color:#111827;
+.resume-header h1 {
+  margin: 0;
+
+  font-size: 24pt;
+  line-height: 1.15;
+
+  font-weight: 700;
+
+  color: #111827;
 }
 
-.resume-header p{
-    font-size:15px;
-    color:#555;
-    margin:5px 0;
+.resume-title {
+  margin-top: 4px;
+
+  font-size: 11pt;
+  font-weight: 600;
+
+  color: #374151;
 }
 
-/* SECTIONS */
+.resume-contact,
+.resume-links {
+  display: flex;
 
-.resume-template section{
-    margin-bottom:25px;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: 5px 14px;
+
+  margin-top: 6px;
+
+  font-size: 9.5pt;
+  line-height: 1.4;
+
+  color: #374151;
 }
 
-.resume-template section h2{
-    font-size:18px;
-    color:#2563eb;
-    border-bottom:1px solid #d1d5db;
-    padding-bottom:6px;
-    margin-bottom:10px;
-    text-transform:uppercase;
-    letter-spacing:1px;
+/* =========================
+   SECTIONS
+========================= */
+
+.resume-section {
+  margin-top: 13px;
+
+  break-inside: avoid;
+  page-break-inside: avoid;
 }
 
-.resume-template section p{
-    font-size:15px;
-    line-height:1.7;
-    color:#333;
-    white-space:pre-wrap;
+.resume-section h2 {
+  margin: 0 0 6px;
+
+  padding-bottom: 3px;
+
+  border-bottom: 1px solid #6b7280;
+
+  font-size: 11.5pt;
+  line-height: 1.2;
+
+  font-weight: 700;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.4px;
+
+  color: #111827;
 }
 
-/* PRINT */
+.summary-text {
+  margin: 0;
 
-@media print{
+  text-align: left;
 
-.resume-template{
-    width:100%;
-    min-height:auto;
-    margin:0;
-    box-shadow:none;
+  line-height: 1.5;
 }
 
-body{
-    background:white;
+/* =========================
+   SKILLS
+========================= */
+
+.skills-content {
+  display: block;
 }
 
+.skill-line {
+  margin: 3px 0;
+
+  line-height: 1.5;
+}
+
+.skill-line strong {
+  font-weight: 700;
+  margin-right: 5px;
+}
+
+/* =========================
+   ENTRIES
+========================= */
+
+.resume-entry {
+  margin-bottom: 10px;
+
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.entry-header {
+  display: flex;
+
+  justify-content: space-between;
+  align-items: flex-start;
+
+  gap: 15px;
+}
+
+.entry-header h3 {
+  margin: 0;
+
+  font-size: 10.8pt;
+  line-height: 1.3;
+
+  font-weight: 700;
+
+  color: #111827;
+}
+
+.entry-company {
+  margin-top: 1px;
+
+  font-size: 10pt;
+
+  font-weight: 600;
+
+  color: #374151;
+}
+
+.entry-date {
+  flex-shrink: 0;
+
+  font-size: 9.5pt;
+
+  color: #374151;
+
+  text-align: right;
+}
+
+.entry-location {
+  margin-top: 1px;
+
+  font-size: 9.2pt;
+
+  font-style: italic;
+
+  color: #4b5563;
+}
+
+.resume-entry ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+
+.resume-entry li {
+  margin: 2px 0;
+
+  padding-left: 2px;
+
+  line-height: 1.42;
+}
+
+/* =========================
+   PROJECTS
+========================= */
+
+.project-tech {
+  margin-top: 2px;
+
+  font-size: 9.3pt;
+
+  color: #374151;
+}
+
+.project-description {
+  margin: 4px 0 0;
+
+  line-height: 1.45;
+}
+
+.project-link {
+  margin-top: 3px;
+
+  font-size: 9pt;
+
+  color: #374151;
+
+  word-break: break-word;
+}
+
+/* =========================
+   EDUCATION
+========================= */
+
+.education-detail {
+  margin-top: 2px;
+
+  font-size: 9.5pt;
+
+  color: #374151;
+}
+
+/* =========================
+   CERTIFICATIONS
+   ACHIEVEMENTS
+========================= */
+
+.simple-list {
+  margin: 3px 0 0;
+
+  padding-left: 18px;
+}
+
+.simple-list li {
+  margin: 3px 0;
+
+  line-height: 1.4;
+}
+
+/* =========================
+   RESPONSIVE PREVIEW
+========================= */
+
+@media (max-width: 900px) {
+  .professional-resume {
+    width: 100%;
+    min-height: auto;
+
+    padding: 30px;
+
+    font-size: 10pt;
+  }
+
+  .resume-header h1 {
+    font-size: 22pt;
+  }
+}
+
+@media (max-width: 600px) {
+  .professional-resume {
+    padding: 22px 18px;
+  }
+
+  .resume-header h1 {
+    font-size: 20pt;
+  }
+
+  .resume-contact,
+  .resume-links {
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .entry-header {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .entry-date {
+    text-align: left;
+  }
+}
+
+/* =========================
+   PRINT
+========================= */
+
+@media print {
+  .professional-resume {
+    width: 210mm;
+    min-height: 297mm;
+
+    margin: 0;
+
+    padding: 14mm 16mm;
+
+    font-size: 10.5pt;
+
+    box-shadow: none;
+  }
+
+  .resume-section,
+  .resume-entry {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
 }

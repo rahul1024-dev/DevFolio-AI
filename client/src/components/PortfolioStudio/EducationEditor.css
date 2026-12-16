@@ -1,103 +1,893 @@
-.education-editor {
+
+/* =========================================
+   DEVFOLIO AI — EDUCATION STUDIO
+   PREMIUM MONOCHROME WORKSPACE
+========================================= */
+
+.ed-editor {
+  --ed-surface: #141414;
+  --ed-border: #292929;
+  --ed-text: #f5f5f5;
+  --ed-muted: #969696;
+  --ed-motion: cubic-bezier(0.22, 1, 0.36, 1);
+
   width: 100%;
-  color: white;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 4px 0 32px;
+
+  color: var(--ed-text);
+  font-family: "Inter", sans-serif;
+
+  container-type: inline-size;
 }
 
-.education-editor h1 {
-  font-size: 42px;
-  margin-bottom: 30px;
-}
-
-.education-editor input {
-  width: 100%;
-  padding: 16px;
-  margin-bottom: 18px;
-  border-radius: 12px;
-  border: 1px solid #2b3550;
-  background: #1f2937;
-  color: white;
-  font-size: 15px;
-  outline: none;
-  transition: 0.3s;
+.ed-editor,
+.ed-editor *,
+.ed-editor *::before,
+.ed-editor *::after {
   box-sizing: border-box;
 }
 
-.education-editor input::placeholder {
-  color: #94a3b8;
-}
+/* =========================================
+   PAGE HEADER
+========================================= */
 
-.education-editor input:focus {
-  border-color: #38bdf8;
-  box-shadow: 0 0 15px rgba(56,189,248,.25);
-}
-
-.education-row {
+.ed-editor .ed-header {
   display: flex;
-  gap: 18px;
+  align-items: center;
+  gap: 14px;
+
+  margin-bottom: 24px;
 }
 
-.education-row input {
-  flex: 1;
+.ed-editor .ed-icon {
+  display: grid;
+  place-items: center;
+
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+
+  background: #1b1b1b;
+  border: 1px solid #303030;
+  border-radius: 11px;
+
+  color: #eeeeee;
+  font-size: 20px;
 }
 
-.education-editor button {
-  width: 100%;
-  padding: 15px;
-  border: none;
-  border-radius: 12px;
-  background: linear-gradient(90deg,#38bdf8,#6366f1);
-  color: white;
+.ed-editor h1,
+.ed-editor h2,
+.ed-editor h3 {
+  margin: 0 0 5px;
+  color: var(--ed-text);
+  overflow-wrap: anywhere;
+}
+
+.ed-editor h1 {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.8px;
+  line-height: 1.25;
+}
+
+.ed-editor h2 {
   font-size: 16px;
   font-weight: 600;
-  cursor: pointer;
-  transition: .3s;
+  letter-spacing: -0.35px;
 }
 
-.education-editor button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(56,189,248,.35);
+.ed-editor h3 {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
 }
 
-.education-list {
-  margin-top: 35px;
+.ed-editor p,
+.ed-editor small {
+  margin: 0;
+  color: var(--ed-muted);
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
 }
 
-.education-card {
-  background: #111827;
-  border: 1px solid #24324d;
-  border-radius: 16px;
+/* =========================================
+   PANELS
+========================================= */
+
+.ed-editor .ed-panel {
+  min-width: 0;
   padding: 22px;
+
+  background: var(--ed-surface);
+  border: 1px solid var(--ed-border);
+  border-radius: 12px;
+
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+/* =========================================
+   STATISTICS
+========================================= */
+
+.ed-editor .ed-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+
+  margin-bottom: 18px;
+}
+
+.ed-editor .ed-stat {
+  padding: 16px;
+
+  animation: edReveal 0.5s var(--ed-motion) both;
+}
+
+.ed-editor .ed-stat:nth-child(2) {
+  animation-delay: 60ms;
+}
+
+.ed-editor .ed-stat:nth-child(3) {
+  animation-delay: 120ms;
+}
+
+.ed-stat-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  margin-bottom: 13px;
+
+  color: #a0a0a0;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.ed-stat-label svg {
+  flex-shrink: 0;
+  font-size: 14px;
+  color: #8a8a8a;
+}
+
+.ed-editor .ed-stat strong {
+  display: block;
+
+  color: #f5f5f5;
+  font-size: 27px;
+  font-weight: 500;
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================
+   FORM HEADER
+========================================= */
+
+.ed-editor .ed-form {
+  margin-bottom: 24px;
+  scroll-margin-top: 24px;
+
+  animation: edReveal 0.5s
+    var(--ed-motion) 0.12s both;
+}
+
+.ed-editor .ed-form:focus-within {
+  border-color: #404040;
+}
+
+.ed-editor .ed-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+
   margin-bottom: 20px;
-  transition: .3s;
 }
 
-.education-card:hover {
-  border-color: #38bdf8;
-  transform: translateY(-3px);
+.ed-editor .ed-heading > div {
+  min-width: 0;
 }
 
-.education-card h3 {
-  color: #38bdf8;
-  margin-bottom: 12px;
+.ed-editor .ed-form-heading {
+  padding-bottom: 18px;
+  border-bottom: 1px solid #292929;
 }
 
-.education-card p {
-  color: #cbd5e1;
-  margin: 8px 0;
+.ed-editor .ed-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+
+  padding: 5px 9px;
+
+  background: #1e1e1e;
+  border: 1px solid #303030;
+  border-radius: 6px;
+
+  color: #a0a0a0;
+  font-size: 10px;
+  font-weight: 500;
+  white-space: nowrap;
 }
 
-.empty-education {
-  text-align: center;
-  color: #94a3b8;
-  font-style: italic;
+/* =========================================
+   QUICK QUALIFICATIONS
+========================================= */
+
+.ed-editor .ed-suggestions {
+  margin-bottom: 22px;
+
+  color: #aaaaaa;
+  font-size: 11px;
+  font-weight: 500;
 }
 
-.delete-btn {
-  margin-top: 18px;
+.ed-editor .ed-suggestions > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+
+  margin-top: 10px;
+}
+
+.ed-editor .ed-suggestions button {
+  min-height: 29px;
+  padding: 5px 11px;
+
+  background: #1c1c1c;
+  border: 1px solid #303030;
+  border-radius: 6px;
+
+  color: #b0b0b0;
+  font-size: 11px;
+}
+
+.ed-editor .ed-suggestions button.is-selected {
+  background: #eeeeee;
+  border-color: #eeeeee;
+  color: #111111;
+}
+
+/* =========================================
+   FORM GRID
+========================================= */
+
+.ed-editor .ed-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 16px;
+}
+
+.ed-editor .ed-wide {
+  grid-column: 1 / -1;
+}
+
+.ed-editor .ed-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  min-width: 0;
+}
+
+.ed-editor .ed-field label {
+  color: #dddddd;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.ed-required {
+  color: #bcbcbc;
+}
+
+.ed-editor .ed-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+}
+
+.ed-editor .ed-input > svg {
+  position: absolute;
+  left: 13px;
+
+  color: #858585;
+  font-size: 15px;
+  pointer-events: none;
+
+  transition: color 0.2s ease;
+}
+
+.ed-editor .ed-input input {
+  display: block;
+
   width: 100%;
-  background: #ef4444 !important;
+  min-width: 0;
+  height: 42px;
+
+  padding: 10px 12px 10px 38px;
+
+  background: #101010;
+  border: 1px solid #343434;
+  border-radius: 8px;
+
+  color: #eeeeee;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 400;
+
+  outline: none;
+  box-shadow: none;
+
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
-.delete-btn:hover {
-  background: #dc2626 !important;
+.ed-editor .ed-input input::placeholder {
+  color: #818181;
 }
+
+.ed-editor .ed-input input:hover:not(:disabled) {
+  border-color: #505050;
+}
+
+.ed-editor .ed-input input:focus {
+  background: #121212;
+  border-color: #888888;
+
+  box-shadow:
+    0 0 0 3px rgba(255, 255, 255, 0.04);
+}
+
+.ed-editor .ed-input:focus-within > svg {
+  color: #eeeeee;
+}
+
+.ed-editor .ed-field small {
+  color: #929292;
+  font-size: 11px;
+}
+
+/* =========================================
+   CURRENTLY STUDYING
+========================================= */
+
+.ed-editor .ed-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+
+  padding: 13px 14px;
+
+  background: #101010;
+  border: 1px solid #292929;
+  border-radius: 8px;
+
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.ed-editor .ed-check:hover {
+  border-color: #454545;
+}
+
+.ed-editor .ed-check input {
+  appearance: auto;
+  accent-color: #eeeeee;
+
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+
+  margin: 2px 0 0;
+  cursor: pointer;
+}
+
+.ed-editor .ed-check span {
+  display: block;
+
+  color: #dddddd;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.ed-editor .ed-check small {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.ed-editor button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  min-height: 34px;
+  padding: 8px 12px;
+
+  background: #1d1d1d;
+  border: 1px solid #343434;
+  border-radius: 7px;
+
+  color: #cccccc;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s var(--ed-motion);
+}
+
+.ed-editor button svg {
+  flex-shrink: 0;
+  font-size: 14px;
+}
+
+.ed-editor button:hover:not(:disabled) {
+  background: #292929;
+  border-color: #505050;
+  color: #ffffff;
+
+  transform: translateY(-1px);
+}
+
+.ed-editor button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.ed-editor button:focus-visible,
+.ed-editor .ed-check input:focus-visible {
+  outline: 2px solid #dddddd;
+  outline-offset: 3px;
+}
+
+.ed-editor button:disabled,
+.ed-editor input:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ed-editor .ed-primary {
+  min-height: 39px;
+  padding: 10px 17px;
+
+  background: #f5f5f5;
+  border-color: #f5f5f5;
+
+  color: #111111;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ed-editor .ed-primary:hover:not(:disabled) {
+  background: #dddddd;
+  border-color: #dddddd;
+  color: #111111;
+}
+
+/* =========================================
+   FORM ACTIONS
+========================================= */
+
+.ed-editor .ed-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ed-editor .ed-form-actions {
+  margin-top: 22px;
+  padding-top: 18px;
+
+  border-top: 1px solid #292929;
+}
+
+.ed-editor .ed-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+
+  margin-top: 13px;
+
+  color: #929292;
+  font-size: 11px;
+}
+
+.ed-editor .ed-hint svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  font-size: 13px;
+}
+
+/* =========================================
+   VALIDATION & SUCCESS
+========================================= */
+
+.ed-editor .ed-error,
+.ed-editor .ed-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+
+  padding: 12px 14px;
+  margin: 16px 0;
+
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.ed-editor .ed-error {
+  background: rgba(239, 68, 68, 0.06);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  color: #f0a0a0;
+}
+
+.ed-editor .ed-message {
+  background: rgba(74, 222, 128, 0.05);
+  border: 1px solid rgba(74, 222, 128, 0.18);
+  color: #86d9a5;
+}
+
+.ed-editor .ed-error svg,
+.ed-editor .ed-message svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  font-size: 14px;
+}
+
+/* =========================================
+   EDUCATION HISTORY
+========================================= */
+
+.ed-editor .ed-history-heading {
+  margin-top: 28px;
+  margin-bottom: 15px;
+}
+
+.ed-editor .ed-list {
+  display: grid;
+  gap: 12px;
+}
+
+.ed-editor .ed-entry {
+  padding: 18px;
+}
+
+.ed-editor .ed-entry:hover {
+  border-color: #454545;
+}
+
+.ed-editor .ed-entry.is-editing {
+  border-color: #777777;
+}
+
+.ed-editor .ed-entry-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ed-editor .ed-entry .ed-icon {
+  width: 40px;
+  height: 40px;
+
+  background: #1e1e1e;
+  border-color: #303030;
+  border-radius: 9px;
+
+  color: #bbbbbb;
+  font-size: 17px;
+}
+
+.ed-editor .ed-entry-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.ed-editor .ed-entry-title h3 {
+  font-size: 14px;
+}
+
+.ed-editor .ed-entry-title p {
+  font-size: 12px;
+}
+
+.ed-editor .ed-studying {
+  background: rgba(74, 222, 128, 0.05);
+  border-color: rgba(74, 222, 128, 0.18);
+  color: #86d9a5;
+}
+
+.ed-studying > span {
+  width: 5px;
+  height: 5px;
+  flex-shrink: 0;
+
+  background: #55d99b;
+  border-radius: 50%;
+}
+
+/* =========================================
+   EDUCATION METADATA
+========================================= */
+
+.ed-editor .ed-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  margin-top: 16px;
+}
+
+.ed-editor .ed-meta:empty {
+  display: none;
+}
+
+.ed-editor .ed-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  min-width: 0;
+  max-width: 100%;
+
+  padding: 6px 9px;
+
+  background: #1b1b1b;
+  border: 1px solid #292929;
+  border-radius: 6px;
+
+  color: #aaaaaa;
+  font-size: 11px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.ed-editor .ed-meta svg {
+  flex-shrink: 0;
+  color: #8a8a8a;
+  font-size: 13px;
+}
+
+/* =========================================
+   ENTRY ACTIONS
+========================================= */
+
+.ed-editor .ed-entry-actions {
+  margin-top: 17px;
+  padding-top: 14px;
+
+  border-top: 1px solid #292929;
+}
+
+.ed-editor .ed-entry-actions button {
+  min-height: 32px;
+  padding: 7px 10px;
+  font-size: 11px;
+}
+
+.ed-editor .ed-reorder {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ed-editor .ed-reorder button {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+}
+
+.ed-editor .ed-delete {
+  margin-left: auto;
+  background: transparent;
+  border-color: transparent;
+  color: #999999;
+}
+
+.ed-editor .ed-delete:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.07);
+  border-color: rgba(239, 68, 68, 0.2);
+  color: #f0a0a0;
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.ed-editor .ed-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 34px 20px;
+
+  background: #111111;
+  border: 1px dashed #353535;
+  border-radius: 12px;
+
+  text-align: center;
+}
+
+.ed-editor .ed-empty-icon {
+  display: grid;
+  place-items: center;
+
+  width: 48px;
+  height: 48px;
+  margin-bottom: 15px;
+
+  background: #1c1c1c;
+  border: 1px solid #303030;
+  border-radius: 12px;
+
+  color: #999999;
+  font-size: 23px;
+}
+
+.ed-editor .ed-empty h3 {
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.ed-editor .ed-empty p {
+  font-size: 12px;
+}
+
+.ed-editor .ed-empty button {
+  margin-top: 17px;
+}
+
+/* =========================================
+   ANIMATION
+========================================= */
+
+@keyframes edReveal {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   NARROW WORKSPACE
+========================================= */
+
+@container (max-width: 560px) {
+  .ed-editor .ed-panel {
+    padding: 16px;
+  }
+
+  .ed-editor .ed-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .ed-editor .ed-stats {
+    gap: 8px;
+  }
+
+  .ed-editor .ed-stat {
+    padding: 12px;
+  }
+
+  .ed-stat-label {
+    align-items: flex-start;
+    font-size: 10px;
+  }
+
+  .ed-stat-label svg {
+    display: none;
+  }
+
+  .ed-editor .ed-stat strong {
+    font-size: 24px;
+  }
+
+  .ed-editor .ed-entry-top {
+    flex-wrap: wrap;
+  }
+
+  .ed-editor .ed-delete {
+    margin-left: 0;
+  }
+
+  .ed-editor .ed-empty {
+    padding: 30px 15px;
+  }
+}
+
+@container (max-width: 340px) {
+  .ed-editor .ed-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .ed-editor .ed-stat {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .ed-stat-label {
+    margin-bottom: 0;
+  }
+
+  .ed-editor .ed-heading {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .ed-editor {
+    padding: 0 0 24px;
+  }
+
+  .ed-editor .ed-header {
+    gap: 11px;
+    margin-bottom: 20px;
+  }
+
+  .ed-editor .ed-header .ed-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+
+  .ed-editor h1 {
+    font-size: 21px;
+  }
+
+  .ed-editor .ed-input input {
+    height: 44px;
+    font-size: 16px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .ed-editor *,
+  .ed-editor *::before,
+  .ed-editor *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+

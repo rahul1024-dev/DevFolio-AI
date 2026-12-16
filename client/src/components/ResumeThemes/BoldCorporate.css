@@ -1,0 +1,410 @@
+
+/* =========================================================
+   DevFolio-AI | BOLD CORPORATE RESUME
+   File: BoldCorporate.css
+========================================================= */
+
+/* =========================================================
+   MAIN RESUME
+========================================================= */
+
+.bc-resume {
+  --rd-primary: #17263d;
+  --rd-accent: #2563a6;
+  --rd-text: #273244;
+  --rd-muted: #64748b;
+  --rd-border: #d7e0eb;
+
+  width: 100%;
+  min-height: 1123px;
+
+  padding: 48px 55px 55px;
+
+  background: #ffffff;
+  color: var(--rd-text);
+
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.bc-header {
+  margin-bottom: 27px;
+  padding-bottom: 21px;
+
+  border-bottom: 3px solid #2563a6;
+}
+
+.bc-name {
+  margin: 0;
+
+  color: #17263d;
+
+  font-size: 37px;
+  font-weight: 800;
+  line-height: 1.13;
+
+  letter-spacing: -1px;
+  text-transform: uppercase;
+}
+
+.bc-job-title {
+  margin: 9px 0 14px;
+
+  color: #2563a6;
+
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* =========================================================
+   CONTACT INFORMATION
+========================================================= */
+
+.bc-contact {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 7px 0;
+
+  color: #475569;
+
+  font-size: 10.5px;
+  line-height: 1.6;
+}
+
+.bc-contact-item {
+  display: inline-block;
+  overflow-wrap: anywhere;
+}
+
+.bc-contact-item:not(:last-child)::after {
+  content: "|";
+
+  display: inline-block;
+
+  margin: 0 11px;
+
+  color: #8ca0b9;
+  font-weight: 400;
+}
+
+/* =========================================================
+   SECTIONS
+========================================================= */
+
+.bc-section {
+  margin-bottom: 23px;
+}
+
+.bc-section:last-child {
+  margin-bottom: 0;
+}
+
+.bc-section-title {
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+
+  border-bottom: 1px solid #d7e0eb;
+
+  color: #17263d;
+
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.3;
+
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+.bc-section-title::before {
+  content: "";
+
+  display: inline-block;
+  flex: none;
+
+  width: 5px;
+  height: 19px;
+
+  border-radius: 2px;
+
+  background: #2563a6;
+}
+
+/* =========================================================
+   PROFESSIONAL SUMMARY
+========================================================= */
+
+.bc-summary {
+  margin: 0;
+
+  color: #334155;
+
+  font-size: 12.5px;
+  line-height: 1.75;
+
+  white-space: pre-line;
+}
+
+/* =========================================================
+   EXPERIENCE / EDUCATION / PROJECTS
+========================================================= */
+
+.bc-entry {
+  margin-bottom: 18px;
+
+  break-inside: avoid;
+}
+
+.bc-entry:last-child {
+  margin-bottom: 0;
+}
+
+.bc-entry-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  gap: 15px;
+}
+
+.bc-entry-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.bc-entry-title {
+  margin: 0;
+
+  color: #17263d;
+
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.bc-entry-company {
+  margin: 3px 0 0;
+
+  color: #2563a6;
+
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.bc-entry-date {
+  flex: none;
+
+  max-width: 180px;
+
+  padding: 4px 8px;
+
+  border-radius: 3px;
+
+  background: #eef4fb;
+  color: #2563a6;
+
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.4;
+
+  text-align: right;
+}
+
+.bc-entry-location {
+  margin: 4px 0 0;
+
+  color: #64748b;
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.bc-entry-description {
+  margin: 7px 0 0;
+
+  color: #334155;
+
+  font-size: 12px;
+  line-height: 1.7;
+
+  white-space: pre-line;
+}
+
+/* =========================================================
+   BULLET POINTS
+========================================================= */
+
+.bc-bullets {
+  margin: 9px 0 0;
+  padding-left: 19px;
+
+  list-style-type: disc;
+}
+
+.bc-bullets li {
+  margin-bottom: 5px;
+  padding-left: 3px;
+
+  color: #334155;
+
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.bc-bullets li:last-child {
+  margin-bottom: 0;
+}
+
+.bc-bullets li::marker {
+  color: #2563a6;
+}
+
+/* =========================================================
+   KEY ACHIEVEMENTS
+========================================================= */
+
+.bc-achievements {
+  display: flex;
+  flex-direction: column;
+
+  gap: 11px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.bc-achievement-item {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 11px;
+
+  padding: 10px 12px;
+
+  border-left: 3px solid #2563a6;
+  border-radius: 0 4px 4px 0;
+
+  background: #f4f8fc;
+  color: #273244;
+
+  font-size: 12px;
+  line-height: 1.6;
+
+  break-inside: avoid;
+}
+
+.bc-achievement-marker {
+  display: inline-block;
+  flex: none;
+
+  width: 8px;
+  height: 8px;
+
+  margin-top: 5px;
+
+  border-radius: 50%;
+
+  background: #2563a6;
+}
+
+/* =========================================================
+   SKILLS
+========================================================= */
+
+.bc-skills {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 8px;
+}
+
+.bc-skill {
+  display: inline-flex;
+  align-items: center;
+
+  max-width: 100%;
+
+  padding: 7px 11px;
+
+  border: 1px solid #cbdced;
+  border-radius: 4px;
+
+  background: #f0f5fb;
+  color: #214e80;
+
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.4;
+
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   CERTIFICATIONS
+========================================================= */
+
+.bc-compact {
+  margin-bottom: 11px;
+}
+
+.bc-compact .bc-entry-title {
+  font-size: 12.5px;
+}
+
+.bc-compact .bc-entry-description {
+  margin-top: 3px;
+
+  color: #64748b;
+
+  font-size: 11px;
+}
+
+/* =========================================================
+   PRINT / PDF
+========================================================= */
+
+@media print {
+  .bc-resume {
+    width: 210mm;
+    min-height: 297mm;
+
+    margin: 0;
+    padding: 14mm 15mm;
+
+    background: #ffffff;
+
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .bc-entry,
+  .bc-achievement-item {
+    break-inside: avoid;
+  }
+
+  .bc-section-title {
+    break-after: avoid;
+  }
+
+  .bc-bullets li {
+    break-inside: avoid;
+  }
+}

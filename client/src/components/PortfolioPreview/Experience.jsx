@@ -1,79 +1,99 @@
-import "./Education.css";
+
+import "./Experience.css";
 import { motion } from "framer-motion";
-import { FaGraduationCap } from "react-icons/fa";
+import {
+  FaBriefcase,
+  FaMapMarkerAlt,
+  FaCalendarAlt,
+} from "react-icons/fa";
 
-function Education({ portfolio }) {
+function Experience({ portfolio }) {
+  const experiences = Array.isArray(portfolio?.experiences)
+    ? portfolio.experiences
+    : [];
+
   return (
-    <section className="education-section">
-
+    <section className="experience-section" id="experience">
       <motion.div
         className="section-title"
-        initial={{ opacity:0,y:40 }}
-        whileInView={{ opacity:1,y:0 }}
-        transition={{ duration:.8 }}
-        viewport={{ once:true }}
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7 }}
+        viewport={{ once: true }}
       >
-        <span>ACADEMICS</span>
-        <h2>Education</h2>
+        <span>MY JOURNEY</span>
+        <h2>Work Experience</h2>
+        <p>
+          My professional experience, responsibilities,
+          and career journey.
+        </p>
       </motion.div>
 
-      <div className="education-grid">
-
-        {portfolio.education?.length > 0 ? (
-
-          portfolio.education.map((edu,index)=>(
-
+      <div className="experience-grid">
+        {experiences.length > 0 ? (
+          experiences.map((exp, index) => (
             <motion.div
+              className="experience-card"
               key={index}
-              className="education-card"
-              initial={{ opacity:0,y:40 }}
-              whileInView={{ opacity:1,y:0 }}
-              transition={{ duration:.6,delay:index*.15 }}
-              viewport={{ once:true }}
+              initial={{ opacity: 0, y: 35 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.6,
+                delay: index * 0.1,
+              }}
+              viewport={{ once: true }}
             >
+              <div className="experience-card-top">
+                <div className="experience-icon">
+                  <FaBriefcase />
+                </div>
 
-              <FaGraduationCap className="edu-icon"/>
+                <span className="experience-number">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+              </div>
 
-              <h3>{edu.degree}</h3>
+              <h3>{exp.jobTitle || "Job Title"}</h3>
 
-              <h4>{edu.college}</h4>
+              <h4>{exp.company || "Company Name"}</h4>
 
-              <span>{edu.year}</span>
+              <div className="experience-meta">
+                {(exp.startDate || exp.endDate) && (
+                  <span>
+                    <FaCalendarAlt />
+                    {exp.startDate || "Start"} —{" "}
+                    {exp.endDate || "Present"}
+                  </span>
+                )}
 
-              <p>{edu.description}</p>
+                {exp.location && (
+                  <span>
+                    <FaMapMarkerAlt />
+                    {exp.location}
+                  </span>
+                )}
+              </div>
 
+              {exp.description && (
+                <p className="experience-description">
+                  {exp.description}
+                </p>
+              )}
             </motion.div>
-
           ))
-
         ) : (
-
-          <motion.div
-            className="education-card"
-            initial={{ opacity:0 }}
-            whileInView={{ opacity:1 }}
-          >
-
-            <FaGraduationCap className="edu-icon"/>
-
-            <h3>B.Tech</h3>
-
-            <h4>Your University</h4>
-
-            <span>2022 - 2026</span>
-
+          <div className="experience-empty">
+            <FaBriefcase />
+            <h3>No experience added yet</h3>
             <p>
-              Your education details will appear here.
+              Your internships and work experience
+              will appear here.
             </p>
-
-          </motion.div>
-
+          </div>
         )}
-
       </div>
-
     </section>
   );
 }
 
-export default Education;
+export default Experience;

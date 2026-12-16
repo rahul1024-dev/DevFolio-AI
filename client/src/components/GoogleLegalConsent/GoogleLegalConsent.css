@@ -1,0 +1,357 @@
+/* =====================================================
+   DEVFOLIO-AI — GOOGLE LEGAL ACCEPTANCE
+===================================================== */
+
+.google-legal-panel {
+  width: 100%;
+  max-width: 490px;
+  box-sizing: border-box;
+  margin: auto;
+  padding: 28px;
+
+  background: #101010;
+  color: #ffffff;
+
+  border: 1px solid #292929;
+  border-radius: 18px;
+
+  animation: googleLegalReveal 0.4s ease both;
+}
+
+@keyframes googleLegalReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* BRAND */
+
+.google-legal-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.google-legal-brand img {
+  padding: 4px;
+  box-sizing: border-box;
+  background: #202020;
+  border: 1px solid #333333;
+  border-radius: 10px;
+}
+
+.google-legal-brand span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #cccccc;
+}
+
+/* HEADING */
+
+.google-legal-heading {
+  margin-bottom: 24px;
+}
+
+.google-legal-eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  color: #999999;
+}
+
+.google-legal-heading h2 {
+  margin: 10px 0;
+  color: #ffffff;
+
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1.4px;
+}
+
+.google-legal-heading p {
+  margin: 0;
+
+  color: #aaaaaa;
+
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* LEGAL DOCUMENTS */
+
+.google-legal-documents {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  margin-bottom: 20px;
+}
+
+.google-legal-documents a {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  padding: 15px;
+
+  background: #151515;
+  color: #ffffff;
+
+  border: 1px solid #2b2b2b;
+  border-radius: 10px;
+
+  text-decoration: none;
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.google-legal-documents a:hover {
+  background: #1c1c1c;
+  border-color: #666666;
+  transform: translateY(-2px);
+}
+
+.google-legal-documents a > svg {
+  flex-shrink: 0;
+  font-size: 18px;
+  color: #aaaaaa;
+}
+
+.google-legal-documents a > span {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.google-legal-documents strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.google-legal-documents small {
+  font-size: 11px;
+  color: #999999;
+}
+
+/* ACCEPTANCE CHECKBOX */
+
+.google-legal-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  margin-bottom: 18px;
+  padding: 14px;
+
+  background: #141414;
+
+  border: 1px solid #303030;
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  transition: border-color 0.25s ease;
+}
+
+.google-legal-checkbox.is-accepted {
+  border-color: #777777;
+}
+
+.google-legal-checkbox input {
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+
+  margin: 2px 0 0;
+
+  flex-shrink: 0;
+
+  accent-color: #ffffff;
+  cursor: pointer;
+}
+
+.google-legal-checkbox span {
+  color: #bcbcbc;
+
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* ERROR */
+
+.google-legal-error {
+  margin: 0 0 12px;
+  padding: 12px;
+
+  color: #fca5a5;
+  background: rgba(127, 29, 29, 0.15);
+
+  border: 1px solid rgba(248, 113, 113, 0.3);
+  border-radius: 8px;
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* SUBMIT BUTTON */
+
+.google-legal-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  width: 100%;
+  min-height: 50px;
+
+  padding: 12px;
+
+  background: #ffffff;
+  color: #080808;
+
+  border: 1px solid #ffffff;
+  border-radius: 10px;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.google-legal-submit:hover:not(:disabled) {
+  background: #e5e5e5;
+  transform: translateY(-1px);
+}
+
+.google-legal-submit:disabled {
+  background: #252525;
+  border-color: #333333;
+  color: #999999;
+
+  cursor: not-allowed;
+}
+
+/* CANCEL BUTTON */
+
+.google-legal-cancel {
+  display: block;
+
+  width: 100%;
+  margin-top: 14px;
+  padding: 10px;
+
+  background: transparent;
+  color: #999999;
+
+  border: none;
+
+  font-family: inherit;
+  font-size: 12px;
+
+  cursor: pointer;
+}
+
+.google-legal-cancel:hover:not(:disabled) {
+  color: #ffffff;
+}
+
+.google-legal-cancel:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+.google-legal-panel a:focus-visible,
+.google-legal-panel button:focus-visible,
+.google-legal-panel input:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+}
+
+/* RELEASE INDICATOR */
+
+.google-legal-release {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  margin-top: 20px;
+
+  color: #888888;
+
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+
+.google-legal-release span {
+  width: 6px;
+  height: 6px;
+
+  background: #4ade80;
+
+  border-radius: 50%;
+}
+
+/* MOBILE */
+
+@media (max-width: 760px) {
+  .google-legal-panel {
+    padding: 22px;
+    border-radius: 14px;
+  }
+
+  .google-legal-brand {
+    margin-bottom: 22px;
+  }
+
+  .google-legal-heading h2 {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 400px) {
+  .google-legal-panel {
+    padding: 16px;
+  }
+
+  .google-legal-documents a {
+    padding: 12px;
+  }
+
+  .google-legal-checkbox {
+    padding: 12px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .google-legal-panel,
+  .google-legal-panel *,
+  .google-legal-panel *::before,
+  .google-legal-panel *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

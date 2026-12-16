@@ -1,0 +1,1409 @@
+
+/* =====================================================
+   DEVFOLIO-AI — EMAIL VERIFICATION
+   PREMIUM MONOCHROME DESIGN
+===================================================== */
+
+.ve-page {
+  --ve-bg: #090909;
+  --ve-card: #101010;
+  --ve-surface: #171717;
+  --ve-border: #292929;
+  --ve-text: #f5f5f5;
+  --ve-muted: #929292;
+  --ve-green: #8bd4a6;
+
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  background: var(--ve-bg);
+  color: var(--ve-text);
+  font-family: "Inter", Arial, sans-serif;
+  color-scheme: dark;
+}
+
+.ve-page *,
+.ve-page *::before,
+.ve-page *::after {
+  box-sizing: border-box;
+}
+
+.ve-page button,
+.ve-page input {
+  font-family: inherit;
+}
+
+.ve-page a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.ve-page button:focus-visible,
+.ve-page a:focus-visible {
+  outline: 2px solid #a3a3a3;
+  outline-offset: 4px;
+}
+
+/* =====================================================
+   BACKGROUND
+===================================================== */
+
+.ve-background-grid {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px
+    );
+
+  background-size: 52px 52px;
+
+  mask-image: radial-gradient(
+    ellipse at center,
+    black 0%,
+    transparent 80%
+  );
+}
+
+.ve-background-glow {
+  position: absolute;
+  top: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(850px, 100%);
+  height: 650px;
+  pointer-events: none;
+  z-index: -1;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.045),
+    transparent 68%
+  );
+}
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.ve-header {
+  position: relative;
+  width: 100%;
+  min-height: 80px;
+  padding: 20px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid #1c1c1c;
+}
+
+.ve-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.ve-brand img {
+  display: block;
+  object-fit: contain;
+}
+
+.ve-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ve-brand-text strong {
+  color: #f5f5f5;
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.6px;
+  line-height: 1.2;
+}
+
+.ve-brand-text span {
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  color: #777777;
+}
+
+.ve-header-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 13px;
+  border: 1px solid #262626;
+  border-radius: 7px;
+  background: #111111;
+  font-size: 11px;
+  color: #b1b1b1;
+  white-space: nowrap;
+}
+
+.ve-header-status > span {
+  width: 6px;
+  height: 6px;
+  background: #83c99a;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #83c99455;
+  animation: ve-status-pulse 2.5s infinite;
+}
+
+/* =====================================================
+   MAIN LAYOUT
+===================================================== */
+
+.ve-main {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 20px;
+  gap: 22px;
+}
+
+.ve-card {
+  position: relative;
+  width: 100%;
+  max-width: 470px;
+  min-width: 0;
+  padding: 30px;
+  background: var(--ve-card);
+  border: 1px solid #2b2b2b;
+  border-radius: 17px;
+
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.035);
+
+  animation: ve-card-enter 0.55s
+    cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ve-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 13px;
+}
+
+.ve-eyebrow {
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 1.8px;
+  color: #a1a1a1;
+}
+
+.ve-step {
+  color: #737373;
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 1px;
+}
+
+/* =====================================================
+   PROGRESS BAR
+===================================================== */
+
+.ve-progress {
+  width: 100%;
+  height: 3px;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #252525;
+  margin-bottom: 28px;
+}
+
+.ve-progress-fill {
+  width: 50%;
+  height: 100%;
+  background: #d5d5d5;
+  border-radius: 5px;
+  transition:
+    width 0.45s ease,
+    background 0.35s ease;
+}
+
+.ve-progress-fill.completed {
+  width: 100%;
+  background: #8bcba1;
+}
+
+/* =====================================================
+   ICON AND PAGE HEADING
+===================================================== */
+
+.ve-mail-icon {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1a1a1a;
+  border: 1px solid #303030;
+  border-radius: 13px;
+  color: #e1e1e1;
+  margin-bottom: 20px;
+}
+
+.ve-mail-icon svg {
+  width: 23px;
+  height: 23px;
+  stroke-width: 1.6;
+}
+
+.ve-heading {
+  margin-bottom: 22px;
+}
+
+.ve-heading h1 {
+  margin: 0 0 10px;
+  font-size: clamp(25px, 4vw, 31px);
+  line-height: 1.2;
+  font-weight: 650;
+  letter-spacing: -1.4px;
+  color: #f5f5f5;
+}
+
+.ve-heading h1 > span {
+  color: #777777;
+}
+
+.ve-heading p {
+  margin: 0;
+  color: #929292;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+/* =====================================================
+   EMAIL ADDRESS BOX
+===================================================== */
+
+.ve-email-box {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 13px 14px;
+  margin-bottom: 24px;
+  background: #161616;
+  border: 1px solid #292929;
+  border-radius: 9px;
+}
+
+.ve-email-box > svg {
+  flex-shrink: 0;
+  font-size: 18px;
+  color: #a6a6a6;
+}
+
+.ve-email-box > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 5px;
+}
+
+.ve-email-box span {
+  font-size: 9px;
+  letter-spacing: 1.3px;
+  font-weight: 600;
+  color: #777777;
+}
+
+.ve-email-box strong {
+  color: #dedede;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* =====================================================
+   FORM ANIMATION
+===================================================== */
+
+.ve-card form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  animation: ve-step-enter 0.35s ease both;
+}
+
+/* =====================================================
+   OTP LABEL
+===================================================== */
+
+.ve-otp-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.ve-otp-label > span:first-child {
+  color: #a7a7a7;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+}
+
+.ve-otp-count {
+  font-size: 11px;
+  color: #777777;
+  font-variant-numeric: tabular-nums;
+}
+
+/* =====================================================
+   OTP INPUT BOXES
+===================================================== */
+
+.ve-otp-inputs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 9px;
+  width: 100%;
+}
+
+.ve-otp-input {
+  width: 100%;
+  min-width: 0;
+  height: 58px;
+  padding: 0;
+  margin: 0;
+  outline: none;
+  border: 1px solid #303030;
+  border-radius: 9px;
+  background: #171717;
+  color: #f5f5f5;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  caret-color: #ffffff;
+  appearance: none;
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.ve-otp-input:hover:not(:disabled) {
+  border-color: #505050;
+}
+
+.ve-otp-input:focus {
+  border-color: #b8b8b8;
+  background: #202020;
+  box-shadow: 0 0 0 3px #ffffff0c;
+  transform: translateY(-2px);
+}
+
+.ve-otp-input.filled {
+  border-color: #575757;
+  background: #202020;
+}
+
+.ve-otp-input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ve-otp-input::selection {
+  background: #666666;
+  color: #ffffff;
+}
+
+/* =====================================================
+   EXPIRATION COUNTDOWN
+===================================================== */
+
+.ve-expiry {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #858585;
+  font-size: 11px;
+  line-height: 1.6;
+  margin-top: 13px;
+  margin-bottom: 21px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ve-expiry-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #83c99a;
+  box-shadow: 0 0 8px #83c99a44;
+}
+
+.ve-expiry-dot.expired {
+  background: #d2a077;
+  box-shadow: none;
+}
+
+/* =====================================================
+   PRIMARY ACTION BUTTON
+===================================================== */
+
+.ve-primary-button {
+  position: relative;
+  width: 100%;
+  min-height: 49px;
+  padding: 12px 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid #eeeeee;
+  border-radius: 9px;
+  background: #eeeeee;
+  color: #101010;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.4;
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.ve-primary-button svg {
+  font-size: 16px;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.ve-primary-button:hover:not(:disabled) {
+  background: #ffffff;
+  border-color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 24px #ffffff12;
+}
+
+.ve-primary-button:hover:not(:disabled) svg {
+  transform: translateX(3px);
+}
+
+.ve-primary-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.ve-primary-button:disabled {
+  background: #232323;
+  border-color: #303030;
+  color: #666666;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* =====================================================
+   LOADING SPINNER
+===================================================== */
+
+.ve-spinner {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: ve-spin 0.75s linear infinite;
+}
+
+.ve-rotating {
+  animation: ve-spin 1s linear infinite;
+}
+
+/* =====================================================
+   RESEND CODE
+===================================================== */
+
+.ve-resend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 22px;
+}
+
+.ve-resend > span {
+  color: #929292;
+  font-size: 12px;
+}
+
+.ve-resend button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: #e2e2e2;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.ve-resend button svg {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+.ve-resend button:hover:not(:disabled) {
+  color: #ffffff;
+}
+
+.ve-resend button:disabled {
+  color: #626262;
+  cursor: not-allowed;
+}
+
+.ve-help-text {
+  margin-top: 9px;
+  color: #717171;
+  font-size: 11px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+/* =====================================================
+   DIVIDER
+===================================================== */
+
+.ve-divider {
+  width: 100%;
+  height: 1px;
+  margin: 21px 0 12px;
+  background: #252525;
+}
+
+/* =====================================================
+   BACK TO SIGN IN
+===================================================== */
+
+.ve-back-link {
+  width: 100%;
+  min-height: 36px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #999999;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+.ve-back-link:hover:not(:disabled) {
+  background: #191919;
+  color: #ffffff;
+}
+
+.ve-back-link:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ve-back-link svg {
+  font-size: 14px;
+}
+
+/* =====================================================
+   ERROR, NOTICE AND SUCCESS MESSAGES
+===================================================== */
+
+.ve-error,
+.ve-notice,
+.ve-success-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  margin-bottom: 16px;
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  animation: ve-step-enter 0.25s ease both;
+}
+
+.ve-error {
+  background: #241717;
+  border-color: #4c2929;
+  color: #e6a2a2;
+}
+
+.ve-notice {
+  background: #211d17;
+  border-color: #40372a;
+  color: #cdb48e;
+}
+
+.ve-success-message {
+  align-items: center;
+  background: #142019;
+  border-color: #304c39;
+  color: #a2d5b1;
+}
+
+.ve-error svg,
+.ve-notice svg,
+.ve-success-message svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  font-size: 16px;
+}
+
+.ve-success-message svg {
+  margin-top: 0;
+}
+
+/* =====================================================
+   PASSWORD SETUP SECTION
+===================================================== */
+
+.ve-password-section {
+  min-width: 0;
+  width: 100%;
+  margin: 0 0 5px;
+  padding: 18px;
+  border: 1px solid #292929;
+  border-radius: 12px;
+  background: #131313;
+}
+
+.ve-password-heading {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 20px;
+}
+
+.ve-lock-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 37px;
+  height: 37px;
+  flex-shrink: 0;
+  border: 1px solid #333333;
+  border-radius: 9px;
+  background: #1e1e1e;
+  color: #bdbdbd;
+}
+
+.ve-lock-box svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.6;
+}
+
+.ve-password-heading > div:last-child {
+  min-width: 0;
+}
+
+.ve-password-heading h2 {
+  margin: 0 0 5px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.25px;
+  color: #e6e6e6;
+}
+
+.ve-password-heading p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.6;
+  color: #858585;
+}
+
+/* =====================================================
+   PASSWORD INPUTS
+===================================================== */
+
+.ve-password-field {
+  width: 100%;
+  min-width: 0;
+  margin-bottom: 14px;
+}
+
+.ve-password-field:last-child {
+  margin-bottom: 0;
+}
+
+.ve-password-field > label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #bcbcbc;
+}
+
+.ve-password-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+}
+
+.ve-password-input-wrapper input {
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  padding: 0 41px 0 38px;
+  outline: none;
+  border: 1px solid #323232;
+  border-radius: 8px;
+  background: #1a1a1a;
+  color: #eeeeee;
+  font-size: 13px;
+  line-height: normal;
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.ve-password-input-wrapper input::placeholder {
+  color: #6e6e6e;
+  font-size: 12px;
+}
+
+.ve-password-input-wrapper input:focus {
+  border-color: #858585;
+  background: #1e1e1e;
+  box-shadow: 0 0 0 3px #ffffff08;
+}
+
+.ve-password-input-wrapper input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ve-password-icon {
+  position: absolute;
+  top: 50%;
+  left: 13px;
+  transform: translateY(-50%);
+  font-size: 15px;
+  color: #777777;
+  pointer-events: none;
+}
+
+.ve-password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #8c8c8c;
+  cursor: pointer;
+}
+
+.ve-password-toggle:hover:not(:disabled) {
+  background: #292929;
+  color: #ffffff;
+}
+
+.ve-password-toggle:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.ve-password-toggle svg {
+  font-size: 16px;
+}
+
+/* =====================================================
+   PASSWORD REQUIREMENTS
+===================================================== */
+
+.ve-password-rules {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: -3px 0 18px;
+}
+
+.ve-rule {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  line-height: 1.5;
+  color: #777777;
+  transition: color 0.2s ease;
+}
+
+.ve-rule svg {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+.ve-rule.valid {
+  color: #8acda0;
+}
+
+/* =====================================================
+   PASSWORD MATCH INDICATOR
+===================================================== */
+
+.ve-password-match {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: -3px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.ve-password-match svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.ve-password-match.matched {
+  color: #8acda0;
+}
+
+.ve-password-match.unmatched {
+  color: #dfa0a0;
+}
+
+.ve-password-section + .ve-expiry {
+  margin-top: 13px;
+  margin-bottom: 18px;
+}
+
+/* =====================================================
+   VERIFICATION SUCCESS SCREEN
+===================================================== */
+
+.ve-success-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: 8px;
+  animation: ve-card-enter 0.5s ease both;
+}
+
+.ve-success-icon {
+  width: 76px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #35513d;
+  border-radius: 50%;
+  background: #17251c;
+  color: #9ed4ac;
+  margin-bottom: 23px;
+  box-shadow: 0 0 35px #8bcba10c;
+  animation: ve-success-pop 0.55s ease both;
+}
+
+.ve-success-icon svg {
+  width: 36px;
+  height: 36px;
+  stroke-width: 1.5;
+}
+
+.ve-success-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: #9bcbaa;
+  margin-bottom: 13px;
+}
+
+.ve-success-screen h1 {
+  margin: 0 0 12px;
+  font-size: 32px;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+  color: #f5f5f5;
+}
+
+.ve-success-screen h1 > span {
+  color: #9bcbaa;
+}
+
+.ve-success-screen > p {
+  margin: 0 0 22px;
+  max-width: 330px;
+  color: #969696;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.ve-verified-email {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #2c4033;
+  border-radius: 9px;
+  background: #152019;
+  color: #a2d5b1;
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+.ve-verified-email svg {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.ve-verified-email span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ve-success-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 13px;
+  width: 100%;
+  padding: 17px;
+  margin-bottom: 24px;
+  background: #151515;
+  border: 1px solid #292929;
+  border-radius: 10px;
+}
+
+.ve-success-details > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #b7b7b7;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.ve-success-details svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  color: #9bcbaa;
+}
+
+/* =====================================================
+   EXPIRED VERIFICATION SESSION
+===================================================== */
+
+.ve-session-expired {
+  animation: ve-step-enter 0.35s ease both;
+}
+
+.ve-session-expired .ve-mail-icon {
+  background: #1e1b17;
+  border-color: #40372d;
+  color: #d5b38c;
+}
+
+.ve-session-expired .ve-heading {
+  margin-bottom: 22px;
+}
+
+.ve-session-expired .ve-error {
+  margin-top: 18px;
+  margin-bottom: 20px;
+}
+
+.ve-session-expired .ve-primary-button {
+  margin-top: 18px;
+}
+
+/* =====================================================
+   SECURITY NOTE
+===================================================== */
+
+.ve-security-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #737373;
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.ve-security-note svg {
+  font-size: 14px;
+  flex-shrink: 0;
+  color: #909090;
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.ve-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  min-height: 66px;
+  padding: 18px 48px;
+  border-top: 1px solid #1c1c1c;
+  color: #777777;
+  font-size: 11px;
+}
+
+.ve-footer-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+}
+
+.ve-footer-links a {
+  color: #858585;
+  transition: color 0.2s ease;
+}
+
+.ve-footer-links a:hover {
+  color: #ffffff;
+}
+
+.ve-release {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  white-space: nowrap;
+  color: #777777;
+}
+
+/* =====================================================
+   ANIMATIONS
+===================================================== */
+
+@keyframes ve-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ve-step-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ve-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ve-status-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes ve-success-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* =====================================================
+   TABLET RESPONSIVENESS
+===================================================== */
+
+@media (max-width: 900px) {
+  .ve-header {
+    padding: 18px 28px;
+  }
+
+  .ve-footer {
+    padding: 18px 28px;
+  }
+}
+
+/* =====================================================
+   MOBILE RESPONSIVENESS
+===================================================== */
+
+@media (max-width: 600px) {
+  .ve-header {
+    min-height: 70px;
+    padding: 16px 18px;
+    gap: 10px;
+  }
+
+  .ve-brand {
+    gap: 8px;
+  }
+
+  .ve-brand img {
+    width: 32px;
+    height: 32px;
+  }
+
+  .ve-brand-text strong {
+    font-size: 15px;
+  }
+
+  .ve-brand-text span {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .ve-header-status {
+    font-size: 9px;
+    padding: 7px 9px;
+    gap: 5px;
+  }
+
+  .ve-main {
+    padding: 25px 16px;
+    gap: 19px;
+  }
+
+  .ve-card {
+    max-width: 440px;
+    padding: 23px;
+    border-radius: 14px;
+  }
+
+  .ve-progress {
+    margin-bottom: 23px;
+  }
+
+  .ve-mail-icon {
+    width: 47px;
+    height: 47px;
+    margin-bottom: 17px;
+  }
+
+  .ve-heading h1 {
+    font-size: 27px;
+  }
+
+  .ve-heading p {
+    font-size: 12px;
+  }
+
+  .ve-email-box {
+    padding: 12px;
+    margin-bottom: 21px;
+  }
+
+  .ve-email-box strong {
+    font-size: 12px;
+  }
+
+  .ve-otp-inputs {
+    gap: 7px;
+  }
+
+  .ve-otp-input {
+    height: 51px;
+    font-size: 21px;
+    border-radius: 8px;
+  }
+
+  .ve-primary-button {
+    min-height: 48px;
+  }
+
+  .ve-back-link {
+    min-height: 44px;
+  }
+
+  .ve-resend button {
+    min-height: 36px;
+  }
+
+  .ve-password-section {
+    padding: 15px;
+  }
+
+  .ve-password-input-wrapper input {
+    font-size: 16px;
+  }
+
+  .ve-error,
+  .ve-notice,
+  .ve-success-message {
+    font-size: 11px;
+  }
+
+  .ve-footer {
+    flex-direction: column;
+    justify-content: center;
+    gap: 13px;
+    padding: 20px 16px;
+    text-align: center;
+  }
+
+  .ve-footer-links {
+    gap: 22px;
+  }
+
+  .ve-success-screen h1 {
+    font-size: 29px;
+  }
+}
+
+/* =====================================================
+   SMALL MOBILE SCREENS
+===================================================== */
+
+@media (max-width: 380px) {
+  .ve-header {
+    padding: 14px 12px;
+  }
+
+  .ve-header-status {
+    padding: 6px 7px;
+    font-size: 8px;
+  }
+
+  .ve-main {
+    padding: 20px 11px;
+  }
+
+  .ve-card {
+    padding: 19px;
+  }
+
+  .ve-heading h1 {
+    font-size: 25px;
+  }
+
+  .ve-otp-inputs {
+    gap: 5px;
+  }
+
+  .ve-otp-input {
+    height: 45px;
+    font-size: 19px;
+  }
+
+  .ve-password-section {
+    padding: 12px;
+  }
+
+  .ve-password-heading h2 {
+    font-size: 13px;
+  }
+
+  .ve-success-message {
+    padding: 10px;
+  }
+
+  .ve-eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.2px;
+  }
+}
+
+/* =====================================================
+   REDUCED MOTION ACCESSIBILITY
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .ve-page *,
+  .ve-page *::before,
+  .ve-page *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,818 @@
+/* =========================================================
+   DEVFOLIO AI — INTERVIEW PREPARATION METHOD
+   PREMIUM DARK SAAS UI
+========================================================= */
+
+.interview-method-page {
+  min-height: 100vh;
+
+  padding: 32px 20px 70px;
+
+  position: relative;
+  overflow: hidden;
+
+  color: #f8fafc;
+
+  background:
+    radial-gradient(
+      circle at 10% 0%,
+      rgba(124, 58, 237, 0.22),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 90% 5%,
+      rgba(37, 99, 235, 0.18),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 50% 100%,
+      rgba(16, 185, 129, 0.08),
+      transparent 35%
+    ),
+    #080b14;
+}
+
+.interview-method-container {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  max-width: 1050px;
+
+  margin: 0 auto;
+}
+
+/* =========================================================
+   GLOW
+========================================================= */
+
+.interview-method-glow {
+  position: absolute;
+
+  border-radius: 50%;
+
+  filter: blur(30px);
+
+  pointer-events: none;
+}
+
+.interview-method-glow-one {
+  width: 340px;
+  height: 340px;
+
+  top: -150px;
+  left: -120px;
+
+  background:
+    rgba(124, 58, 237, 0.08);
+}
+
+.interview-method-glow-two {
+  width: 320px;
+  height: 320px;
+
+  right: -130px;
+  top: 250px;
+
+  background:
+    rgba(37, 99, 235, 0.07);
+}
+
+/* =========================================================
+   BACK
+========================================================= */
+
+.interview-method-back {
+  display: inline-flex;
+  align-items: center;
+
+  margin-bottom: 28px;
+
+  padding: 9px 13px;
+
+  border:
+    1px solid rgba(148, 163, 184, 0.12);
+
+  border-radius: 9px;
+
+  background:
+    rgba(255, 255, 255, 0.035);
+
+  color: #94a3b8;
+
+  font-family: inherit;
+
+  font-size: 12px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.interview-method-back:hover {
+  color: #ffffff;
+
+  background:
+    rgba(99, 102, 241, 0.1);
+
+  border-color:
+    rgba(129, 140, 248, 0.3);
+
+  transform:
+    translateX(-2px);
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.interview-method-header {
+  margin-bottom: 25px;
+
+  text-align: center;
+}
+
+.interview-method-step {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 7px 11px;
+
+  margin-bottom: 13px;
+
+  border-radius: 20px;
+
+  background:
+    rgba(124, 58, 237, 0.11);
+
+  border:
+    1px solid rgba(139, 92, 246, 0.17);
+
+  color: #a78bfa;
+
+  font-size: 10px;
+
+  font-weight: 850;
+
+  letter-spacing: 1.2px;
+}
+
+.interview-method-header h1 {
+  margin: 0;
+
+  color: #f8fafc;
+
+  font-size: 34px;
+
+  line-height: 1.2;
+
+  letter-spacing: -0.8px;
+}
+
+.interview-method-header h1 span {
+  color: #a78bfa;
+}
+
+.interview-method-header p {
+  max-width: 620px;
+
+  margin: 10px auto 0;
+
+  color: #64748b;
+
+  font-size: 13px;
+
+  line-height: 1.7;
+}
+
+/* =========================================================
+   CONTEXT
+========================================================= */
+
+.interview-method-context {
+  display: grid;
+
+  grid-template-columns:
+    1fr auto 1fr;
+
+  align-items: center;
+
+  margin-bottom: 20px;
+
+  padding: 17px 21px;
+
+  background:
+    rgba(15, 20, 34, 0.82);
+
+  border:
+    1px solid rgba(148, 163, 184, 0.1);
+
+  border-radius: 16px;
+
+  box-shadow:
+    inset 0 1px 0
+      rgba(255, 255, 255, 0.025);
+}
+
+.interview-method-context-item {
+  min-width: 0;
+}
+
+.interview-method-context-item span {
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: #475569;
+
+  font-size: 9px;
+
+  font-weight: 850;
+
+  letter-spacing: 0.9px;
+}
+
+.interview-method-context-item strong {
+  display: block;
+
+  overflow: hidden;
+
+  color: #e2e8f0;
+
+  font-size: 13px;
+
+  font-weight: 700;
+
+  white-space: nowrap;
+
+  text-overflow: ellipsis;
+}
+
+.interview-method-context-divider {
+  width: 1px;
+  height: 34px;
+
+  margin: 0 25px;
+
+  background:
+    rgba(148, 163, 184, 0.12);
+}
+
+/* =========================================================
+   OPTIONS
+========================================================= */
+
+.interview-method-options {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 18px;
+
+  margin-bottom: 18px;
+}
+
+/* =========================================================
+   METHOD CARD
+========================================================= */
+
+.interview-method-card {
+  position: relative;
+
+  display: flex;
+
+  flex-direction: column;
+
+  width: 100%;
+
+  min-height: 405px;
+
+  padding: 25px;
+
+  text-align: left;
+
+  border:
+    1px solid rgba(148, 163, 184, 0.11);
+
+  border-radius: 21px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(18, 24, 40, 0.97),
+      rgba(11, 16, 28, 0.97)
+    );
+
+  color: #f8fafc;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 18px 50px
+      rgba(0, 0, 0, 0.2),
+
+    inset 0 1px 0
+      rgba(255, 255, 255, 0.025);
+
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.interview-method-card:hover {
+  transform:
+    translateY(-3px);
+
+  border-color:
+    rgba(129, 140, 248, 0.28);
+
+  box-shadow:
+    0 25px 60px
+      rgba(0, 0, 0, 0.28);
+}
+
+.interview-method-card.selected {
+  transform:
+    translateY(-2px);
+
+  border-color:
+    rgba(129, 140, 248, 0.55);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(30, 25, 60, 0.97),
+      rgba(12, 18, 33, 0.97)
+    );
+
+  box-shadow:
+    0 0 0 2px
+      rgba(99, 102, 241, 0.1),
+
+    0 25px 65px
+      rgba(0, 0, 0, 0.28);
+}
+
+.question-bank-card.selected {
+  border-color:
+    rgba(52, 211, 153, 0.45);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(15, 35, 34, 0.97),
+      rgba(10, 20, 26, 0.97)
+    );
+
+  box-shadow:
+    0 0 0 2px
+      rgba(16, 185, 129, 0.08),
+
+    0 25px 65px
+      rgba(0, 0, 0, 0.28);
+}
+
+/* =========================================================
+   TOP
+========================================================= */
+
+.interview-method-card-top {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  margin-bottom: 20px;
+}
+
+.interview-method-icon {
+  width: 54px;
+  height: 54px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 15px;
+
+  font-size: 24px;
+}
+
+.interview-method-icon-ai {
+  background:
+    rgba(124, 58, 237, 0.13);
+
+  border:
+    1px solid rgba(139, 92, 246, 0.16);
+}
+
+.interview-method-icon-bank {
+  background:
+    rgba(16, 185, 129, 0.1);
+
+  border:
+    1px solid rgba(52, 211, 153, 0.14);
+}
+
+.interview-method-radio {
+  width: 24px;
+  height: 24px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border:
+    1px solid rgba(148, 163, 184, 0.25);
+
+  border-radius: 50%;
+}
+
+.interview-method-radio span {
+  width: 10px;
+  height: 10px;
+
+  border-radius: 50%;
+
+  background: transparent;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.interview-method-radio span.active {
+  background:
+    #8b5cf6;
+
+  transform:
+    scale(1);
+}
+
+.question-bank-card
+  .interview-method-radio
+  span.active {
+  background:
+    #34d399;
+}
+
+/* =========================================================
+   LABELS
+========================================================= */
+
+.interview-method-card-label {
+  margin-bottom: 7px;
+
+  color: #a78bfa;
+
+  font-size: 10px;
+
+  font-weight: 850;
+
+  letter-spacing: 1.1px;
+}
+
+.bank-label {
+  color: #6ee7b7;
+}
+
+/* =========================================================
+   TITLE
+========================================================= */
+
+.interview-method-card h2 {
+  margin: 0 0 9px;
+
+  color: #f8fafc;
+
+  font-size: 21px;
+
+  line-height: 1.3;
+
+  letter-spacing: -0.35px;
+}
+
+.interview-method-card-description {
+  margin: 0;
+
+  color: #94a3b8;
+
+  font-size: 12px;
+
+  line-height: 1.7;
+}
+
+/* =========================================================
+   HIGHLIGHT
+========================================================= */
+
+.interview-method-highlight {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 12px;
+
+  margin-top: 20px;
+
+  padding: 15px;
+
+  border:
+    1px solid rgba(139, 92, 246, 0.15);
+
+  border-radius: 13px;
+
+  background:
+    rgba(124, 58, 237, 0.075);
+}
+
+.bank-highlight {
+  border-color:
+    rgba(52, 211, 153, 0.15);
+
+  background:
+    rgba(16, 185, 129, 0.065);
+}
+
+.highlight-icon {
+  font-size: 18px;
+}
+
+.interview-method-highlight strong {
+  display: block;
+
+  margin-bottom: 3px;
+
+  color: #e2e8f0;
+
+  font-size: 12px;
+}
+
+.interview-method-highlight p {
+  margin: 0;
+
+  color: #64748b;
+
+  font-size: 10px;
+
+  line-height: 1.55;
+}
+
+/* =========================================================
+   FEATURES
+========================================================= */
+
+.interview-method-features {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 8px;
+
+  margin-top: 17px;
+}
+
+.interview-method-features span {
+  color: #64748b;
+
+  font-size: 11px;
+
+  line-height: 1.5;
+}
+
+/* =========================================================
+   SELECTION
+========================================================= */
+
+.interview-method-selection {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 18px;
+
+  padding: 17px 19px;
+
+  background:
+    rgba(15, 23, 42, 0.76);
+
+  border:
+    1px solid rgba(148, 163, 184, 0.1);
+
+  border-radius: 16px;
+}
+
+.interview-method-selection-info {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 5px;
+
+  min-width: 0;
+}
+
+.interview-method-selection-info span {
+  color: #475569;
+
+  font-size: 9px;
+
+  font-weight: 850;
+
+  letter-spacing: 0.9px;
+}
+
+.interview-method-selection-info strong {
+  color: #e2e8f0;
+
+  font-size: 13px;
+}
+
+.interview-method-start {
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 11px;
+
+  flex-shrink: 0;
+
+  padding: 12px 18px;
+
+  border: none;
+
+  border-radius: 10px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #7c3aed,
+      #4f46e5
+    );
+
+  color: #ffffff;
+
+  font-family: inherit;
+
+  font-size: 12px;
+
+  font-weight: 750;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 8px 22px
+      rgba(79, 70, 229, 0.23);
+
+  transition:
+    transform 0.15s ease,
+    opacity 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.interview-method-start:hover:not(:disabled) {
+  transform:
+    translateY(-1px);
+
+  box-shadow:
+    0 12px 27px
+      rgba(79, 70, 229, 0.32);
+}
+
+.interview-method-start:disabled {
+  opacity: 0.35;
+
+  cursor: not-allowed;
+
+  box-shadow: none;
+}
+
+.interview-method-start span {
+  font-size: 17px;
+}
+
+/* =========================================================
+   NOTE
+========================================================= */
+
+.interview-method-note {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 10px;
+
+  margin-top: 15px;
+
+  padding: 13px 15px;
+
+  border:
+    1px solid rgba(148, 163, 184, 0.08);
+
+  border-radius: 12px;
+
+  background:
+    rgba(255, 255, 255, 0.018);
+
+  color: #64748b;
+
+  font-size: 10px;
+
+  line-height: 1.6;
+}
+
+.interview-method-note > span {
+  font-size: 15px;
+}
+
+.interview-method-note p {
+  margin: 0;
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 800px) {
+  .interview-method-options {
+    grid-template-columns: 1fr;
+  }
+
+  .interview-method-card {
+    min-height: auto;
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+  .interview-method-page {
+    padding: 18px 12px 45px;
+  }
+
+  .interview-method-header h1 {
+    font-size: 26px;
+  }
+
+  .interview-method-header p {
+    font-size: 12px;
+  }
+
+  .interview-method-context {
+    grid-template-columns: 1fr;
+
+    gap: 15px;
+
+    padding: 16px;
+  }
+
+  .interview-method-context-divider {
+    width: 100%;
+    height: 1px;
+
+    margin: 0;
+
+    background:
+      rgba(148, 163, 184, 0.1);
+  }
+
+  .interview-method-card {
+    padding: 20px;
+
+    border-radius: 18px;
+  }
+
+  .interview-method-card h2 {
+    font-size: 19px;
+  }
+
+  .interview-method-selection {
+    align-items: stretch;
+
+    flex-direction: column;
+  }
+
+  .interview-method-start {
+    width: 100%;
+  }
+}

@@ -1,36 +1,486 @@
-.about-editor{
-    width:100%;
-    padding:40px;
-    color:white;
+
+
+/* =========================================
+   DEVFOLIO AI — PREMIUM ABOUT EDITOR
+========================================= */
+
+.about-editor {
+  --about-surface: #141414;
+  --about-border: #292929;
+  --about-text: #f5f5f5;
+  --about-muted: #969696;
+  --about-motion: cubic-bezier(0.22, 1, 0.36, 1);
+
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 4px 0 32px;
+
+  color: var(--about-text);
+  font-family: "Inter", sans-serif;
+
+  container-type: inline-size;
 }
 
-.about-editor h1{
-    font-size:42px;
-    margin-bottom:35px;
+.about-editor,
+.about-editor *,
+.about-editor *::before,
+.about-editor *::after {
+  box-sizing: border-box;
 }
 
-.editor-group{
-    display:flex;
-    flex-direction:column;
-    margin-bottom:30px;
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+.about-editor .about-editor-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  margin-bottom: 26px;
 }
 
-.editor-group label{
-    font-size:18px;
-    margin-bottom:10px;
-    color:#cbd5e1;
+.about-editor .about-header-icon {
+  display: grid;
+  place-items: center;
+
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+
+  background: #1b1b1b;
+  border: 1px solid #303030;
+  border-radius: 11px;
+
+  color: #eeeeee;
+  font-size: 20px;
 }
 
-.editor-group textarea{
-    background:#1e293b;
-    border:none;
-    color:white;
-    padding:18px;
-    border-radius:15px;
-    resize:none;
-    font-size:16px;
+.about-editor-header h1 {
+  margin: 0 0 6px;
+
+  color: #f5f5f5;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.8px;
 }
 
-.editor-group textarea:focus{
-    outline:2px solid #38bdf8;
+.about-editor-header p {
+  margin: 0;
+
+  color: var(--about-muted);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+/* =========================================
+   EDITOR CARDS
+========================================= */
+
+.about-editor .about-editor-card {
+  min-width: 0;
+
+  padding: 22px;
+  margin-bottom: 18px;
+
+  background: var(--about-surface);
+  border: 1px solid var(--about-border);
+  border-radius: 12px;
+
+  animation: aboutCardReveal 0.55s
+    var(--about-motion) both;
+
+  animation-delay:
+    calc(var(--about-index, 0) * 80ms);
+
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.about-editor .about-editor-card:focus-within {
+  border-color: #454545;
+}
+
+/* =========================================
+   CARD HEADING
+========================================= */
+
+.about-editor .about-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding-bottom: 18px;
+  margin-bottom: 19px;
+
+  border-bottom: 1px solid #292929;
+}
+
+.about-editor .about-card-icon {
+  display: grid;
+  place-items: center;
+
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+
+  background: #1e1e1e;
+  border: 1px solid #303030;
+  border-radius: 9px;
+
+  color: #bcbcbc;
+  font-size: 16px;
+}
+
+.about-heading-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.about-card-heading h2 {
+  margin: 0 0 5px;
+
+  color: #f5f5f5;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.35px;
+}
+
+.about-card-heading p {
+  margin: 0;
+
+  color: var(--about-muted);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+/* =========================================
+   SECTION STATUS
+========================================= */
+
+.about-section-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  flex-shrink: 0;
+
+  padding: 5px 8px;
+
+  background: #1b1b1b;
+  border: 1px solid #303030;
+  border-radius: 6px;
+
+  color: #969696;
+  font-size: 10px;
+  font-weight: 500;
+  white-space: nowrap;
+
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.about-status-dot {
+  width: 5px;
+  height: 5px;
+  flex-shrink: 0;
+
+  background: #777777;
+  border-radius: 50%;
+
+  transition: background 0.25s ease;
+}
+
+.about-section-status.has-content {
+  background: rgba(74, 222, 128, 0.06);
+  border-color: rgba(74, 222, 128, 0.18);
+  color: #86d9a5;
+}
+
+.about-section-status.has-content .about-status-dot {
+  background: #55d99b;
+}
+
+/* =========================================
+   FORM FIELDS
+========================================= */
+
+.about-editor .about-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  min-width: 0;
+}
+
+.about-editor .about-field label {
+  color: #dddddd;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.about-editor .about-field textarea {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 110px;
+
+  padding: 14px 15px;
+
+  background: #101010;
+  border: 1px solid #343434;
+  border-radius: 8px;
+
+  color: #eeeeee;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.85;
+
+  resize: vertical;
+  outline: none;
+  box-shadow: none;
+
+  scrollbar-width: thin;
+  scrollbar-color: #444444 transparent;
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.about-editor #about-summary {
+  min-height: 160px;
+}
+
+.about-editor #about-objective {
+  min-height: 115px;
+}
+
+.about-editor .about-field textarea::placeholder {
+  color: #818181;
+  font-weight: 400;
+}
+
+.about-editor .about-field textarea:hover {
+  border-color: #505050;
+}
+
+.about-editor .about-field textarea:focus {
+  background: #121212;
+  border-color: #888888;
+
+  box-shadow:
+    0 0 0 3px rgba(255, 255, 255, 0.04);
+}
+
+.about-editor .about-field textarea::selection {
+  background: #eeeeee;
+  color: #111111;
+}
+
+/* =========================================
+   FIELD FOOTER
+========================================= */
+
+.about-editor .about-field-footer {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+
+  color: #929292;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.about-character-count {
+  flex-shrink: 0;
+
+  color: #a0a0a0;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* =========================================
+   WRITING GUIDANCE
+========================================= */
+
+.about-editor .about-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+
+  padding: 17px 19px;
+  margin-top: 4px;
+
+  background: #131313;
+  border: 1px solid #292929;
+  border-radius: 10px;
+
+  animation: aboutCardReveal 0.55s
+    var(--about-motion) 0.16s both;
+}
+
+.about-editor .about-tip-icon {
+  display: grid;
+  place-items: center;
+
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+
+  background: #202020;
+  border: 1px solid #303030;
+  border-radius: 7px;
+
+  color: #bbbbbb;
+  font-size: 15px;
+}
+
+.about-tip-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.about-editor .about-tip h3 {
+  margin: 2px 0 6px;
+
+  color: #dddddd;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.15px;
+}
+
+.about-editor .about-tip p {
+  max-width: 650px;
+  margin: 0;
+
+  color: #969696;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.8;
+}
+
+/* =========================================
+   ENTRANCE ANIMATION
+========================================= */
+
+@keyframes aboutCardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   NARROW WORKSPACE
+========================================= */
+
+@container (max-width: 520px) {
+  .about-editor .about-editor-card {
+    padding: 16px;
+  }
+
+  .about-editor .about-card-heading {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .about-heading-content {
+    flex-basis: calc(100% - 48px);
+  }
+
+  .about-section-status {
+    margin-left: 46px;
+  }
+
+  .about-editor .about-field-footer {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .about-character-count {
+    align-self: flex-end;
+  }
+
+  .about-editor .about-tip {
+    padding: 15px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .about-editor {
+    padding: 0 0 24px;
+  }
+
+  .about-editor .about-editor-header {
+    gap: 11px;
+    margin-bottom: 20px;
+  }
+
+  .about-editor .about-header-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+
+  .about-editor-header h1 {
+    font-size: 21px;
+  }
+
+  .about-editor-header p {
+    font-size: 12px;
+  }
+
+  .about-card-heading h2 {
+    font-size: 15px;
+  }
+
+  .about-editor .about-field textarea {
+    font-size: 16px;
+    padding: 12px;
+  }
+
+  .about-editor #about-summary {
+    min-height: 175px;
+  }
+
+  .about-editor #about-objective {
+    min-height: 130px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .about-editor *,
+  .about-editor *::before,
+  .about-editor *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

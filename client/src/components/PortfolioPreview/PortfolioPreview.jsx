@@ -11,39 +11,120 @@ import Education from "./Education";
 import Certificates from "./Certificates";
 import Contact from "./Contact";
 
-function PortfolioPreview({ portfolio }) {
-  return (
-    <div className={`portfolio-preview ${portfolio.theme}`}>
+/* PREMIUM PORTFOLIO TEMPLATES */
 
-      {/* Animated Background */}
+import EmeraldTech from "./Templates/EmeraldTech/EmeraldTech";
+
+import CreativeFlame from "./Templates/CreativeFlame/CreativeFlame";
+
+import GoldenDeveloper from "./Templates/GoldenDeveloper/GoldenDeveloper";
+
+import IvoryStudio from "./Templates/IvoryStudio/IvoryStudio";
+
+import EditorialSplit from "./Templates/EditorialSplit/EditorialSplit";
+
+/* PORTFOLIO PREVIEW */
+
+function PortfolioPreview({
+  portfolio,
+  demo = false,
+}) {
+  if (!portfolio) {
+    return (
+      <div className="portfolio-preview">
+        <p>Portfolio data is not available.</p>
+      </div>
+    );
+  }
+
+  /* 01 — EMERALD TECH */
+
+  if (portfolio.theme === "emerald-tech") {
+    return (
+      <EmeraldTech
+        portfolio={portfolio}
+        demo={demo}
+      />
+    );
+  }
+
+  /* 02 — CREATIVE FLAME */
+
+  if (portfolio.theme === "creative-flame") {
+    return (
+      <CreativeFlame
+        portfolio={portfolio}
+        demo={demo}
+      />
+    );
+  }
+
+  /* 03 — GOLDEN DEVELOPER */
+
+  if (portfolio.theme === "golden-developer") {
+    return (
+      <GoldenDeveloper
+        portfolio={portfolio}
+        demo={demo}
+      />
+    );
+  }
+
+  /* 04 — IVORY STUDIO */
+
+  if (portfolio.theme === "ivory-studio") {
+    return (
+      <IvoryStudio
+        portfolio={portfolio}
+        demo={demo}
+      />
+    );
+  }
+
+  /* 05 — EDITORIAL SPLIT */
+
+  if (portfolio.theme === "editorial-split") {
+    return (
+      <EditorialSplit
+        portfolio={portfolio}
+        demo={demo}
+      />
+    );
+  }
+
+  /* EXISTING PORTFOLIO DESIGNS */
+
+  return (
+    <div
+      className={`portfolio-preview ${
+        portfolio.theme || "professional"
+      }`}
+    >
       <BackgroundParticles />
 
-      {/* Hero */}
       <Hero portfolio={portfolio} />
 
-      {/* About */}
       <About portfolio={portfolio} />
 
-      {/* Experience */}
       <Experience portfolio={portfolio} />
 
-      {/* Skills */}
       <Skills portfolio={portfolio} />
 
-      {/* Projects */}
       <Projects portfolio={portfolio} />
 
-      {/* Education */}
       <Education portfolio={portfolio} />
 
-      {/* Certificates */}
       <Certificates portfolio={portfolio} />
 
-      {/* Contact */}
       <Contact portfolio={portfolio} />
-
     </div>
   );
 }
 
 export default PortfolioPreview;
+
+
+
+
+
+

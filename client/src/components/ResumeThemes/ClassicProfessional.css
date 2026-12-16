@@ -1,0 +1,322 @@
+
+/* =========================================================
+   DevFolio-AI | CLASSIC PROFESSIONAL RESUME
+   File: ClassicProfessional.css
+========================================================= */
+
+/* MAIN RESUME */
+
+.cp-resume {
+  --rd-primary: #171717;
+  --rd-accent: #171717;
+  --rd-text: #242424;
+  --rd-muted: #555555;
+  --rd-border: #bcbcbc;
+
+  width: 100%;
+  min-height: 1123px;
+
+  padding: 48px 58px 55px;
+
+  background: #ffffff;
+  color: #242424;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.cp-header {
+  margin-bottom: 25px;
+  padding-bottom: 17px;
+
+  border-bottom: 1.5px solid #222222;
+
+  text-align: center;
+}
+
+.cp-name {
+  margin: 0;
+
+  color: #111111;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 35px;
+  font-weight: 700;
+  line-height: 1.15;
+
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+}
+
+.cp-job-title {
+  margin: 9px 0 0;
+
+  color: #333333;
+
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+
+  text-transform: uppercase;
+}
+
+/* CONTACT INFORMATION */
+
+.cp-header .rd-contact {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 3px 7px;
+
+  margin-top: 13px;
+
+  color: #333333;
+
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10.5px;
+  line-height: 1.6;
+}
+
+.cp-header .rd-contact-item {
+  overflow-wrap: anywhere;
+}
+
+.cp-header .rd-contact-separator {
+  color: #777777;
+}
+
+/* =========================================================
+   RESUME SECTIONS
+========================================================= */
+
+.cp-section {
+  margin-bottom: 22px;
+}
+
+.cp-section:last-child {
+  margin-bottom: 0;
+}
+
+.cp-section-title {
+  margin: 0 0 12px;
+  padding-bottom: 6px;
+
+  border-bottom: 1px solid #222222;
+
+  color: #171717;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px;
+  font-weight: 700;
+
+  line-height: 1.3;
+  letter-spacing: 1px;
+
+  text-transform: uppercase;
+}
+
+/* =========================================================
+   PROFESSIONAL SUMMARY
+========================================================= */
+
+.cp-summary {
+  margin: 0;
+
+  color: #333333;
+
+  font-size: 12.5px;
+  line-height: 1.7;
+
+  text-align: justify;
+  white-space: pre-line;
+}
+
+/* =========================================================
+   EXPERIENCE / EDUCATION / PROJECTS
+========================================================= */
+
+.cp-entry {
+  margin-bottom: 17px;
+  break-inside: avoid;
+}
+
+.cp-entry:last-child {
+  margin-bottom: 0;
+}
+
+.cp-entry-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  gap: 14px;
+}
+
+.cp-entry-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.cp-entry-title {
+  margin: 0;
+
+  color: #171717;
+
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.cp-entry-subtitle {
+  margin: 3px 0 0;
+
+  color: #333333;
+
+  font-size: 12px;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.cp-entry-date {
+  flex: none;
+
+  max-width: 185px;
+
+  color: #444444;
+
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10.5px;
+  font-weight: 500;
+
+  line-height: 1.5;
+  text-align: right;
+}
+
+.cp-entry-location {
+  margin: 3px 0 0;
+
+  color: #555555;
+
+  font-size: 11px;
+  font-style: italic;
+}
+
+.cp-entry-description {
+  margin: 6px 0 0;
+
+  color: #333333;
+
+  font-size: 12px;
+  line-height: 1.65;
+
+  white-space: pre-line;
+}
+
+/* =========================================================
+   BULLET POINTS
+========================================================= */
+
+.cp-bullets {
+  margin: 8px 0 0;
+  padding-left: 19px;
+
+  list-style-type: disc;
+}
+
+.cp-bullets li {
+  margin-bottom: 5px;
+  padding-left: 2px;
+
+  color: #333333;
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.cp-bullets li:last-child {
+  margin-bottom: 0;
+}
+
+.cp-bullets li::marker {
+  color: #222222;
+}
+
+/* =========================================================
+   SKILLS
+========================================================= */
+
+.cp-skills {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.cp-skills p {
+  margin: 0;
+
+  color: #333333;
+
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.cp-skills strong {
+  color: #171717;
+  font-weight: 700;
+}
+
+/* =========================================================
+   CERTIFICATIONS
+========================================================= */
+
+.cp-compact {
+  margin-bottom: 11px;
+}
+
+.cp-compact .cp-entry-title {
+  font-size: 12.5px;
+}
+
+.cp-compact .cp-entry-description {
+  margin-top: 3px;
+  color: #555555;
+  font-size: 11px;
+}
+
+/* =========================================================
+   PRINT-FRIENDLY SETTINGS
+========================================================= */
+
+@media print {
+  .cp-resume {
+    width: 210mm;
+    min-height: 297mm;
+
+    margin: 0;
+    padding: 14mm 15mm;
+
+    background: #ffffff;
+
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .cp-entry {
+    break-inside: avoid;
+  }
+
+  .cp-section-title {
+    break-after: avoid;
+  }
+
+  .cp-bullets li {
+    break-inside: avoid;
+  }
+}

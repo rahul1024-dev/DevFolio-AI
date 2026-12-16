@@ -1,0 +1,48 @@
+.iv-root .iv-edu-gallery{width:100%;height:100%;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;container-type:size;color:#191916;box-sizing:border-box}
+.iv-root .iv-eg-mast{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #19191630;font-size:11px;letter-spacing:.09em}
+.iv-root .iv-eg-stage{position:relative;isolation:isolate;display:grid;grid-template-rows:auto minmax(0,1fr);gap:clamp(8px,2cqh,20px);min-height:0}
+.iv-root .iv-eg-title{position:relative;text-align:center;font-size:clamp(30px,8cqh,76px);line-height:1;letter-spacing:-.055em;margin:0;font-weight:900}
+.iv-root .iv-eg-year{position:absolute;top:20%;left:0;width:100%;text-align:center;font:clamp(50px,14cqw,230px)/1 Georgia,serif;white-space:nowrap;color:#191916;opacity:.065;pointer-events:none;z-index:-1;animation:ivEgDrift 9s ease-in-out infinite alternate}
+.iv-root .iv-eg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,5cqw,80px);width:100%;max-width:1200px;margin:auto;height:100%;min-height:0;align-items:center}
+.iv-root .iv-eg-grid.is-single{grid-template-columns:minmax(0,1fr);max-width:650px}
+.iv-root .iv-eg-card{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:10px;min-width:0;min-height:0;height:100%;max-height:100%;padding:0;background:none;border:0;box-shadow:none}
+.iv-root .iv-eg-photo{min-height:0;position:relative;overflow:hidden;display:grid;place-items:center;background:transparent}
+.iv-root .iv-eg-photo img{display:block;width:100%;height:100%;min-height:0;max-height:100%;object-fit:contain;filter:grayscale(1);animation:none}
+.iv-root .iv-eg-details{min-width:0;border-bottom:1px solid #19191640;padding-bottom:8px;overflow-wrap:anywhere}
+.iv-root .iv-eg-meta{display:flex;justify-content:space-between;gap:8px;font-size:clamp(9px,1.7cqh,12px);letter-spacing:.04em}
+.iv-root .iv-eg-details h3{font-size:clamp(19px,4.8cqh,40px);font-weight:850;letter-spacing:-.045em;line-height:1.05;text-transform:uppercase;margin:6px 0}
+.iv-root .iv-eg-details p{font-size:clamp(11px,2.5cqh,17px);line-height:1.25;margin:3px 0}.iv-root .iv-eg-field{font-weight:650}
+.iv-root .iv-eg-score{display:flex;align-items:baseline;gap:10px;margin-top:6px}.iv-root .iv-eg-score strong{font-size:clamp(20px,4.6cqh,38px);line-height:1;letter-spacing:-.045em}.iv-root .iv-eg-score small{font-size:10px;letter-spacing:.1em}
+.iv-root .iv-eg-footer{border-bottom:0;border-top:1px solid #19191630}.iv-root .iv-eg-footer button{background:none;border:0;color:inherit;font:inherit;cursor:pointer}.iv-root .iv-eg-controls{display:flex;align-items:center;gap:10px}.iv-root .iv-eg-controls button{border:1px solid #19191670;border-radius:50%;width:34px;height:34px;font-size:17px}.iv-root .iv-eg-controls button:disabled{opacity:.3;cursor:default}.iv-root .iv-eg-footer button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@keyframes ivEgDrift{from{transform:translateX(-2%)}to{transform:translateX(2%)}}
+@media(min-width:701px){.iv-root.iv-horizontal .iv-academic-spread{overflow:hidden}}
+@media(max-width:700px){.iv-root .iv-edu-gallery{height:auto;container-type:inline-size;grid-template-rows:auto auto auto}.iv-root .iv-eg-stage{grid-template-rows:auto auto}.iv-root .iv-eg-grid{grid-template-columns:1fr;height:auto;gap:24px}.iv-root .iv-eg-card{height:auto;grid-template-rows:auto auto}.iv-root .iv-eg-photo{height:clamp(160px,55vw,280px)}.iv-root .iv-eg-title{font-size:36px}.iv-root .iv-eg-details h3{font-size:25px}.iv-root .iv-eg-details p{font-size:14px}.iv-root .iv-eg-score strong{font-size:25px}.iv-root .iv-eg-footer{flex-wrap:wrap}.iv-root.iv-horizontal .iv-academic-spread{overflow-y:auto;scrollbar-width:none}}
+@media(prefers-reduced-motion:reduce){.iv-root .iv-eg-year{animation:none}}
+/* Education alignment and footer fix */
+
+.iv-root .iv-eg-card {
+  display: flex;
+  flex-direction: column;
+  border-bottom: none !important;
+}
+
+.iv-root .iv-eg-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border-bottom: none !important;
+}
+
+.iv-root .iv-eg-score {
+  margin-top: auto;
+  border-bottom: none !important;
+}
+
+.iv-root .iv-eg-card::after,
+.iv-root .iv-eg-details::after {
+  display: none !important;
+}
+
+.iv-root .iv-eg-footer {
+  border-top: 1px solid rgba(17, 17, 17, 0.2);
+}
