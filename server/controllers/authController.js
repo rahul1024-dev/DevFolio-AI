@@ -229,10 +229,20 @@ const generateVerificationToken = (user) =>
    COOKIE CONFIGURATION
 ===================================================== */
 
+const isTrustedSessionOrigin = (req) => {
+  const origin = req.get("origin");
+  const allowed = (process.env.FRONTEND_URL || "")
+    .split(",")
+    .map(value => value.trim().replace(/\/+$/, ""))
+    .filter(Boolean);
+
+  return Boolean(origin && allowed.includes(origin));
+};
+
 const getCookieOptions = () => ({
   httpOnly: true,
   secure: process.env.NODE_ENV === "production",
-  sameSite: "lax",
+  sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
   path: "/api/auth",
 });
 
@@ -1289,6 +1299,13 @@ export const googleLogin = async (req, res) => {
 ===================================================== */
 
 export const refreshToken = async (req, res) => {
+  if (process.env.NODE_ENV === "production" && !isTrustedSessionOrigin(req)) {
+    return res.status(403).json({
+      success: false,
+      message: "Request origin is not allowed."
+    });
+  }
+
   try {
     res.set("Cache-Control", "no-store");
 
@@ -1450,6 +1467,13 @@ export const refreshToken = async (req, res) => {
 ===================================================== */
 
 export const logout = async (req, res) => {
+  if (process.env.NODE_ENV === "production" && !isTrustedSessionOrigin(req)) {
+    return res.status(403).json({
+      success: false,
+      message: "Request origin is not allowed."
+    });
+  }
+
   try {
     const incomingToken =
       req.cookies?.[COOKIE_NAME];
