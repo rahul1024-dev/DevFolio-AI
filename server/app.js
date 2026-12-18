@@ -175,6 +175,7 @@ const getAllowedOrigins = () => {
 };
 
 app.use(
+  "/api",
   cors({
     origin: (origin, callback) => {
       if (
