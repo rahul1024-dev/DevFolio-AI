@@ -1,10 +1,13 @@
 
-
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import rateLimit from "express-rate-limit";
 import cookieParser from "cookie-parser";
+
+import path from "node:path";
+import fs from "node:fs";
+import { fileURLToPath } from "node:url";
 
 /* =====================================================
    AUTHENTICATION & OWNER PROTECTION
@@ -28,18 +31,132 @@ import groupDiscussionRoutes from "./routes/groupDiscussionRoutes.js";
 import careerQuestionRoutes from "./routes/careerQuestionRoutes.js";
 import careerRoadmapRoutes from "./routes/careerRoadmapRoutes.js";
 import contactRoutes from "./routes/contactRoutes.js";
-
-/* CLOUDINARY MEDIA ROUTES */
-
 import mediaRoutes from "./routes/mediaRoutes.js";
 
+/* =====================================================
+   EXPRESS APPLICATION
+===================================================== */
+
 const app = express();
+
+app.disable("x-powered-by");
+
+/* RENDER REVERSE PROXY */
+
+if (process.env.RENDER === "true") {
+  app.set("trust proxy", 1);
+}
+
+/* =====================================================
+   FRONTEND BUILD CONFIGURATION
+===================================================== */
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const clientDist = path.resolve(
+  __dirname,
+  "../client/dist"
+);
+
+const clientIndex = path.join(
+  clientDist,
+  "index.html"
+);
 
 /* =====================================================
    SECURITY HEADERS
 ===================================================== */
 
-app.use(helmet());
+const apiSecurity = helmet();
+
+const frontendSecurity = helmet({
+  contentSecurityPolicy: {
+    directives: {
+      defaultSrc: ["'self'"],
+
+      scriptSrc: [
+        "'self'",
+        "https://accounts.google.com/gsi/client",
+      ],
+
+      styleSrc: [
+        "'self'",
+        "'unsafe-inline'",
+        "https://fonts.googleapis.com",
+        "https://accounts.google.com/gsi/style",
+      ],
+
+      fontSrc: [
+        "'self'",
+        "data:",
+        "https://fonts.gstatic.com",
+      ],
+
+      imgSrc: [
+        "'self'",
+        "data:",
+        "blob:",
+        "https:",
+      ],
+
+      connectSrc: [
+        "'self'",
+        "https://accounts.google.com",
+      ],
+
+      frameSrc: [
+        "'self'",
+        "https://accounts.google.com",
+        "https://www.youtube.com",
+        "https://www.youtube-nocookie.com",
+      ],
+
+      mediaSrc: [
+        "'self'",
+        "blob:",
+        "https:",
+      ],
+
+      workerSrc: [
+        "'self'",
+        "blob:",
+      ],
+
+      objectSrc: ["'none'"],
+
+      baseUri: ["'self'"],
+
+      frameAncestors: ["'self'"],
+
+      upgradeInsecureRequests:
+        process.env.NODE_ENV === "production"
+          ? []
+          : null,
+    },
+  },
+
+  crossOriginOpenerPolicy: {
+    policy: "same-origin-allow-popups",
+  },
+
+  crossOriginEmbedderPolicy: false,
+
+  xFrameOptions: {
+    action: "sameorigin",
+  },
+});
+
+app.use((req, res, next) => {
+  if (
+    req.path === "/api" ||
+    req.path.startsWith("/api/")
+  ) {
+    return apiSecurity(req, res, next);
+  }
+
+  return frontendSecurity(req, res, next);
+});
 
 /* =====================================================
    CORS CONFIGURATION
@@ -47,17 +164,23 @@ app.use(helmet());
 
 const getAllowedOrigins = () => {
   return (
-    process.env.FRONTEND_URL || "http://localhost:5173"
+    process.env.FRONTEND_URL ||
+    "http://localhost:5173"
   )
     .split(",")
-    .map((origin) => origin.trim().replace(/\/$/, ""))
+    .map((origin) =>
+      origin.trim().replace(/\/+$/, "")
+    )
     .filter(Boolean);
 };
 
 app.use(
   cors({
     origin: (origin, callback) => {
-      if (!origin || getAllowedOrigins().includes(origin)) {
+      if (
+        !origin ||
+        getAllowedOrigins().includes(origin)
+      ) {
         return callback(null, true);
       }
 
@@ -114,7 +237,10 @@ app.use("/api/auth", (req, res, next) => {
 
   const origin = req.get("origin");
 
-  if (origin && !getAllowedOrigins().includes(origin)) {
+  if (
+    origin &&
+    !getAllowedOrigins().includes(origin)
+  ) {
     return res.status(403).json({
       success: false,
       message: "Request origin is not allowed.",
@@ -178,13 +304,16 @@ const contactLimiter = rateLimit({
 });
 
 /* =====================================================
-   ROOT ROUTE
+   HEALTH CHECK
 ===================================================== */
 
-app.get("/", (req, res) => {
+app.get("/api/health", (req, res) => {
+  res.set("Cache-Control", "no-store");
+
   res.json({
     success: true,
     message: "DevFolio API Running",
+    frontendReady: fs.existsSync(clientIndex),
   });
 });
 
@@ -201,47 +330,21 @@ app.use(
   authRoutes
 );
 
-/* =====================================================
-   PORTFOLIO STUDIO
-
-   Available to all users.
-
-   Individual portfolio routes retain their
-   existing authentication and ownership checks.
-
-   Published public portfolios remain accessible
-   without authentication.
-===================================================== */
+/* PORTFOLIO STUDIO */
 
 app.use(
   "/api/portfolio",
   portfolioRoutes
 );
 
-/* =====================================================
-   CLOUDINARY MEDIA UPLOADS
-
-   Available to authenticated users.
-
-   Authentication, upload rate limiting,
-   file validation and image compression
-   are handled inside mediaRoutes.js.
-
-   Profile images:
-   POST /api/media/upload/profile
-
-   Project images:
-   POST /api/media/upload/project
-===================================================== */
+/* CLOUDINARY MEDIA UPLOADS */
 
 app.use(
   "/api/media",
   mediaRoutes
 );
 
-/* =====================================================
-   CONTACT US
-===================================================== */
+/* CONTACT US */
 
 app.use(
   "/api/contact",
@@ -250,20 +353,7 @@ app.use(
 );
 
 /* =====================================================
-   VERSION 2
    PRIVATE DEVELOPMENT FEATURES
-
-   Only verified owner accounts can access
-   the following unreleased features.
-
-   protect:
-   Validates the authenticated user and session.
-
-   requireOwner:
-   Verifies private development permissions.
-
-   Regular users receive HTTP 403.
-   Unauthenticated users receive HTTP 401.
 ===================================================== */
 
 /* AI RESUME BUILDER */
@@ -275,12 +365,7 @@ app.use(
   resumeRoutes
 );
 
-/* AI ROUTES
-
-   Existing access retained temporarily until
-   aiRoutes.js is reviewed for Portfolio Studio
-   dependencies.
-*/
+/* AI ROUTES — EXISTING ACCESS RETAINED */
 
 app.use(
   "/api/ai",
@@ -340,7 +425,84 @@ app.get(
 );
 
 /* =====================================================
-   404 HANDLER
+   API 404 HANDLER
+
+   Prevent unknown API requests from returning
+   the React HTML document.
+===================================================== */
+
+app.use("/api", (req, res) => {
+  res.status(404).json({
+    success: false,
+    message: "API route not found.",
+  });
+});
+
+/* =====================================================
+   SERVE REACT PRODUCTION BUILD
+===================================================== */
+
+if (fs.existsSync(clientIndex)) {
+  console.log(
+    "React frontend build found:",
+    clientDist
+  );
+
+  app.use(
+    express.static(clientDist, {
+      index: false,
+
+      setHeaders: (res, filePath) => {
+        if (
+          filePath.startsWith(
+            path.join(clientDist, "assets") +
+              path.sep
+          )
+        ) {
+          res.setHeader(
+            "Cache-Control",
+            "public, max-age=31536000, immutable"
+          );
+        } else {
+          res.setHeader(
+            "Cache-Control",
+            "no-cache"
+          );
+        }
+      },
+    })
+  );
+
+  /* REACT ROUTER FALLBACK — EXPRESS 5 */
+
+  app.get("/{*splat}", (req, res, next) => {
+    if (
+      path.extname(req.path) ||
+      !req.accepts("html")
+    ) {
+      return next();
+    }
+
+    res.set("Cache-Control", "no-cache");
+
+    return res.sendFile(clientIndex);
+  });
+
+} else {
+  console.log(
+    "React build not found. Running API-only mode."
+  );
+
+  app.get("/", (req, res) => {
+    res.json({
+      success: true,
+      message: "DevFolio API Running",
+    });
+  });
+}
+
+/* =====================================================
+   GLOBAL 404 HANDLER
 ===================================================== */
 
 app.use((req, res) => {
