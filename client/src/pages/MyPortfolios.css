@@ -885,3 +885,57 @@ and (prefers-reduced-motion: reduce) {
   }
 
 }
+/* MOBILE MY PORTFOLIOS TYPOGRAPHY */
+
+@media screen and (max-width: 768px) {
+
+  .mp-title {
+    font-size: 25px !important;
+    line-height: 1.2;
+  }
+
+  .mp-subtitle {
+    font-size: 12px !important;
+  }
+
+  .mp-eyebrow {
+    font-size: 9px !important;
+  }
+
+  .mp-createButton {
+    font-size: 13px !important;
+  }
+
+  .mp-statNumber {
+    font-size: 22px !important;
+  }
+
+  .mp-statLabel {
+    font-size: 10px !important;
+  }
+
+  .mp-sectionTitle {
+    font-size: 18px !important;
+  }
+
+  .mp-sectionSubtitle {
+    font-size: 12px !important;
+  }
+
+  .mp-countBadge {
+    font-size: 10px !important;
+  }
+
+  .mp-backButton {
+    font-size: 11px !important;
+  }
+
+}
+@media (max-width: 768px) {
+  .mp-title {
+    text-transform: uppercase;
+    font-size: 25px !important;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+  }
+}
