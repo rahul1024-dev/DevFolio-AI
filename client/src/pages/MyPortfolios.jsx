@@ -360,18 +360,7 @@ function MyPortfolios() {
      MOBILE EDITOR RESTRICTION
   ===================================================== */
 
-  const checkEditorAccess = () => {
-    if (!window.matchMedia(MOBILE_QUERY).matches) {
-      return true;
-    }
-
-    showNotice(
-      "Portfolio Studio is currently optimized for desktop and laptop devices.",
-      "info"
-    );
-
-    return false;
-  };
+  
 
   /* =====================================================
      CREATE PORTFOLIO
@@ -380,7 +369,7 @@ function MyPortfolios() {
   const handleCreate = () => {
     if (actionLock.current) return;
 
-    if (!checkEditorAccess()) return;
+    
 
     localStorage.removeItem("portfolioData");
 
@@ -394,7 +383,7 @@ function MyPortfolios() {
   const handleEdit = (id) => {
     if (actionLock.current) return;
 
-    if (!checkEditorAccess()) return;
+    
 
     navigate(
       `/portfolio?edit=${encodeURIComponent(id)}`
@@ -784,7 +773,7 @@ function MyPortfolios() {
             </p>
           </div>
 
-          {!mobile && !error && (
+          {!error && (
             <button
               type="button"
               className="mp-createButton"
@@ -799,24 +788,6 @@ function MyPortfolios() {
             </button>
           )}
         </div>
-
-        {/* MOBILE NOTICE */}
-
-        {mobile && (
-          <div className="mp-mobile-notice">
-            <strong>
-              Your workspace, wherever you are.
-            </strong>
-
-            <p>
-              Portfolio Studio is currently optimized
-              for desktop and laptop devices.
-              You can view, share and manage your
-              portfolios here. For creating and editing,
-              continue on your computer.
-            </p>
-          </div>
-        )}
 
         {/* ERROR STATE */}
 
@@ -909,12 +880,10 @@ function MyPortfolios() {
                 </h2>
 
                 <p className="mp-emptyText">
-                  {mobile
-                    ? "Create your first professional portfolio on your desktop or laptop."
-                    : "Create your first professional portfolio, choose a beautiful theme, add your projects and publish it with your own unique URL."}
+                  Create your first professional portfolio, choose a beautiful theme, add your projects and publish it with your own unique URL.
                 </p>
 
-                {!mobile && (
+                {true && (
                   <button
                     type="button"
                     className="mp-emptyButton"
@@ -1079,7 +1048,7 @@ function MyPortfolios() {
 
                           <div className="mp-actions">
 
-                            {!mobile && (
+                            {true && (
                               <button
                                 type="button"
                                 className="mp-editButton"
@@ -1172,7 +1141,7 @@ function MyPortfolios() {
 
                   {/* CREATE ANOTHER PORTFOLIO */}
 
-                  {!mobile && (
+                  {true && (
                     <button
                       type="button"
                       className="mp-create-tile"

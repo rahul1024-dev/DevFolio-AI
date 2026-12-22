@@ -467,3 +467,421 @@ html:has(.mp-thumbnail-document),body:has(.mp-thumbnail-document){margin:0;overf
     animation: none;
   }
 }
+/* =========================================
+   DEVFOLIO-AI
+   MOBILE PORTFOLIO LIBRARY V1
+========================================= */
+
+@media (max-width: 768px) {
+
+  .mp-page {
+    min-height: 100dvh;
+    background: #090909;
+    padding: 0 16px 32px;
+    color: #f5f5f5;
+  }
+
+  .mp-page .mp-container {
+    width: 100%;
+    max-width: 560px;
+    margin-inline: auto;
+  }
+
+  /* Navigation */
+
+  .mp-page .mp-topNav {
+    min-height: 72px;
+    gap: 12px;
+    border-bottom: 1px solid #242424;
+  }
+
+  .mp-page .mp-brandIcon {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: #ffffff;
+    color: #111111;
+  }
+
+  .mp-page .mp-brandName {
+    font-size: 15px;
+    font-weight: 750;
+    letter-spacing: -0.4px;
+  }
+
+  .mp-page .mp-brandSub {
+    display: block;
+    font-size: 10px;
+    color: #888888;
+  }
+
+  .mp-page .mp-backButton {
+    min-height: 44px;
+    background: transparent;
+    border-color: #303030;
+    border-radius: 10px;
+    font-size: 11px;
+  }
+
+  /* Hero */
+
+  .mp-page .mp-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+    margin: 24px 0 20px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+  }
+
+  .mp-page .mp-eyebrow {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #999999;
+    margin-bottom: 10px;
+  }
+
+  .mp-page .mp-title {
+    font-size: clamp(30px, 8vw, 42px);
+    font-weight: 750;
+    line-height: 1.12;
+    letter-spacing: -1.8px;
+  }
+
+  .mp-page .mp-subtitle {
+    color: #999999;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-top: 8px;
+  }
+
+  .mp-page .mp-createButton {
+    width: 100%;
+    min-height: 50px;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #111111;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  /* Statistics */
+
+  .mp-page .mp-statsGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 30px;
+  }
+
+  .mp-page .mp-statCard {
+    display: block;
+    min-width: 0;
+    padding: 16px 12px;
+    background: #141414;
+    border: 1px solid #292929;
+    border-radius: 13px;
+  }
+
+  .mp-page .mp-statIcon {
+    display: none;
+  }
+
+  .mp-page .mp-statNumber {
+    font-size: 25px;
+    font-weight: 650;
+    letter-spacing: -1px;
+  }
+
+  .mp-page .mp-statLabel {
+    font-size: 10px;
+    color: #999999;
+    margin-top: 7px;
+    overflow-wrap: anywhere;
+  }
+
+  /* Collection */
+
+  .mp-page .mp-sectionHeader {
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .mp-page .mp-sectionTitle {
+    font-size: 21px;
+    font-weight: 650;
+    letter-spacing: -0.6px;
+  }
+
+  .mp-page .mp-sectionSubtitle {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #888888;
+  }
+
+  .mp-page .mp-countBadge {
+    padding: 6px 9px;
+    border: 1px solid #303030;
+    border-radius: 20px;
+    font-size: 10px;
+  }
+
+  .mp-page .mp-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  /* Portfolio card */
+
+  .mp-page .mp-portfolioCard {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    min-height: 0;
+    padding: 10px;
+    background: #141414;
+    border: 1px solid #2c2c2c;
+    border-radius: 18px;
+    box-shadow: none;
+  }
+
+  .mp-page .mp-preview {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid #303030;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .mp-page .mp-preview-browser {
+    min-height: 30px;
+    padding: 8px 10px;
+    background: #1b1b1b;
+    font-size: 9px;
+  }
+
+  .mp-page .mp-real-stage {
+    width: 100%;
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+    flex: none;
+    overflow: hidden;
+  }
+
+  .mp-page .mp-card-info {
+    min-width: 0;
+    padding: 2px 6px 6px;
+  }
+
+  .mp-page .mp-cardTop {
+    gap: 10px;
+  }
+
+  .mp-page .mp-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    background: #242424;
+    border-color: #333333;
+    font-size: 17px;
+  }
+
+  .mp-page .mp-cardName {
+    font-size: 17px;
+    font-weight: 650;
+    line-height: 1.3;
+  }
+
+  .mp-page .mp-cardUsername {
+    color: #999999;
+    font-size: 11px;
+  }
+
+  .mp-page .mp-status {
+    padding: 6px 9px;
+    font-size: 10px;
+    border: 1px solid #444444;
+    background: #252525;
+    color: #dddddd;
+  }
+
+  .mp-page .mp-published {
+    background: #eeeeee;
+    border-color: #eeeeee;
+    color: #111111;
+  }
+
+  .mp-page .mp-cardDescription {
+    margin: 16px 0;
+    font-size: 13px;
+    color: #aaaaaa;
+    line-height: 1.6;
+  }
+
+  .mp-page .mp-themeRow {
+    padding-top: 13px;
+    border-color: #2b2b2b;
+    font-size: 12px;
+  }
+
+  .mp-page .mp-urlBox {
+    margin-top: 14px;
+    padding: 5px 8px 5px 12px;
+    background: #0c0c0c;
+    border-radius: 10px;
+    border-color: #2b2b2b;
+  }
+
+  .mp-page .mp-copyButton {
+    min-width: 48px;
+    min-height: 44px;
+    border-radius: 8px;
+  }
+
+  /* Portfolio actions */
+
+  .mp-page .mp-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    margin-top: 16px;
+  }
+
+  .mp-page .mp-actions button {
+    min-height: 46px;
+    min-width: 0;
+    padding: 11px 8px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    background: #1d1d1d;
+    border-color: #333333;
+    color: #eeeeee;
+    white-space: normal;
+    touch-action: manipulation;
+  }
+
+  .mp-page .mp-actions .mp-editButton {
+    background: #ffffff;
+    color: #111111;
+    border-color: #ffffff;
+  }
+
+  .mp-page .mp-actions .mp-openButton,
+  .mp-page .mp-actions .mp-publishButton {
+    background: #222222;
+    color: #eeeeee;
+    border-color: #383838;
+  }
+
+  .mp-page .mp-actions .mp-deleteButton {
+    color: #cccccc;
+    font-size: 23px;
+    font-weight: 400;
+  }
+
+  /* Create another portfolio */
+
+  .mp-page button.mp-create-tile {
+    min-height: 180px;
+    padding: 24px 16px;
+    border-radius: 18px;
+    background: #101010;
+    border: 1px dashed #3d3d3d;
+    gap: 12px;
+  }
+
+  .mp-page .mp-create-tile-icon {
+    width: 44px;
+    height: 44px;
+    font-size: 25px;
+  }
+
+  .mp-page .mp-create-tile strong {
+    font-size: 15px;
+  }
+
+  .mp-page .mp-create-tile .mp-tile-link {
+    font-size: 12px;
+  }
+
+  /* Empty state */
+
+  .mp-page .mp-emptyCard {
+    background: #141414;
+    border: 1px solid #303030;
+    border-radius: 18px;
+    padding: 36px 20px;
+  }
+
+  .mp-page .mp-emptyTitle {
+    font-size: 24px;
+    letter-spacing: -0.8px;
+    line-height: 1.3;
+  }
+
+  .mp-page .mp-emptyText {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .mp-page .mp-emptyButton {
+    width: 100%;
+    min-height: 48px;
+    border-radius: 11px;
+  }
+
+  /* Touch behaviour */
+
+  .mp-page button:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  .mp-page button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .mp-page .mp-portfolioCard:hover {
+    box-shadow: none;
+  }
+
+}
+
+@media (max-width: 360px) {
+
+  .mp-page {
+    padding-inline: 12px;
+  }
+
+  .mp-page .mp-brandSub {
+    display: none;
+  }
+
+  .mp-page .mp-statCard {
+    padding: 12px 9px;
+  }
+
+  .mp-page .mp-statLabel {
+    font-size: 9px;
+  }
+
+  .mp-page .mp-cardName {
+    font-size: 15px;
+  }
+
+}
+
+@media (max-width: 768px)
+and (prefers-reduced-motion: reduce) {
+
+  .mp-page *,
+  .mp-page *::before,
+  .mp-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+}

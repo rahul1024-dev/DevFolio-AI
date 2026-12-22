@@ -35,6 +35,7 @@ import {
   FaDesktop,
 } from "react-icons/fa";
 
+import MobileStudio from "../components/PortfolioStudio/MobileStudio";
 import "./PortfolioBuilder.css";
 
 /* =====================================================
@@ -259,6 +260,7 @@ function MobileStudioNotice() {
 ===================================================== */
 
 function PortfolioBuilderWorkspace() {
+  const mobile = useMobileDevice();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
 
@@ -1265,6 +1267,33 @@ function PortfolioBuilderWorkspace() {
      MAIN PORTFOLIO STUDIO
   ===================================================== */
 
+    if (mobile) {
+    return (
+      <MobileStudio
+        portfolio={portfolio}
+        sections={sections}
+        progress={progress}
+        activeSection={activeSection}
+        setActiveSection={setActiveSection}
+        renderEditor={renderEditor}
+        saving={saving}
+        saveOperation={saveOperation}
+        dirty={dirty}
+        cacheError={cacheError}
+        loadFailed={loadFailed}
+        notice={notice}
+        onDismissNotice={() => setNotice(null)}
+        onLibrary={handleLibrary}
+        onSave={handleSaveDraft}
+        onPublish={handlePublish}
+        onRetry={() => {
+          setNotice(null);
+          setLoadAttempt(previous => previous + 1);
+        }}
+      />
+    );
+  }
+
   return (
     <div className="portfolio-studio">
 
@@ -1682,23 +1711,6 @@ function PortfolioBuilderWorkspace() {
 ===================================================== */
 
 function PortfolioBuilder() {
-  const mobile = useMobileDevice();
-
-  // Keep an already opened desktop workspace mounted
-  // if the browser is temporarily resized.
-  const [desktopOpened, setDesktopOpened] =
-    useState(!mobile);
-
-  useEffect(() => {
-    if (!mobile) {
-      setDesktopOpened(true);
-    }
-  }, [mobile]);
-
-  if (mobile && !desktopOpened) {
-    return <MobileStudioNotice />;
-  }
-
   return <PortfolioBuilderWorkspace />;
 }
 
