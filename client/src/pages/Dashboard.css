@@ -1675,3 +1675,144 @@ and (prefers-reduced-motion: no-preference) {
     padding: 10px 7px;
   }
 }
+/* DEVFOLIO-AI — COMPACT MOBILE SIDEBAR */
+
+@media (max-width: 980px) {
+
+  .dashboard-v2 .dash-sidebar {
+    width: min(260px, 86vw);
+    height: 100dvh;
+    padding: 16px 12px 12px;
+    overflow-y: auto;
+  }
+
+  .dashboard-v2 .dash-brand {
+    gap: 9px;
+    padding: 4px 6px 18px;
+    flex-shrink: 0;
+  }
+
+  .dashboard-v2 .dash-brand-mark {
+    width: 32px;
+    height: 32px;
+  }
+
+  .dashboard-v2 .dash-official-logo {
+    width: 32px;
+    height: 32px;
+  }
+
+  .dashboard-v2 .dash-brand-name {
+    font-size: 15px !important;
+    font-weight: 750;
+  }
+
+  .dashboard-v2 .dash-brand-tagline {
+    font-size: 8px !important;
+    letter-spacing: 1px;
+  }
+
+  .dashboard-v2 .dash-owner-identity {
+    padding: 9px;
+    gap: 9px;
+    margin: 0 0 12px;
+    flex-shrink: 0;
+  }
+
+  .dashboard-v2 .dash-owner-icon {
+    width: 29px;
+    height: 29px;
+    font-size: 13px;
+  }
+
+  .dashboard-v2 .dash-owner-identity strong {
+    font-size: 11px;
+  }
+
+  .dashboard-v2 .dash-owner-identity small {
+    font-size: 10px;
+  }
+
+  .dashboard-v2 .dash-nav-label {
+    margin: 10px 9px 8px;
+    font-size: 9px !important;
+    letter-spacing: 1.3px;
+  }
+
+  .dashboard-v2 .dash-nav {
+    gap: 2px;
+    flex-shrink: 0;
+  }
+
+  .dashboard-v2 .dash-nav-item {
+    min-height: 44px;
+    padding: 9px 10px;
+    gap: 10px;
+    font-size: 12px !important;
+    line-height: 1.4;
+    border-radius: 8px;
+  }
+
+  .dashboard-v2 .dash-nav-icon {
+    width: 20px;
+    font-size: 14px !important;
+  }
+
+  .dashboard-v2 .dash-nav-count {
+    font-size: 10px;
+  }
+
+  .dashboard-v2 .dash-library-label {
+    margin-top: 18px;
+  }
+
+  /* SIDEBAR FOOTER */
+
+  .dashboard-v2 .dash-sidebar-bottom {
+    margin-top: auto;
+    padding-top: 14px;
+    flex-shrink: 0;
+  }
+
+  .dashboard-v2 .dash-growth {
+    display: none;
+  }
+
+  .dashboard-v2 .dash-back-home {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    min-height: 44px;
+    margin: 0;
+    padding: 10px 12px;
+    border: 1px solid #303030;
+    border-radius: 8px;
+    background: #191919;
+    color: #eeeeee;
+    font-size: 12px !important;
+    font-weight: 600;
+  }
+
+  .dashboard-v2 .dash-back-home svg {
+    font-size: 14px;
+  }
+
+  .dashboard-v2 .dash-back-home::after {
+    content: "›";
+    margin-left: auto;
+    font-size: 18px;
+    color: #888888;
+  }
+
+  .dashboard-v2 .dash-sidebar-bottom::after {
+    content: "EARLY ACCESS · V0.1";
+    display: block;
+    padding: 14px 0 4px;
+    text-align: center;
+    font-size: 9px;
+    letter-spacing: 1.2px;
+    color: #888888;
+  }
+
+}

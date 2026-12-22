@@ -675,7 +675,7 @@ function Dashboard() {
             onClick={goHome}
           >
             <FaHome aria-hidden="true" />{" "}
-            Back to website
+            Home
           </button>
         </div>
       </aside>
