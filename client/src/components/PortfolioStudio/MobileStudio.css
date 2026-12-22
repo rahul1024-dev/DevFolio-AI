@@ -645,3 +645,45 @@ body:has(.ms-studio) {
   }
 
 }
+/* MOBILE PREVIEW CONTAINMENT FIX */
+
+@media (max-width: 768px) {
+
+  .ms-studio .ms-preview-scroll {
+    position: relative;
+    isolation: isolate;
+    contain: paint;
+    min-height: 0;
+    padding: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .ms-studio .ms-live-preview {
+    position: relative;
+    isolation: isolate;
+    contain: layout paint;
+    zoom: 0.68;
+    width: 100%;
+    min-width: 0;
+    min-height: 100%;
+  }
+
+  .ms-studio .ms-header,
+  .ms-studio .ms-tabs,
+  .ms-studio .ms-save-status,
+  .ms-studio .ms-bottom {
+    position: relative;
+    z-index: 20;
+    flex-shrink: 0;
+  }
+
+  .ms-studio .ms-header {
+    background: #101010;
+  }
+
+  .ms-studio .ms-bottom {
+    background: #101010;
+  }
+
+}
