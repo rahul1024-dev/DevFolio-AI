@@ -47,7 +47,7 @@ function PrivacyPolicy() {
     <LegalLayout
       title="Privacy Policy"
       description="Understand how DevFolio-AI collects, uses, stores and manages your personal information."
-      lastUpdated="December 11, 2026"
+      lastUpdated="December 22, 2026"
       sections={sections}
     >
 
@@ -339,15 +339,100 @@ function PrivacyPolicy() {
         <h3>Google Sign-In</h3>
 
         <p>
-          If you choose to sign in using Google,
-          we may receive account identity information
-          made available through Google's
-          authentication service.
+          When you choose Google Sign-In, DevFolio-AI
+          receives Google account identity information,
+          which may include your name, email address,
+          Google account identifier, email verification
+          status and profile picture.
+        </p>
+
+        <p>
+          We use this information to authenticate you,
+          identify your account, support account management
+          and protect against unauthorized access.
+        </p>
+
+        <p>
+          Google Sign-In does not grant DevFolio-AI access
+          to your personal Gmail inbox, email messages,
+          contacts, Google Drive files or calendar.
+        </p>
+
+        <h3>Gmail API and Transactional Emails</h3>
+
+        <p>
+          DevFolio-AI is implementing the Gmail API to
+          send transactional communications from its
+          authorized official email account.
+        </p>
+
+        <p>
+          When enabled, this integration will support:
+        </p>
+
+        <ul>
+          <li>Account verification emails.</li>
+          <li>One-time passwords (OTPs).</li>
+          <li>Password recovery emails.</li>
+          <li>Account security communications.</li>
+          <li>Support and contact notifications.</li>
+        </ul>
+
+        <p>
+          The integration requests the gmail.send
+          permission for the authorized DevFolio-AI
+          email account. Users are not required to
+          grant access to their personal Gmail accounts
+          to receive these communications.
+        </p>
+
+        <p>
+          Email delivery may involve processing recipient
+          email addresses, message subjects and message
+          content necessary to deliver the requested
+          communication.
+        </p>
+
+        <p>
+          The Gmail integration is designed to send
+          messages only. It does not request permissions
+          to read, search, modify or delete Gmail messages.
+        </p>
+
+        <h3>Google API Services User Data Policy</h3>
+
+        <p>
+          DevFolio-AI's use and transfer to any other
+          app of information received from Google APIs
+          will adhere to the Google API Services User
+          Data Policy, including the Limited Use
+          requirements.
+        </p>
+
+        <p>
+          We do not sell Google user data or use it
+          for personalized advertising or unrelated
+          artificial intelligence model training.
+        </p>
+
+        <p>
+          Google user data is used for the disclosed
+          application functionality and is shared only
+          as permitted by applicable Google API policies
+          and legal requirements.
         </p>
 
         <p>
           Learn more:
           {" "}
+          <a
+            href="https://developers.google.com/terms/api-services-user-data-policy"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Google API Services User Data Policy
+          </a>
+          {" | "}
           <a
             href="https://policies.google.com/privacy"
             target="_blank"
@@ -360,13 +445,37 @@ function PrivacyPolicy() {
         <h3>Hosting and Email Services</h3>
 
         <p>
-          Hosting, infrastructure and email service
-          providers may process information necessary
-          to deliver the website, account-related
-          communications and support services.
+          DevFolio-AI uses Render to host its website
+          and backend application.
         </p>
 
-        <h3>External Links</h3>
+        <p>
+          Hosting infrastructure may process IP addresses,
+          network requests, application logs and other
+          technical information necessary to operate,
+          maintain and secure the platform.
+        </p>
+
+        <p>
+          Email service providers may process recipient
+          addresses and communication content necessary
+          to deliver account-related emails and support
+          notifications.
+        </p>
+
+        <p>
+          Learn more:
+          {" "}
+          <a
+            href="https://render.com/privacy"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Render Privacy Policy
+          </a>
+        </p>
+
+<h3>External Links</h3>
 
         <p>
           Portfolios may contain links to external
