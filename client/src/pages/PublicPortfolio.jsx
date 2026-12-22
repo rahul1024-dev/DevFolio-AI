@@ -178,6 +178,14 @@ function PublicPortfolio() {
 
     setMeta("name", "description", description);
 
+    setMeta(
+      "name",
+      "robots",
+      portfolio.searchIndexable === true
+        ? "index, follow, max-image-preview:large"
+        : "noindex, follow"
+    );
+
     setMeta("property", "og:title", title);
 
     setMeta(

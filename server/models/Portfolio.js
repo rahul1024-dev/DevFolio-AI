@@ -215,6 +215,11 @@ const portfolioSchema = new mongoose.Schema(
     // PUBLISH STATUS
     // ==========================================
 
+    searchIndexable: {
+      type: Boolean,
+      default: false,
+    },
+
     published: {
       type: Boolean,
       default: false,
@@ -244,4 +249,3 @@ const Portfolio = mongoose.model(
 );
 
 export default Portfolio;
-

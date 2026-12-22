@@ -1,3 +1,4 @@
+import PublishModal from "../components/PublishModal/PublishModal";
 
 import {
   useEffect,
@@ -532,7 +533,9 @@ function MyPortfolios() {
      PUBLISH PORTFOLIO
   ===================================================== */
 
-  const handlePublish = async (portfolio) => {
+  const [publishTarget, setPublishTarget] = useState(null);
+
+  const handlePublish = async (portfolio, searchIndexable) => {
     if (actionLock.current) return;
 
     await runAction(
@@ -542,13 +545,16 @@ function MyPortfolios() {
         const data = await api.put(
           `${PORTFOLIO_API}/id/${encodeURIComponent(
             portfolio._id
-          )}/publish`
+          )}/publish`,
+          { searchIndexable: searchIndexable === true }
         );
 
         if (
           !data.success ||
           !data.portfolio ||
-          data.portfolio.published !== true
+          data.portfolio.published !== true ||
+          data.portfolio.searchIndexable !==
+            (searchIndexable === true)
         ) {
           throw new Error(
             data.message ||
@@ -696,6 +702,20 @@ function MyPortfolios() {
 
   return (
     <div className="mp-page">
+      <PublishModal
+        open={Boolean(publishTarget)}
+        initialValue={publishTarget?.searchIndexable === true}
+        published={publishTarget?.published === true}
+        onClose={() => setPublishTarget(null)}
+        onConfirm={async (searchIndexable) => {
+          const target = publishTarget;
+          setPublishTarget(null);
+
+          if (target) {
+            await handlePublish(target, searchIndexable);
+          }
+        }}
+      />
       <div className="mp-container">
 
         {/* TOP NAVIGATION */}
@@ -1083,6 +1103,15 @@ function MyPortfolios() {
 
                                 <button
                                   type="button"
+                                  className="mp-visibilityButton"
+                                  onClick={() => setPublishTarget(portfolio)}
+                                  disabled={busy}
+                                >
+                                  Search Visibility
+                                </button>
+
+<button
+                                  type="button"
                                   className="mp-unpublishButton"
                                   onClick={() =>
                                     handleUnpublish(
@@ -1102,9 +1131,7 @@ function MyPortfolios() {
                                 type="button"
                                 className="mp-publishButton"
                                 onClick={() =>
-                                  handlePublish(
-                                    portfolio
-                                  )
+                                  setPublishTarget(portfolio)
                                 }
                                 disabled={busy}
                               >
@@ -1176,4 +1203,3 @@ function MyPortfolios() {
 }
 
 export default MyPortfolios;
-

@@ -36,6 +36,7 @@ import {
 } from "react-icons/fa";
 
 import MobileStudio from "../components/PortfolioStudio/MobileStudio";
+import PublishModal from "../components/PublishModal/PublishModal";
 import "./PortfolioBuilder.css";
 
 /* =====================================================
@@ -118,6 +119,7 @@ const createEmptyPortfolio = () => ({
   instagram: "",
 
   published: false,
+  searchIndexable: false,
 });
 
 /* =====================================================
@@ -156,6 +158,9 @@ const normalizePortfolio = (data) => {
     certificates: safeArray(source.certificates),
 
     published: source.published === true,
+    searchIndexable:
+      source.published === true &&
+      source.searchIndexable === true,
   };
 };
 
@@ -285,6 +290,9 @@ function PortfolioBuilderWorkspace() {
 
   const [notice, setNotice] =
     useState(null);
+
+  const [publishModalOpen, setPublishModalOpen] =
+    useState(false);
 
   /* DRAFT STATE */
 
@@ -427,6 +435,7 @@ function PortfolioBuilderWorkspace() {
 
                 // Publication status belongs to the server.
                 published: base.published,
+                searchIndexable: base.searchIndexable,
               })
             : base;
 
@@ -672,7 +681,8 @@ function PortfolioBuilderWorkspace() {
 
   const savePortfolio = async (
     publishStatus,
-    operation
+    operation,
+    searchIndexable = portfolio.searchIndexable === true
   ) => {
     if (
       savingRef.current ||
@@ -699,6 +709,9 @@ function PortfolioBuilderWorkspace() {
         username: getCleanUsername(),
 
         published: publishStatus,
+        searchIndexable:
+          publishStatus === true &&
+          searchIndexable === true,
       };
 
       const portfolioId =
@@ -790,6 +803,15 @@ function PortfolioBuilderWorkspace() {
       ) {
         throw new Error(
           "The requested publication status could not be verified. Please check My Portfolios."
+        );
+      }
+
+      if (
+        returnedPortfolio.searchIndexable !==
+        portfolioToSave.searchIndexable
+      ) {
+        throw new Error(
+          "Search visibility could not be verified."
         );
       }
 
@@ -960,8 +982,37 @@ function PortfolioBuilderWorkspace() {
   ===================================================== */
 
   const handlePublish = () => {
-    savePortfolio(true, "publish");
+    if (
+      savingRef.current ||
+      loadFailed ||
+      loading ||
+      !initializedRef.current
+    ) return;
+
+    if (!validatePortfolio()) return;
+
+    setPublishModalOpen(true);
   };
+
+  const confirmPublish = async (searchIndexable) => {
+    setPublishModalOpen(false);
+
+    await savePortfolio(
+      true,
+      "publish",
+      searchIndexable
+    );
+  };
+
+  const publishModal = (
+    <PublishModal
+      open={publishModalOpen}
+      initialValue={portfolio.searchIndexable === true}
+      published={portfolio.published === true}
+      onClose={() => setPublishModalOpen(false)}
+      onConfirm={confirmPublish}
+    />
+  );
 
   /* =====================================================
      PREVIEW PORTFOLIO
@@ -1269,6 +1320,8 @@ function PortfolioBuilderWorkspace() {
 
     if (mobile) {
     return (
+      <>
+      {publishModal}
       <MobileStudio
         portfolio={portfolio}
         sections={sections}
@@ -1291,11 +1344,13 @@ function PortfolioBuilderWorkspace() {
           setLoadAttempt(previous => previous + 1);
         }}
       />
+      </>
     );
   }
 
   return (
     <div className="portfolio-studio">
+      {publishModal}
 
       {/* WORKSPACE SIDEBAR */}
 
@@ -1715,4 +1770,3 @@ function PortfolioBuilder() {
 }
 
 export default PortfolioBuilder;
-

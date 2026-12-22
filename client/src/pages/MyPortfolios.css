@@ -939,3 +939,35 @@ and (prefers-reduced-motion: reduce) {
     letter-spacing: -0.8px;
   }
 }
+/* SEARCH VISIBILITY ACTION */
+
+.mp-visibilityButton {
+  min-height: 40px;
+  padding: 10px 14px;
+  border: 1px solid #383838;
+  border-radius: 8px;
+  background: #191919;
+  color: #eeeeee;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.mp-visibilityButton:hover {
+  background: #292929;
+}
+
+.mp-visibilityButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .mp-visibilityButton {
+    min-height: 44px;
+    font-size: 11px;
+  }
+}
+

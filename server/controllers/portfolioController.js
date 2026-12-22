@@ -368,6 +368,10 @@ const getPortfolioData = (body = {}) => ({
   instagram: body.instagram || "",
 
   published: body.published === true,
+
+  searchIndexable:
+    body.published === true &&
+    body.searchIndexable === true,
 });
 
 /* =====================================================
@@ -734,6 +738,9 @@ export const publishPortfolio = async (req, res) => {
 
           current.published = true;
 
+          current.searchIndexable =
+            req.body?.searchIndexable === true;
+
           await current.save({
             session,
           });
@@ -788,6 +795,7 @@ export const unpublishPortfolio = async (req, res) => {
               {
                 $set: {
                   published: false,
+                  searchIndexable: false,
                 },
               },
               {
@@ -861,4 +869,3 @@ export const getPortfolio = async (req, res) => {
     });
   }
 };
-

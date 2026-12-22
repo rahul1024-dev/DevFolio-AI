@@ -1,5 +1,6 @@
 
 import "./App.css";
+import SEO from "./components/SEO/SEO";
 
 import { lazy, Suspense } from "react";
 
@@ -459,6 +460,7 @@ function AppContent() {
 function App() {
   return (
     <AuthProvider>
+      <SEO />
       <AppContent />
     </AuthProvider>
   );

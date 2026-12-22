@@ -1,5 +1,10 @@
 
 import express from "express";
+
+import {
+  serveSitemap,
+  createSEOHandler,
+} from "./services/seoService.js";
 import cors from "cors";
 import helmet from "helmet";
 import rateLimit from "express-rate-limit";
@@ -449,6 +454,8 @@ if (fs.existsSync(clientIndex)) {
     clientDist
   );
 
+  app.get("/sitemap.xml", serveSitemap);
+
   app.use(
     express.static(clientDist, {
       index: false,
@@ -476,6 +483,8 @@ if (fs.existsSync(clientIndex)) {
 
   /* REACT ROUTER FALLBACK — EXPRESS 5 */
 
+  const seoHandler = createSEOHandler(clientIndex);
+
   app.get("/{*splat}", (req, res, next) => {
     if (
       path.extname(req.path) ||
@@ -486,7 +495,7 @@ if (fs.existsSync(clientIndex)) {
 
     res.set("Cache-Control", "no-cache");
 
-    return res.sendFile(clientIndex);
+    return seoHandler(req, res, next);
   });
 
 } else {
