@@ -586,3 +586,62 @@ body:has(.ms-studio) {
     transition: none;
   }
 }
+/* MOBILE COMPACT TYPOGRAPHY & PORTFOLIO PREVIEW */
+
+@media (max-width: 768px) {
+
+  .ms-studio .ms-header-title h1 {
+    font-size: 16px;
+  }
+
+  .ms-studio .ms-progress-heading h2 {
+    font-size: 13px;
+  }
+
+  .ms-studio .ms-progress-heading strong {
+    font-size: 25px;
+  }
+
+  .ms-studio .ms-section-heading h2 {
+    font-size: 16px;
+  }
+
+  .ms-studio .ms-section-info strong {
+    font-size: 12px;
+  }
+
+  .ms-studio .ms-editor-content h1 {
+    font-size: 24px !important;
+  }
+
+  .ms-studio .ms-editor-content h2 {
+    font-size: 19px !important;
+  }
+
+  .ms-studio .ms-editor-content h3 {
+    font-size: 15px !important;
+  }
+
+  .ms-studio .ms-editor-content p {
+    font-size: 13px !important;
+  }
+
+  .ms-studio .ms-editor-content label {
+    font-size: 12px !important;
+  }
+
+  .ms-studio .ms-editor-content input,
+  .ms-studio .ms-editor-content textarea,
+  .ms-studio .ms-editor-content select {
+    font-size: 16px !important;
+  }
+
+  /* SCALE PORTFOLIO PREVIEW */
+
+  .ms-studio .ms-live-preview {
+    zoom: 0.78;
+    width: 100%;
+    min-width: 0;
+  }
+
+}

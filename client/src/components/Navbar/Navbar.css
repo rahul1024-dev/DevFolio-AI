@@ -2096,3 +2096,177 @@
     display: none;
   }
 }
+/* ==================================================
+   DEVFOLIO-AI — FINAL MOBILE HOME NAVBAR
+================================================== */
+
+@media screen and (max-width: 768px) {
+
+  .devfolio-mobile .df-navbar-wrapper {
+    width: 100%;
+    max-width: 100%;
+    background: rgba(8, 8, 8, 0.97);
+    border-bottom: 1px solid #252525;
+    box-shadow: none;
+    box-sizing: border-box;
+  }
+
+  .devfolio-mobile .navbar {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 66px;
+
+    padding:
+      0
+      clamp(10px, 4vw, 20px);
+
+    gap: 8px;
+    box-sizing: border-box;
+  }
+
+  .devfolio-mobile .navbar .logo {
+    min-width: 0;
+    flex: 1 1 auto;
+    gap: 8px;
+  }
+
+  .devfolio-mobile .navbar .logo-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: #171717;
+    border: 1px solid #303030;
+    box-shadow: none;
+  }
+
+  .devfolio-mobile .navbar .logo-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .devfolio-mobile .navbar .logo-brand {
+    min-width: 0;
+    gap: 3px;
+  }
+
+  .devfolio-mobile .navbar .logo-main {
+    font-size: clamp(14px, 4.2vw, 19px);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    white-space: nowrap;
+  }
+
+  .devfolio-mobile .navbar .logo-ai {
+    color: #aaa;
+    background: none;
+    -webkit-text-fill-color: #aaa;
+  }
+
+  .devfolio-mobile .navbar .logo-tagline {
+    font-size: 8px;
+    color: #999;
+  }
+
+  .devfolio-mobile .navbar .df-nav-actions {
+    flex-shrink: 0;
+    margin-left: auto;
+    gap: 0;
+  }
+
+  .devfolio-mobile .navbar .login-btn {
+    min-height: 44px;
+    padding: 0 12px;
+    font-size: 11px;
+    font-weight: 650;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    background: #f5f5f5;
+    color: #080808;
+    box-shadow: none;
+    transform: none;
+  }
+
+  .devfolio-mobile .navbar .login-btn span {
+    display: none;
+  }
+
+  .devfolio-mobile .navbar .df-menu-toggle {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    padding: 8px;
+    border: 1px solid #303030;
+    border-radius: 8px;
+    background: #141414;
+    box-shadow: none;
+  }
+
+  .devfolio-mobile .navbar .df-menu-toggle span {
+    width: 19px;
+    background: #eee;
+  }
+
+  .devfolio-mobile .navbar .nav-links,
+  .devfolio-mobile .navbar .df-mega-menu,
+  .devfolio-mobile .navbar .df-info-menu {
+    display: none;
+  }
+
+  .devfolio-mobile .df-navbar-wrapper
+  .df-mobile-navigation {
+    top: 100%;
+    left: 0;
+    right: 0;
+    width: auto;
+    max-width: 100%;
+    max-height: min(65dvh, calc(100dvh - 80px));
+    padding: 8px 20px 16px;
+    background: #080808;
+    border-bottom: 1px solid #303030;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    box-sizing: border-box;
+  }
+
+  .devfolio-mobile .df-mobile-navigation
+  .df-mobile-nav-row {
+    min-height: 46px;
+    font-size: 14px;
+  }
+
+  .devfolio-mobile .df-mobile-navigation
+  .df-mobile-subitem {
+    min-height: 44px;
+  }
+}
+
+@media screen and (max-width: 360px) {
+
+  .devfolio-mobile .navbar {
+    padding-inline: 10px;
+    gap: 6px;
+  }
+
+  .devfolio-mobile .navbar .logo {
+    gap: 6px;
+  }
+
+  .devfolio-mobile .navbar .logo-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .devfolio-mobile .navbar .logo-main {
+    font-size: 14px;
+  }
+
+  .devfolio-mobile .navbar .logo-tagline {
+    display: none;
+  }
+
+  .devfolio-mobile .navbar .login-btn {
+    padding-inline: 9px;
+  }
+}

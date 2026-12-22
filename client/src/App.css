@@ -135,3 +135,139 @@ a{color:inherit}
     opacity: 0.5;
   }
 }
+
+/* DEVFOLIO MOBILE TYPOGRAPHY V1 */
+
+@media screen and (max-width: 768px) {
+
+  /* HOMEPAGE */
+
+  .df-mobile-home .dfm-hero h1 {
+    font-size: 26px !important;
+    letter-spacing: -1px;
+  }
+
+  .df-mobile-home .dfm-description {
+    font-size: 12px !important;
+  }
+
+  .df-mobile-home .dfm-primary {
+    font-size: 12px !important;
+  }
+
+  .df-mobile-home .dfm-section-header h2 {
+    font-size: 18px !important;
+  }
+
+  .df-mobile-home .dfm-template-info h3 {
+    font-size: 12px !important;
+  }
+
+  .df-mobile-home .dfm-upcoming-toggle h2 {
+    font-size: 14px !important;
+  }
+
+  .df-mobile-home .dfm-upcoming-toggle p,
+  .df-mobile-home .dfm-upcoming-item {
+    font-size: 12px !important;
+  }
+
+  /* NAVBAR */
+
+  .devfolio-mobile .navbar .logo-main {
+    font-size: 15px !important;
+  }
+
+  /* APPLICATION PAGES */
+
+  :is(
+    .dashboard-page,
+    .my-portfolios-page,
+    .profile-page,
+    .login-page,
+    .signup-page,
+    .forgot-password-page,
+    .reset-password-page,
+    .verify-email-page,
+    .ms-editor-content
+  ) h1 {
+    font-size: 24px !important;
+    line-height: 1.25;
+  }
+
+  :is(
+    .dashboard-page,
+    .my-portfolios-page,
+    .profile-page,
+    .login-page,
+    .signup-page,
+    .forgot-password-page,
+    .reset-password-page,
+    .verify-email-page,
+    .ms-editor-content
+  ) h2 {
+    font-size: 18px !important;
+    line-height: 1.35;
+  }
+
+  :is(
+    .dashboard-page,
+    .my-portfolios-page,
+    .profile-page,
+    .login-page,
+    .signup-page,
+    .forgot-password-page,
+    .reset-password-page,
+    .verify-email-page,
+    .ms-editor-content
+  ) h3 {
+    font-size: 15px !important;
+  }
+
+  :is(
+    .dashboard-page,
+    .my-portfolios-page,
+    .profile-page,
+    .login-page,
+    .signup-page,
+    .forgot-password-page,
+    .reset-password-page,
+    .verify-email-page,
+    .ms-editor-content
+  ) p {
+    font-size: 13px !important;
+  }
+
+  :is(
+    .dashboard-page,
+    .my-portfolios-page,
+    .profile-page,
+    .login-page,
+    .signup-page,
+    .forgot-password-page,
+    .reset-password-page,
+    .verify-email-page,
+    .ms-editor-content
+  ) :is(button, label) {
+    font-size: 12px !important;
+  }
+
+  :is(
+    .profile-page,
+    .login-page,
+    .signup-page,
+    .forgot-password-page,
+    .reset-password-page,
+    .verify-email-page,
+    .ms-editor-content
+  ) :is(input, textarea, select) {
+    font-size: 16px !important;
+  }
+
+  /* ROUTE LOADER */
+
+  .df-route-loader-brand {
+    font-size: 21px;
+  }
+
+}
