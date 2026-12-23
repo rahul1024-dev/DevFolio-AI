@@ -1,10 +1,11 @@
+
 /* =====================================================
    DEVFOLIO AI — CENTRAL API CLIENT
 ===================================================== */
 
 export const API_URL = (
   import.meta.env.VITE_API_URL ||
-  "http://localhost:5000"
+  "https://devfolio-ai-7iwj.onrender.com"
 ).replace(/\/+$/, "");
 
 let refreshPromise = null;
@@ -40,9 +41,7 @@ export const saveAuthSession = (data) => {
     );
   }
 
-  window.dispatchEvent(
-    new Event("auth:updated")
-  );
+  window.dispatchEvent(new Event("auth:updated"));
 };
 
 export const clearAuthSession = () => {
@@ -51,9 +50,7 @@ export const clearAuthSession = () => {
   localStorage.removeItem("token");
   localStorage.removeItem("user");
 
-  window.dispatchEvent(
-    new Event("auth:cleared")
-  );
+  window.dispatchEvent(new Event("auth:cleared"));
 };
 
 /* =====================================================
@@ -90,17 +87,13 @@ export const isTokenExpired = (token) => {
       .replace(/-/g, "+")
       .replace(/_/g, "/");
 
-    const decoded = JSON.parse(
-      atob(normalized)
-    );
+    const decoded = JSON.parse(atob(normalized));
 
     if (!Number.isFinite(decoded.exp)) {
       return true;
     }
 
-    return (
-      decoded.exp * 1000 <= Date.now() + 30000
-    );
+    return decoded.exp * 1000 <= Date.now() + 30000;
   } catch {
     return true;
   }
@@ -123,9 +116,7 @@ export const refreshAccessToken = async () => {
         `${API_URL}/api/auth/refresh`,
         {
           method: "POST",
-
           credentials: "include",
-
           headers: {
             "Content-Type": "application/json",
           },
@@ -152,9 +143,7 @@ export const refreshAccessToken = async () => {
       const data = await response.json();
 
       if (!data.success || !data.token) {
-        throw new Error(
-          "Invalid refresh response."
-        );
+        throw new Error("Invalid refresh response.");
       }
 
       if (generation !== authGeneration) {
@@ -164,7 +153,6 @@ export const refreshAccessToken = async () => {
       saveAuthSession(data);
 
       return data.token;
-
     } finally {
       refreshPromise = null;
     }
@@ -182,28 +170,20 @@ const createRequestOptions = (
   token,
   authenticated
 ) => {
-  const headers = new Headers(
-    options.headers || {}
-  );
+  const headers = new Headers(options.headers || {});
 
   if (
     options.body &&
     typeof options.body === "string" &&
     !headers.has("Content-Type")
   ) {
-    headers.set(
-      "Content-Type",
-      "application/json"
-    );
+    headers.set("Content-Type", "application/json");
   }
 
   headers.delete("Authorization");
 
   if (authenticated && token) {
-    headers.set(
-      "Authorization",
-      `Bearer ${token}`
-    );
+    headers.set("Authorization", `Bearer ${token}`);
   }
 
   return {
@@ -226,8 +206,6 @@ export const apiFetch = async (
 
   let token = getAccessToken();
 
-  /* REFRESH BEFORE REQUEST IF NECESSARY */
-
   if (
     authenticated &&
     isTokenExpired(token)
@@ -235,18 +213,10 @@ export const apiFetch = async (
     token = await refreshAccessToken();
   }
 
-  /* SEND ORIGINAL REQUEST */
-
   let response = await fetch(
     url,
-    createRequestOptions(
-      options,
-      token,
-      authenticated
-    )
+    createRequestOptions(options, token, authenticated)
   );
-
-  /* HANDLE EXPIRED OR INVALID TOKEN */
 
   if (
     response.status === 401 &&
@@ -263,9 +233,7 @@ export const apiFetch = async (
       "TOKEN_MISSING",
     ];
 
-    if (
-      refreshableCodes.includes(errorData.code)
-    ) {
+    if (refreshableCodes.includes(errorData.code)) {
       const latestToken = getAccessToken();
 
       const newToken =
@@ -275,16 +243,10 @@ export const apiFetch = async (
           ? latestToken
           : await refreshAccessToken();
 
-      /* RETRY ORIGINAL REQUEST ONCE */
-
       if (newToken) {
         response = await fetch(
           url,
-          createRequestOptions(
-            options,
-            newToken,
-            true
-          )
+          createRequestOptions(options, newToken, true)
         );
       }
     }
@@ -321,8 +283,7 @@ export const apiRequest = async (
 
   if (!response.ok) {
     const error = new Error(
-      data.message ||
-      "Something went wrong."
+      data.message || "Something went wrong."
     );
 
     error.status = response.status;
@@ -340,11 +301,7 @@ export const apiRequest = async (
 ===================================================== */
 
 export const api = {
-  get: (
-    endpoint,
-    options = {},
-    authenticated = true
-  ) =>
+  get: (endpoint, options = {}, authenticated = true) =>
     apiRequest(
       endpoint,
       {
@@ -354,11 +311,7 @@ export const api = {
       authenticated
     ),
 
-  post: (
-    endpoint,
-    body,
-    authenticated = true
-  ) =>
+  post: (endpoint, body, authenticated = true) =>
     apiRequest(
       endpoint,
       {
@@ -371,11 +324,7 @@ export const api = {
       authenticated
     ),
 
-  put: (
-    endpoint,
-    body,
-    authenticated = true
-  ) =>
+  put: (endpoint, body, authenticated = true) =>
     apiRequest(
       endpoint,
       {
@@ -388,11 +337,7 @@ export const api = {
       authenticated
     ),
 
-  patch: (
-    endpoint,
-    body,
-    authenticated = true
-  ) =>
+  patch: (endpoint, body, authenticated = true) =>
     apiRequest(
       endpoint,
       {
@@ -405,11 +350,7 @@ export const api = {
       authenticated
     ),
 
-  delete: (
-    endpoint,
-    body,
-    authenticated = true
-  ) =>
+  delete: (endpoint, body, authenticated = true) =>
     apiRequest(
       endpoint,
       {
@@ -442,9 +383,7 @@ export const logoutUser = async () => {
   );
 
   if (!response.ok) {
-    throw new Error(
-      "Logout failed. Please try again."
-    );
+    throw new Error("Logout failed. Please try again.");
   }
 
   clearAuthSession();
