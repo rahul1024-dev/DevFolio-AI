@@ -2,7 +2,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
-const SITE_URL = "https://devfolioai.onrender.com";
+const SITE_URL = "https://devfolioai.online";
 
 const SITE_NAME = "DevFolio-AI";
 

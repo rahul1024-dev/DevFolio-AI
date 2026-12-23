@@ -1,18 +1,20 @@
+
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://devfolioai.onrender.com/</loc>
+    <loc>https://devfolioai.online/</loc>
   </url>
   <url>
-    <loc>https://devfolioai.onrender.com/privacy-policy</loc>
+    <loc>https://devfolioai.online/privacy-policy</loc>
   </url>
   <url>
-    <loc>https://devfolioai.onrender.com/terms-of-service</loc>
+    <loc>https://devfolioai.online/terms-of-service</loc>
   </url>
   <url>
-    <loc>https://devfolioai.onrender.com/cookie-policy</loc>
+    <loc>https://devfolioai.online/cookie-policy</loc>
   </url>
   <url>
-    <loc>https://devfolioai.onrender.com/data-deletion</loc>
+    <loc>https://devfolioai.online/data-deletion</loc>
   </url>
 </urlset>
+
