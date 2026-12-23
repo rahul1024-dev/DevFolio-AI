@@ -2166,3 +2166,28 @@ html:has(.devfolio-home)::-webkit-scrollbar {
     display: none;
   }
 }
+
+/* ==========================================
+   DEVFOLIO-AI — HERO FINAL COPY POLISH
+========================================== */
+
+.devfolio-home .hero-description {
+  max-width: 720px;
+  color: #b0b0b0;
+  text-wrap: balance;
+}
+
+.devfolio-home .hero-supporting-text {
+  max-width: 620px;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  text-wrap: balance;
+}
+
+.devfolio-home .hero-launch-stats span {
+  letter-spacing: 0.1px;
+}
+
+.devfolio-home .hero-preview-heading p {
+  line-height: 1.6;
+}

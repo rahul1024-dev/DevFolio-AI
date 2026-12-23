@@ -1,6 +1,5 @@
-
 import express from "express";
-import nodemailer from "nodemailer";
+import { gmailTransporter } from "../services/gmailService.js";
 import ContactSubmission from "../models/ContactSubmission.js";
 
 const router = express.Router();
@@ -52,27 +51,15 @@ router.post("/", async (req, res) => {
     });
 
     try {
-      if (!process.env.SMTP_USER || !process.env.SMTP_PASS) {
-        throw new Error("SMTP credentials are missing.");
-      }
-
-      const transporter = nodemailer.createTransport({
-        host: process.env.SMTP_HOST || "smtp.gmail.com",
-        port: Number(process.env.SMTP_PORT || 587),
-        secure: process.env.SMTP_SECURE === "true",
-        auth: {
-          user: process.env.SMTP_USER,
-          pass: process.env.SMTP_PASS,
-        },
-      });
-
-      await transporter.sendMail({
-        from: process.env.SMTP_USER,
+      await gmailTransporter.sendMail({
         to:
           process.env.CONTACT_NOTIFY_EMAIL ||
           "devfolioai.team@gmail.com",
+
         replyTo: submission.email,
+
         subject: `DevFolio-AI Contact: ${submission.type}`,
+
         text: [
           `Type: ${submission.type}`,
           `Name: ${submission.name}`,
@@ -89,7 +76,11 @@ router.post("/", async (req, res) => {
 
       submission.notificationStatus = "sent";
     } catch (mailError) {
-      console.error("Contact email error:", mailError.message);
+      console.error(
+        "Contact email error:",
+        mailError.message
+      );
+
       submission.notificationStatus = "failed";
     }
 

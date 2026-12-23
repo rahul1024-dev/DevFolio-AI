@@ -3,7 +3,7 @@ import mongoose from "mongoose";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import crypto from "node:crypto";
-import nodemailer from "nodemailer";
+import { gmailTransporter } from "../services/gmailService.js";
 import { OAuth2Client } from "google-auth-library";
 
 import User from "../models/User.js";
@@ -324,32 +324,7 @@ const getGoogleClient = () => {
    PASSWORD RESET MAIL TRANSPORTER
 ===================================================== */
 
-const getMailTransporter = () => {
-  const host = process.env.SMTP_HOST;
-  const port = Number(process.env.SMTP_PORT || 587);
-
-  const secure =
-    String(
-      process.env.SMTP_SECURE || "false"
-    ).toLowerCase() === "true";
-
-  const user = process.env.SMTP_USER;
-  const pass = process.env.SMTP_PASS;
-
-  if (!host || !user || !pass) {
-    return null;
-  }
-
-  return nodemailer.createTransport({
-    host,
-    port,
-    secure,
-    auth: { user, pass },
-    connectionTimeout: 10000,
-    greetingTimeout: 10000,
-    socketTimeout: 20000,
-  });
-};
+const getMailTransporter = () => gmailTransporter;
 
 /* =====================================================
    SEND VERIFICATION OTP
@@ -1931,7 +1906,7 @@ export const forgotPassword = async (req, res) => {
 
     if (!transporter) {
       throw new Error(
-        "SMTP configuration is missing."
+        "Gmail API configuration is missing."
       );
     }
 

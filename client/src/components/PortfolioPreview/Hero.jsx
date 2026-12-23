@@ -1,3 +1,4 @@
+
 import "./Hero.css";
 
 import { motion } from "framer-motion";
@@ -14,7 +15,7 @@ function Hero() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7 }}
       >
-        🤖 AI Powered Career Platform
+        DevFolio-AI | Your Career. Your Identity. Your Future.
       </motion.p>
 
       <motion.h1

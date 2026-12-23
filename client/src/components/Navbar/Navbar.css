@@ -105,7 +105,7 @@
 .navbar .logo-tagline {
   display: block;
   color: #a8b7d0;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.15px;
   line-height: 1.3;
@@ -2268,5 +2268,28 @@
 
   .devfolio-mobile .navbar .login-btn {
     padding-inline: 9px;
+  }
+}
+/* DEVFOLIO-AI OFFICIAL NAVBAR TAGLINE */
+
+.navbar .logo-tagline {
+  color: #a1a1aa;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.15px;
+  line-height: 1.4;
+  white-space: normal;
+}
+
+@media screen and (max-width: 360px) {
+  .devfolio-mobile .navbar .logo-tagline {
+    display: block;
+    font-size: 8px;
+    white-space: normal;
+  }
+
+  .devfolio-mobile .navbar .logo-brand {
+    min-width: 0;
+    max-width: 175px;
   }
 }

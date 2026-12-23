@@ -1,3 +1,4 @@
+
 import "./Hero.css";
 
 import { useNavigate } from "react-router-dom";
@@ -35,13 +36,13 @@ const tools = [
   },
   {
     title: "Resume Analyzer",
-    description: "Improve with AI feedback",
+    description: "Get feedback to improve your resume",
     icon: FaSearch,
     available: false,
   },
   {
     title: "Interview Practice",
-    description: "Prepare with confidence",
+    description: "Prepare for your next opportunity",
     icon: FaComments,
     available: false,
   },
@@ -131,9 +132,7 @@ function Hero() {
     >
       <div className="hero-container">
 
-        {/* ========================================
-            HERO INTRODUCTION
-        ======================================== */}
+        {/* HERO INTRODUCTION */}
 
         <motion.div
           className="hero-intro"
@@ -163,9 +162,10 @@ function Hero() {
           </h1>
 
           <p className="hero-description">
-            Create a professional portfolio that brings
-            your skills, projects and achievements to life.
-            Build your digital identity with DevFolio-AI.
+            Turn your skills, projects, and achievements
+            into a professional portfolio that represents
+            who you are. Build your digital identity with
+            DevFolio-AI.
           </p>
 
           {/* HERO BUTTONS */}
@@ -177,7 +177,6 @@ function Hero() {
               onClick={start}
             >
               Create your portfolio
-
               <FaArrowRight aria-hidden="true" />
             </button>
 
@@ -187,20 +186,20 @@ function Hero() {
               onClick={explore}
             >
               Explore features
-
               <FaArrowRight aria-hidden="true" />
             </button>
           </div>
 
           <p className="hero-supporting-text">
-            Built for students, job seekers, and professionals.
+            Your work deserves to be seen. Start building
+            your digital presence.
           </p>
 
           {/* LAUNCH STATISTICS */}
 
           <div className="hero-launch-stats">
             {[
-              ["10", "Template designs"],
+              ["10", "Total designs"],
               ["05", "Available now"],
               ["05", "Coming soon"],
             ].map(([number, label]) => (
@@ -212,9 +211,7 @@ function Hero() {
           </div>
         </motion.div>
 
-        {/* ========================================
-            WORKSPACE SHOWCASE
-        ======================================== */}
+        {/* WORKSPACE SHOWCASE */}
 
         <motion.div
           className="hero-showcase"
@@ -323,7 +320,7 @@ function Hero() {
                     </h2>
 
                     <p>
-                      One profile. Ten different experiences.
+                      One portfolio. A presence that feels like you.
                     </p>
                   </div>
 
@@ -349,7 +346,7 @@ function Hero() {
                       FaCode,
                       "Customize",
                       "Five launch templates",
-                      "Choose your own style",
+                      "Choose a design that feels like you",
                     ],
                     [
                       FaCheckCircle,
@@ -396,7 +393,8 @@ function Hero() {
                     </div>
 
                     <p>
-                      Explore our Free and Pro portfolio collection.
+                      Explore the portfolio designs available
+                      during Early Access.
                     </p>
 
                     <div className="hero-roadmap-steps">
@@ -447,9 +445,7 @@ function Hero() {
           </div>
         </motion.div>
 
-        {/* ========================================
-            CAREER TOOLS SECTION
-        ======================================== */}
+        {/* CAREER TOOLS SECTION */}
 
         <div
           className="hero-tools"
@@ -541,5 +537,3 @@ function Hero() {
 }
 
 export default Hero;
-
-

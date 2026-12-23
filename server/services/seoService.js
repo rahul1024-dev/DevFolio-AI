@@ -18,7 +18,7 @@ const HOME_DESCRIPTION =
 const PUBLIC_PAGES = {
   "/": {
     title:
-      "DevFolio-AI | Free Portfolio Builder for Students & Developers",
+      "DevFolio-AI | Your Career. Your Identity. Your Future.",
     description: HOME_DESCRIPTION,
   },
 
@@ -98,11 +98,7 @@ function safeImage(value) {
 
 function renderMetadata(html, metadata) {
   const title = escapeHtml(metadata.title);
-
-  const description = escapeHtml(
-    metadata.description
-  );
-
+  const description = escapeHtml(metadata.description);
   const robots = escapeHtml(metadata.robots);
 
   const canonical = metadata.canonical
@@ -189,9 +185,9 @@ export async function serveSitemap(req, res) {
   try {
     const urls = Object.keys(PUBLIC_PAGES).map(
       (route) => `
-  <url>
-    <loc>${escapeHtml(SITE_URL + route)}</loc>
-  </url>`
+<url>
+  <loc>${escapeHtml(SITE_URL + route)}</loc>
+</url>`
     );
 
     const portfolios = await Portfolio.find({
@@ -226,10 +222,10 @@ export async function serveSitemap(req, res) {
           : "";
 
       urls.push(`
-  <url>
-    <loc>${escapeHtml(url)}</loc>
-    ${lastmod}
-  </url>`);
+<url>
+  <loc>${escapeHtml(url)}</loc>
+  ${lastmod}
+</url>`);
     }
 
     const xml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -301,9 +297,7 @@ export function createSEOHandler(clientIndex) {
         let username = "";
 
         try {
-          username = decodeURIComponent(
-            match[1]
-          )
+          username = decodeURIComponent(match[1])
             .trim()
             .toLowerCase();
         } catch {
@@ -355,13 +349,14 @@ export function createSEOHandler(clientIndex) {
                 `Explore the professional portfolio of ${name}.`
             ),
 
-            robots: portfolio.searchIndexable === true ? INDEX : NOINDEX,
+            robots:
+              portfolio.searchIndexable === true
+                ? INDEX
+                : NOINDEX,
 
             canonical:
               `${SITE_URL}/portfolio/` +
-              encodeURIComponent(
-                portfolio.username
-              ),
+              encodeURIComponent(portfolio.username),
 
             image: portfolio.profileImage,
           };
@@ -402,3 +397,4 @@ export function createSEOHandler(clientIndex) {
     }
   };
 }
+

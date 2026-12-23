@@ -1,3 +1,5 @@
+
+
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
@@ -77,12 +79,18 @@ function MobileHome() {
   const reducedMotion = useReducedMotion();
   const template = templates[active];
 
+  // Keep mobile authentication behavior consistent with desktop.
+  const isLoggedIn = Boolean(localStorage.getItem("token"));
+
+  const portfolioDestination = isLoggedIn
+    ? "/portfolio"
+    : "/login";
+
   const changeTemplate = (step) => {
     setDirection(step);
 
     setActive((current) =>
-      (current + step + templates.length) %
-      templates.length
+      (current + step + templates.length) % templates.length
     );
   };
 
@@ -121,6 +129,13 @@ function MobileHome() {
           EARLY ACCESS · V0.1
         </motion.div>
 
+        <motion.p
+          className="dfm-brand-line"
+          {...reveal(0.04)}
+        >
+          DevFolio-AI | Your Career. Your Identity. Your Future.
+        </motion.p>
+
         <motion.h1
           id="dfm-heading"
           {...reveal(0.08)}
@@ -142,7 +157,7 @@ function MobileHome() {
           {...reveal(0.24)}
         >
           <Link
-            to="/portfolio"
+            to={portfolioDestination}
             className="dfm-primary"
           >
             Create your portfolio

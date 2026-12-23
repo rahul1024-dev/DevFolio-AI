@@ -7,7 +7,7 @@ const SITE_URL = "https://devfolioai.onrender.com";
 const SITE_NAME = "DevFolio-AI";
 
 const HOME_TITLE =
-  "DevFolio-AI | Free Portfolio Builder for Students & Developers";
+  "DevFolio-AI | Your Career. Your Identity. Your Future.";
 
 const HOME_DESCRIPTION =
   "Create and publish your professional portfolio website for free with DevFolio-AI. Explore premium portfolio templates for students, freshers and developers. AI resume and career tools are coming soon.";
@@ -206,3 +206,4 @@ export default function SEO() {
 
   return null;
 }
+

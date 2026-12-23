@@ -1,3 +1,4 @@
+
 import "./Navbar.css";
 import BrandLogo from "../BrandLogo/BrandLogo";
 import { useEffect, useRef, useState } from "react";
@@ -925,7 +926,7 @@ function Navbar() {
             </span>
 
             <span className="logo-tagline">
-              AI Career Platform
+              Your Career. Your Identity. Your Future.
             </span>
           </span>
         </Link>
