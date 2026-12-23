@@ -6,7 +6,7 @@ import Portfolio from "../models/Portfolio.js";
    WEBSITE CONFIGURATION
 ========================================== */
 
-const SITE_URL = "https://devfolioai.onrender.com";
+const SITE_URL = "https://devfolioai.online";
 const SITE_NAME = "DevFolio-AI";
 
 const INDEX = "index, follow, max-image-preview:large";
