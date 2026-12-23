@@ -5,6 +5,7 @@ import {
   serveSitemap,
   createSEOHandler,
 } from "./services/seoService.js";
+
 import cors from "cors";
 import helmet from "helmet";
 import rateLimit from "express-rate-limit";
@@ -108,6 +109,9 @@ const frontendSecurity = helmet({
       connectSrc: [
         "'self'",
         "https://accounts.google.com",
+        "https://devfolio-ai-7iwj.onrender.com",
+        "https://devfolioai.online",
+        "https://www.devfolioai.online",
       ],
 
       frameSrc: [
@@ -432,9 +436,6 @@ app.get(
 
 /* =====================================================
    API 404 HANDLER
-
-   Prevent unknown API requests from returning
-   the React HTML document.
 ===================================================== */
 
 app.use("/api", (req, res) => {
@@ -551,3 +552,4 @@ app.use((err, req, res, next) => {
 });
 
 export default app;
+
