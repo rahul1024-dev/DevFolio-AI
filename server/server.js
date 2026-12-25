@@ -40,7 +40,7 @@ const startServer = async () => {
 
     /* START EXPRESS SERVER */
 
-    server = app.listen(PORT, () => {
+    server = app.listen(PORT, "0.0.0.0", () => {
       console.log("========================================");
       console.log("✅ DevFolio-AI Backend Running");
       console.log("========================================");
