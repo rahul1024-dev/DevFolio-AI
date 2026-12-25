@@ -1846,6 +1846,7 @@ export const changePassword = async (req, res) => {
   }
 };
 
+
 /* =====================================================
    FORGOT PASSWORD
 ===================================================== */
@@ -1863,24 +1864,19 @@ export const forgotPassword = async (req, res) => {
     ) {
       return res.status(400).json({
         success: false,
-        message:
-          "Email address is required.",
+        message: "Email address is required.",
       });
     }
 
-    const normalizedEmail =
-      email.trim().toLowerCase();
+    const normalizedEmail = email.trim().toLowerCase();
 
     if (
       normalizedEmail.length > 254 ||
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(
-        normalizedEmail
-      )
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)
     ) {
       return res.status(400).json({
         success: false,
-        message:
-          "Enter a valid email address.",
+        message: "Enter a valid email address.",
       });
     }
 
@@ -1901,47 +1897,37 @@ export const forgotPassword = async (req, res) => {
       });
     }
 
-    const transporter =
-      getMailTransporter();
+    const transporter = getMailTransporter();
 
     if (!transporter) {
-      throw new Error(
-        "Gmail API configuration is missing."
-      );
+      throw new Error("Email transporter is not configured.");
     }
 
-    const resetToken = crypto
-      .randomBytes(32)
-      .toString("hex");
-
-    const resetTokenHash =
-      hashToken(resetToken);
+    const resetToken = crypto.randomBytes(32).toString("hex");
+    const resetTokenHash = hashToken(resetToken);
 
     const resetExpiresAt = new Date(
       Date.now() + 60 * 60 * 1000
     );
 
-    const resetUser =
-      await User.findOneAndUpdate(
-        {
-          _id: user._id,
-          email: user.email,
-          password: user.password ?? null,
-          tokenVersion: user.tokenVersion || 0,
+    const resetUser = await User.findOneAndUpdate(
+      {
+        _id: user._id,
+        email: user.email,
+        password: user.password ?? null,
+        tokenVersion: user.tokenVersion || 0,
+      },
+      {
+        $set: {
+          passwordResetTokenHash: resetTokenHash,
+          passwordResetExpiresAt: resetExpiresAt,
         },
-        {
-          $set: {
-            passwordResetTokenHash:
-              resetTokenHash,
-            passwordResetExpiresAt:
-              resetExpiresAt,
-          },
-        },
-        {
-          new: true,
-          runValidators: true,
-        }
-      );
+      },
+      {
+        new: true,
+        runValidators: true,
+      }
+    );
 
     if (!resetUser) {
       return res.status(200).json({
@@ -1962,18 +1948,16 @@ export const forgotPassword = async (req, res) => {
       `${frontendUrl}/reset-password?token=${resetToken}`;
 
     try {
-      const mailResult =
-        await transporter.sendMail({
-          from:
-            process.env.MAIL_FROM ||
-            process.env.SMTP_USER,
+      const mailResult = await transporter.sendMail({
+        from:
+          process.env.MAIL_FROM ||
+          process.env.SMTP_USER,
 
-          to: resetUser.email,
+        to: resetUser.email,
 
-          subject:
-            "Reset your DevFolio-AI password",
+        subject: "Reset your DevFolio-AI password",
 
-          text: `
+        text: `
 You requested a password reset.
 
 Open the following link:
@@ -1983,53 +1967,22 @@ ${resetUrl}
 This link expires in 1 hour.
 
 If you did not request this, ignore this email.
-          `.trim(),
+        `.trim(),
 
-          html: `
-<div style="
-  font-family:Arial,sans-serif;
-  max-width:600px;
-  margin:auto;
-  line-height:1.6;
-">
+        html: `
+<div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;line-height:1.6;">
   <h2>DevFolio-AI</h2>
-
   <h3>Reset your password</h3>
-
-  <p>
-    We received a request to reset
-    your DevFolio-AI password.
-  </p>
-
-  <p>
-    Click the button below to create
-    a new password.
-  </p>
-
-  <a
-    href="${resetUrl}"
-    style="
-      display:inline-block;
-      padding:12px 20px;
-      background:#111111;
-      color:#ffffff;
-      text-decoration:none;
-      border-radius:8px;
-      font-weight:600;
-    "
-  >
+  <p>We received a request to reset your DevFolio-AI password.</p>
+  <p>Click the button below to create a new password.</p>
+  <a href="${resetUrl}" style="display:inline-block;padding:12px 20px;background:#111111;color:#ffffff;text-decoration:none;border-radius:8px;font-weight:600;">
     Reset Password
   </a>
-
   <p>This link expires in 1 hour.</p>
-
-  <p>
-    If you did not request this,
-    you can safely ignore this email.
-  </p>
+  <p>If you did not request this, you can safely ignore this email.</p>
 </div>
-          `,
-        });
+        `,
+      });
 
       if (!mailResult.accepted?.length) {
         throw new Error(
@@ -2055,16 +2008,21 @@ If you did not request this, ignore this email.
       throw mailError;
     }
 
+    console.log("Password reset email accepted by SMTP.");
+
     return res.status(200).json({
       success: true,
       message: genericMessage,
     });
 
   } catch (error) {
-    console.error(
-      "Forgot password error:",
-      error.name
-    );
+    console.error("Forgot password error:", {
+      name: error?.name || "Error",
+      message: error?.message || "Unknown error",
+      code: error?.code || null,
+      responseCode: error?.responseCode || null,
+      command: error?.command || null,
+    });
 
     return res.status(200).json({
       success: true,
