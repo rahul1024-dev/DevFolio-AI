@@ -51,8 +51,7 @@ body:has(.ms-studio) {
   align-items: center;
   flex-shrink: 0;
   gap: 12px;
-  padding: max(14px, env(safe-area-inset-top))
-    16px 14px;
+  padding: max(14px, env(safe-area-inset-top)) 16px 14px;
   border-bottom: 1px solid #252525;
   background: #101010;
 }
@@ -416,8 +415,7 @@ body:has(.ms-studio) {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   flex-shrink: 0;
   gap: 10px;
-  padding: 12px 16px
-    max(14px, env(safe-area-inset-bottom));
+  padding: 12px 16px max(14px, env(safe-area-inset-bottom));
   border-top: 1px solid #292929;
   background: #101010;
 }
@@ -586,10 +584,10 @@ body:has(.ms-studio) {
     transition: none;
   }
 }
+
 /* MOBILE COMPACT TYPOGRAPHY & PORTFOLIO PREVIEW */
 
 @media (max-width: 768px) {
-
   .ms-studio .ms-header-title h1 {
     font-size: 16px;
   }
@@ -636,19 +634,18 @@ body:has(.ms-studio) {
     font-size: 16px !important;
   }
 
-  /* SCALE PORTFOLIO PREVIEW */
+  /* Preserve existing scaling for other themes */
 
   .ms-studio .ms-live-preview {
     zoom: 0.78;
     width: 100%;
     min-width: 0;
   }
-
 }
-/* MOBILE PREVIEW CONTAINMENT FIX */
+
+/* MOBILE PREVIEW CONTAINMENT */
 
 @media (max-width: 768px) {
-
   .ms-studio .ms-preview-scroll {
     position: relative;
     isolation: isolate;
@@ -685,5 +682,33 @@ body:has(.ms-studio) {
   .ms-studio .ms-bottom {
     background: #101010;
   }
+}
 
+/* EDITORIAL SPLIT — MOBILE LIVE PREVIEW FIX */
+
+@media (max-width: 768px) {
+  /*
+    Editorial Split uses fixed-position application windows.
+    The Studio preview must not scale or contain its viewport.
+    :has() scopes this exception to Editorial Split only.
+  */
+
+  .ms-studio .ms-preview-scroll:has(.es-workspace) {
+    contain: none !important;
+    isolation: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: auto;
+  }
+
+  .ms-studio .ms-live-preview:has(.es-workspace) {
+    zoom: 1 !important;
+    contain: none !important;
+    isolation: auto;
+    position: static;
+    width: 100%;
+    min-width: 0;
+    min-height: 100%;
+    overflow: visible;
+  }
 }
