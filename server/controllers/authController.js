@@ -833,15 +833,13 @@ export const verifyEmail = async (req, res) => {
       });
     }
 
-    const verificationUser =
-      req.verificationUser;
+    const verificationUser = req.verificationUser;
 
     if (!verificationUser) {
       return res.status(401).json({
         success: false,
         code: "VERIFICATION_TOKEN_MISSING",
-        message:
-          "Verification session is required.",
+        message: "Verification session is required.",
       });
     }
 
@@ -854,30 +852,26 @@ export const verifyEmail = async (req, res) => {
       return res.status(400).json({
         success: false,
         code: "INVALID_OTP_FORMAT",
-        message:
-          "Enter a valid six-digit verification code.",
+        message: "Enter a valid six-digit verification code.",
       });
     }
 
-    const result =
-      await verifyEmailVerificationOTP(
-        verificationUser.id,
-        otp,
-        verificationUser.tokenVersion
-      );
+    const result = await verifyEmailVerificationOTP(
+      verificationUser.id,
+      otp,
+      verificationUser.tokenVersion
+    );
 
     return res.status(200).json({
       success: true,
       message:
-        "OTP verified successfully. Create your new password.",
+        "Your email has been verified successfully. You can now sign in using your signup password.",
       otpVerified: true,
-      emailVerified: false,
-      requiresPasswordSetup: true,
-      passwordSetupToken:
-        result.passwordSetupToken,
-      expiresIn: result.expiresIn,
+      emailVerified: true,
+      requiresPasswordSetup: false,
+      requiresLogin: true,
+      emailVerifiedAt: result.emailVerifiedAt,
     });
-
   } catch (error) {
     return handleVerificationError(res, error);
   }

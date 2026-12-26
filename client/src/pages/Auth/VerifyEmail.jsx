@@ -676,14 +676,11 @@ function VerifyEmail() {
     }
 
     if (!otpComplete) {
-      setError(
-        "Please enter the complete six-digit code."
-      );
+      setError("Please enter the complete six-digit code.");
       return;
     }
 
     requestInProgress.current = true;
-
     setLoading(true);
     setError("");
     setSuccessMessage("");
@@ -699,58 +696,27 @@ function VerifyEmail() {
 
       if (
         response.otpVerified !== true ||
-        response.requiresPasswordSetup !== true ||
-        response.emailVerified !== false ||
-        typeof response.passwordSetupToken !== "string" ||
-        !/^[a-f0-9]{64}$/.test(
-          response.passwordSetupToken
-        )
+        response.emailVerified !== true ||
+        response.requiresPasswordSetup !== false ||
+        response.requiresLogin !== true
       ) {
         throw new Error(
-          "OTP verification could not be confirmed. Please sign in again."
+          "Email verification could not be confirmed. Please try again."
         );
       }
 
-      const now = Date.now();
-
-      const setupSeconds = Math.min(
-        300,
-        getSeconds(response.expiresIn, 300)
-      );
-
-      if (setupSeconds <= 0) {
-        returnToOTPStep(
-          "Your password setup session has expired. Request another code."
-        );
-        return;
-      }
-
-      setPasswordSetupToken(
-        response.passwordSetupToken
-      );
-
-      setPasswordSetupDeadline(
-        now + setupSeconds * 1000
-      );
-
-      setCurrentTime(now);
-
-      setOtp(emptyOTP());
+      clearSensitiveFields();
       setExpiryDeadline(0);
+      setResendDeadline(0);
       setDeliveryMessage("");
-      clearPasswords();
-
+      setCodeSent(false);
+      setVerificationData({ email });
       setSuccessMessage(
-        "OTP verified successfully. Create your new password."
+        "Your email is verified. You can now sign in with your signup password."
       );
-
-      /* Password fields appear only after API success. */
-
-      setStep("password");
-
+      setStep("complete");
     } catch (err) {
       handleRequestError(err);
-
     } finally {
       setLoading(false);
       requestInProgress.current = false;
@@ -978,9 +944,9 @@ function VerifyEmail() {
             </span>
 
             <span className="ve-step">
-              {step === "otp"
-                ? "01 — 02"
-                : "02 — 02"}
+              {step === "complete"
+                ? "COMPLETE"
+                : "01 — 01"}
             </span>
 
           </div>
@@ -1021,9 +987,9 @@ function VerifyEmail() {
               </h1>
 
               <p>
-                Your email has been verified and your
-                account password has been updated
-                successfully.
+                Your email has been verified successfully.
+                Your original signup password is preserved.
+                You can now sign in to DevFolio-AI.
               </p>
 
               <div className="ve-verified-email">
@@ -1040,12 +1006,12 @@ function VerifyEmail() {
 
                 <div>
                   <FiCheck />
-                  New password secured
+                  Original signup password preserved
                 </div>
 
                 <div>
                   <FiCheck />
-                  Previous sessions invalidated
+                  Account ready for sign in
                 </div>
 
               </div>
@@ -1055,7 +1021,7 @@ function VerifyEmail() {
                 className="ve-primary-button"
                 onClick={handleContinue}
               >
-                Sign in with new password
+                Sign in with your password
                 <FiArrowRight />
               </button>
 

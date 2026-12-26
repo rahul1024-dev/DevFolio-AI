@@ -560,8 +560,6 @@ export const verifyEmailVerificationOTP = async (
   submittedOTP,
   expectedTokenVersion
 ) => {
-  /* VALIDATE OTP FORMAT */
-
   if (
     typeof submittedOTP !== "string" ||
     !/^\d{6}$/.test(submittedOTP)
@@ -572,17 +570,10 @@ export const verifyEmailVerificationOTP = async (
     );
   }
 
-  /* FIND USER */
-
   const user = await User.findById(userId)
     .select(VERIFICATION_FIELDS);
 
-  validateVerificationUser(
-    user,
-    expectedTokenVersion
-  );
-
-  /* CHECK ACTIVE OTP */
+  validateVerificationUser(user, expectedTokenVersion);
 
   if (
     !user.emailVerificationOTPHash ||
@@ -594,12 +585,11 @@ export const verifyEmailVerificationOTP = async (
     );
   }
 
-  /* CHECK EXPIRATION */
+  const now = new Date();
 
   if (
-    new Date(
-      user.emailVerificationOTPExpiresAt
-    ).getTime() <= Date.now()
+    new Date(user.emailVerificationOTPExpiresAt).getTime() <=
+    now.getTime()
   ) {
     throw createError(
       "Your verification code has expired. Request a new code.",
@@ -607,24 +597,15 @@ export const verifyEmailVerificationOTP = async (
     );
   }
 
-  /* CHECK ATTEMPTS */
+  const attempts = user.emailVerificationOTPAttempts || 0;
 
-  const attempts =
-    user.emailVerificationOTPAttempts || 0;
-
-  if (
-    attempts >= OTP_CONFIG.MAX_ATTEMPTS
-  ) {
+  if (attempts >= OTP_CONFIG.MAX_ATTEMPTS) {
     throw createError(
       "Too many incorrect attempts. Request a new verification code.",
       "OTP_ATTEMPTS_EXCEEDED",
       429
     );
   }
-
-  /* =================================================
-     HASH AND COMPARE OTP
-  ================================================= */
 
   const submittedHash = hashOTP(
     user._id,
@@ -638,52 +619,29 @@ export const verifyEmailVerificationOTP = async (
     user.emailVerificationOTPHash
   );
 
-  /* =================================================
-     ACTIVE OTP FILTER
-  ================================================= */
-
   const activeOTPFilter = {
-    ...createAccountFilter(
-      user,
-      expectedTokenVersion
-    ),
-
-    emailVerificationOTPHash:
-      user.emailVerificationOTPHash,
-
-    emailVerificationOTPSentAt:
-      user.emailVerificationOTPSentAt,
-
-    emailVerificationOTPExpiresAt: {
-      $gt: new Date(),
-    },
-
+    ...createAccountFilter(user, expectedTokenVersion),
+    emailVerificationOTPHash: user.emailVerificationOTPHash,
+    emailVerificationOTPSentAt: user.emailVerificationOTPSentAt,
+    emailVerificationOTPExpiresAt: { $gt: now },
     emailVerificationOTPAttempts: {
       $lt: OTP_CONFIG.MAX_ATTEMPTS,
     },
   };
 
-  /* =================================================
-     INCORRECT OTP
-
-     Increment the failed attempt count atomically.
-     Never generate a password setup token.
-  ================================================= */
-
   if (!isCorrect) {
-    const updatedUser =
-      await User.findOneAndUpdate(
-        activeOTPFilter,
-        {
-          $inc: {
-            emailVerificationOTPAttempts: 1,
-          },
+    const updatedUser = await User.findOneAndUpdate(
+      activeOTPFilter,
+      {
+        $inc: {
+          emailVerificationOTPAttempts: 1,
         },
-        {
-          new: true,
-          runValidators: true,
-        }
-      ).select(OTP_FIELDS);
+      },
+      {
+        new: true,
+        runValidators: true,
+      }
+    ).select(OTP_FIELDS);
 
     if (!updatedUser) {
       throw createError(
@@ -705,9 +663,7 @@ export const verifyEmailVerificationOTP = async (
         "OTP_ATTEMPTS_EXCEEDED",
         429
       );
-
       error.remainingAttempts = 0;
-
       throw error;
     }
 
@@ -715,96 +671,51 @@ export const verifyEmailVerificationOTP = async (
       `Incorrect verification code. ${remainingAttempts} attempts remaining.`,
       "OTP_INCORRECT"
     );
-
-    error.remainingAttempts =
-      remainingAttempts;
-
+    error.remainingAttempts = remainingAttempts;
     throw error;
   }
 
-  /* =================================================
-     CORRECT OTP
-
-     Generate a secure, single-use password
-     setup token.
-  ================================================= */
-
-  const passwordSetupToken =
-    generatePasswordSetupToken();
-
-  const passwordSetupTokenHash =
-    hashPasswordSetupToken(
-      user._id,
-      user.email,
-      expectedTokenVersion,
-      passwordSetupToken
-    );
-
+  /*
+   * The signup password was already securely hashed and stored
+   * during registration. OTP verification must preserve it.
+   * Mark the email verified and consume the OTP atomically.
+   */
   const verifiedAt = new Date();
 
-  const passwordSetupTokenExpiresAt =
-    new Date(
-      verifiedAt.getTime() +
-        PASSWORD_SETUP_CONFIG.EXPIRY_MS
-    );
+  const updatedUser = await User.findOneAndUpdate(
+    {
+      ...activeOTPFilter,
+      emailVerificationOTPExpiresAt: { $gt: verifiedAt },
+    },
+    {
+      $set: {
+        emailVerified: true,
+        emailVerifiedAt: verifiedAt,
 
-  /* =================================================
-     CONSUME OTP ATOMICALLY
+        emailVerificationOTPHash: null,
+        emailVerificationOTPExpiresAt: null,
+        emailVerificationOTPAttempts: 0,
+        emailVerificationOTPSentAt: null,
+        emailVerificationOTPRequestCount: 0,
+        emailVerificationOTPRequestWindowAt: null,
+        emailVerificationOTPVerifiedAt: verifiedAt,
 
-     Only one concurrent verification request
-     can successfully consume the OTP.
-  ================================================= */
+        passwordSetupTokenHash: null,
+        passwordSetupTokenExpiresAt: null,
+        passwordSetupTokenVersion: null,
 
-  const updatedUser =
-    await User.findOneAndUpdate(
-      {
-        ...activeOTPFilter,
-
-        emailVerificationOTPExpiresAt: {
-          $gt: verifiedAt,
-        },
+        passwordResetTokenHash: null,
+        passwordResetExpiresAt: null,
       },
-      {
-        $set: {
-          /* RECORD OTP VERIFICATION */
-
-          emailVerificationOTPVerifiedAt:
-            verifiedAt,
-
-          /* CONSUME OTP */
-
-          emailVerificationOTPHash:
-            null,
-
-          emailVerificationOTPExpiresAt:
-            null,
-
-          emailVerificationOTPAttempts:
-            0,
-
-          /* STORE HASHED PASSWORD SETUP TOKEN */
-
-          passwordSetupTokenHash,
-
-          passwordSetupTokenExpiresAt,
-
-          passwordSetupTokenVersion:
-            expectedTokenVersion,
-
-          /* CLEAR PREVIOUS PASSWORD RESET LINKS */
-
-          passwordResetTokenHash:
-            null,
-
-          passwordResetExpiresAt:
-            null,
-        },
+      $inc: {
+        tokenVersion: 1,
       },
-      {
-        new: true,
-        runValidators: true,
-      }
-    );
+    },
+    {
+      new: true,
+      runValidators: true,
+    }
+  ).select("email emailVerified emailVerifiedAt tokenVersion");
 
   if (!updatedUser) {
     throw createError(
@@ -814,27 +725,13 @@ export const verifyEmailVerificationOTP = async (
     );
   }
 
-  /* =================================================
-     OTP VERIFICATION SUCCESS
-
-     Return the temporary token only to the
-     successful OTP verification request.
-  ================================================= */
-
   return {
     success: true,
-
     otpVerified: true,
-
-    emailVerified: false,
-
-    requiresPasswordSetup: true,
-
-    passwordSetupToken,
-
-    expiresIn:
-      PASSWORD_SETUP_CONFIG.EXPIRY_MS /
-      1000,
+    emailVerified: true,
+    requiresPasswordSetup: false,
+    requiresLogin: true,
+    emailVerifiedAt: updatedUser.emailVerifiedAt,
   };
 };
 
