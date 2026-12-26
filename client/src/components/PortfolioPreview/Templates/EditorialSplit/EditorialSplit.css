@@ -2383,3 +2383,19 @@
     max-height: 100%;
   }
 }
+/* EDITORIAL SPLIT — MOBILE DOCK SPACING */
+@media (max-width: 900px) {
+  .es-workspace .es-dock {
+    position: relative !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: none;
+    width: calc(100% - 32px);
+    margin: 24px auto 32px;
+  }
+
+  .es-workspace .es-desktop {
+    padding-bottom: 24px;
+  }
+}
