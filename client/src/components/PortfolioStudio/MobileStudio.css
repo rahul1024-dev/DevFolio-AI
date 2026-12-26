@@ -712,3 +712,52 @@ body:has(.ms-studio) {
     overflow: visible;
   }
 }
+
+/* MOBILE STUDIO — INDEPENDENT LIVE PREVIEW SCROLL */
+
+@media (max-width: 768px) {
+  .ms-studio {
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .ms-studio .ms-preview-scroll {
+    flex: 1 1 0;
+    min-height: 0;
+    height: 0;
+    padding: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .ms-studio .ms-live-preview {
+    position: relative;
+    width: 100%;
+    min-height: 100%;
+    height: auto;
+    zoom: 1 !important;
+    overflow: visible;
+    contain: none;
+  }
+
+  .ms-studio .ms-live-preview .es-workspace {
+    position: relative;
+    width: 100%;
+    min-height: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .ms-studio .ms-live-preview .es-window-layer {
+    position: absolute !important;
+    inset: 65px 8px 8px !important;
+  }
+
+  .ms-studio .ms-bottom {
+    position: relative;
+    flex-shrink: 0;
+    z-index: 30;
+  }
+}
