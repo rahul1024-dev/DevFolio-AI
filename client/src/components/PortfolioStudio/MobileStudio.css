@@ -684,47 +684,26 @@ body:has(.ms-studio) {
   }
 }
 
-/* EDITORIAL SPLIT — MOBILE LIVE PREVIEW FIX */
+
+/* ==========================================
+   EDITORIAL SPLIT — MOBILE STUDIO PREVIEW
+   Scoped to Mobile Portfolio Studio only
+========================================== */
 
 @media (max-width: 768px) {
-  /*
-    Editorial Split uses fixed-position application windows.
-    The Studio preview must not scale or contain its viewport.
-    :has() scopes this exception to Editorial Split only.
-  */
 
-  .ms-studio .ms-preview-scroll:has(.es-workspace) {
-    contain: none !important;
-    isolation: auto;
-    overflow-x: hidden;
-    overflow-y: auto;
-    overscroll-behavior: auto;
-  }
-
-  .ms-studio .ms-live-preview:has(.es-workspace) {
-    zoom: 1 !important;
-    contain: none !important;
-    isolation: auto;
-    position: static;
-    width: 100%;
-    min-width: 0;
-    min-height: 100%;
-    overflow: visible;
-  }
-}
-
-/* MOBILE STUDIO — INDEPENDENT LIVE PREVIEW SCROLL */
-
-@media (max-width: 768px) {
+  /* Keep Studio layout and action bar stable */
   .ms-studio {
     height: 100dvh;
     overflow: hidden;
   }
 
   .ms-studio .ms-preview-scroll {
+    position: relative;
     flex: 1 1 0;
     min-height: 0;
     height: 0;
+    width: 100%;
     padding: 0;
     overflow-x: hidden;
     overflow-y: auto;
@@ -732,32 +711,79 @@ body:has(.ms-studio) {
     -webkit-overflow-scrolling: touch;
   }
 
-  .ms-studio .ms-live-preview {
+  /* Editorial Split: remove Studio preview scaling */
+  .ms-studio .ms-live-preview:has(.es-workspace) {
     position: relative;
     width: 100%;
+    min-width: 0;
     min-height: 100%;
     height: auto;
     zoom: 1 !important;
+    contain: none !important;
+    isolation: auto;
     overflow: visible;
-    contain: none;
   }
 
-  .ms-studio .ms-live-preview .es-workspace {
+  /* Make the theme a natural-flow document */
+  .ms-studio .ms-live-preview:has(.es-workspace) .es-workspace {
     position: relative;
     width: 100%;
-    min-height: 100%;
-    height: auto;
-    overflow: visible;
+    min-width: 0;
+    min-height: 100dvh;
+    height: auto !important;
+    overflow: visible !important;
   }
 
-  .ms-studio .ms-live-preview .es-window-layer {
-    position: absolute !important;
-    inset: 65px 8px 8px !important;
+  .ms-studio .ms-live-preview:has(.es-workspace) .es-desktop {
+    position: relative;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100%;
+    min-width: 0;
+    min-height: 100dvh;
+    height: auto !important;
+    overflow: visible !important;
+    padding-bottom: 24px !important;
   }
 
+  /* Keep hero content in normal flow */
+  .ms-studio .ms-live-preview:has(.es-workspace) .es-hero {
+    position: relative;
+    flex: 0 0 auto !important;
+    width: 100%;
+  }
+
+  /* Navigation must follow portfolio content */
+  .ms-studio .ms-live-preview:has(.es-workspace) .es-dock {
+    position: relative !important;
+    inset: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    translate: none !important;
+    transform: none;
+
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    flex: 0 0 auto !important;
+
+    width: min(420px, calc(100% - 32px));
+    max-width: calc(100% - 32px);
+    margin: 24px auto 24px;
+  }
+
+  /* Keep Studio buttons outside preview scrolling */
   .ms-studio .ms-bottom {
     position: relative;
-    flex-shrink: 0;
     z-index: 30;
+    flex-shrink: 0;
+  }
+
+  .ms-studio .ms-header,
+  .ms-studio .ms-tabs,
+  .ms-studio .ms-save-status {
+    position: relative;
+    z-index: 30;
+    flex-shrink: 0;
   }
 }
