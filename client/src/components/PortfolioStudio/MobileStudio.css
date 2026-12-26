@@ -1,3 +1,4 @@
+
 /* DEVFOLIO-AI — MOBILE PORTFOLIO STUDIO */
 
 html:has(.ms-studio),
@@ -684,15 +685,13 @@ body:has(.ms-studio) {
   }
 }
 
-
 /* ==========================================
    EDITORIAL SPLIT — MOBILE STUDIO PREVIEW
-   Scoped to Mobile Portfolio Studio only
+   Scoped to Editorial Split only
 ========================================== */
 
 @media (max-width: 768px) {
 
-  /* Keep Studio layout and action bar stable */
   .ms-studio {
     height: 100dvh;
     overflow: hidden;
@@ -711,8 +710,7 @@ body:has(.ms-studio) {
     -webkit-overflow-scrolling: touch;
   }
 
-  /* Editorial Split: remove Studio preview scaling */
-  .ms-studio .ms-live-preview:has(.es-workspace) {
+  .ms-studio .ms-live-preview.ms-editorial-preview {
     position: relative;
     width: 100%;
     min-width: 0;
@@ -724,8 +722,7 @@ body:has(.ms-studio) {
     overflow: visible;
   }
 
-  /* Make the theme a natural-flow document */
-  .ms-studio .ms-live-preview:has(.es-workspace) .es-workspace {
+  .ms-studio .ms-editorial-preview .es-workspace {
     position: relative;
     width: 100%;
     min-width: 0;
@@ -734,7 +731,7 @@ body:has(.ms-studio) {
     overflow: visible !important;
   }
 
-  .ms-studio .ms-live-preview:has(.es-workspace) .es-desktop {
+  .ms-studio .ms-editorial-preview .es-desktop {
     position: relative;
     display: flex !important;
     flex-direction: column !important;
@@ -746,44 +743,22 @@ body:has(.ms-studio) {
     padding-bottom: 24px !important;
   }
 
-  /* Keep hero content in normal flow */
-  .ms-studio .ms-live-preview:has(.es-workspace) .es-hero {
+  .ms-studio .ms-editorial-preview .es-hero {
     position: relative;
     flex: 0 0 auto !important;
     width: 100%;
   }
 
-  /* Navigation must follow portfolio content */
-  .ms-studio .ms-live-preview:has(.es-workspace) .es-dock {
+  .ms-studio .ms-editorial-preview .es-dock {
     position: relative !important;
     inset: auto !important;
-    left: auto !important;
-    right: auto !important;
-    bottom: auto !important;
     translate: none !important;
-    transform: none;
-
+    transform: none !important;
     display: grid !important;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     flex: 0 0 auto !important;
-
     width: min(420px, calc(100% - 32px));
     max-width: calc(100% - 32px);
-    margin: 24px auto 24px;
-  }
-
-  /* Keep Studio buttons outside preview scrolling */
-  .ms-studio .ms-bottom {
-    position: relative;
-    z-index: 30;
-    flex-shrink: 0;
-  }
-
-  .ms-studio .ms-header,
-  .ms-studio .ms-tabs,
-  .ms-studio .ms-save-status {
-    position: relative;
-    z-index: 30;
-    flex-shrink: 0;
+    margin: 24px auto;
   }
 }

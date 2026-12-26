@@ -1,3 +1,4 @@
+
 import { useEffect, useRef, useState, lazy, Suspense } from "react";
 
 import {
@@ -94,8 +95,10 @@ export default function MobileStudio({
   const handleSave = () => {
     if (saving || loadFailed) return;
 
-    if (!portfolio.fullName?.trim() ||
-        !portfolio.username?.trim()) {
+    if (
+      !portfolio.fullName?.trim() ||
+      !portfolio.username?.trim()
+    ) {
       openSection("profile");
     }
 
@@ -105,8 +108,10 @@ export default function MobileStudio({
   const handlePublish = () => {
     if (saving || loadFailed) return;
 
-    if (!portfolio.fullName?.trim() ||
-        !portfolio.username?.trim()) {
+    if (
+      !portfolio.fullName?.trim() ||
+      !portfolio.username?.trim()
+    ) {
       openSection("profile");
     }
 
@@ -388,7 +393,13 @@ export default function MobileStudio({
             </button>
           </div>
         ) : (
-          <div className="ms-live-preview">
+          <div
+            className={`ms-live-preview ${
+              portfolio.theme === "editorial-split"
+                ? "ms-editorial-preview"
+                : ""
+            }`}
+          >
             <Suspense
               fallback={
                 <div className="ms-preview-loading">
@@ -444,4 +455,5 @@ export default function MobileStudio({
 
     </div>
   );
-}   
+}
+  
