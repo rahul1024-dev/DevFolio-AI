@@ -2256,11 +2256,13 @@ const handleDeletionError = (res, error) => {
     });
   }
 
-  console.error(
-    "Account deletion error:",
-    error.name
-  );
-
+  console.error("Account deletion error:", {
+  name: error?.name,
+  message: error?.message,
+  code: error?.code,
+  status: error?.status,
+  stack: error?.stack,
+});
   return res.status(500).json({
     success: false,
     message:
@@ -2291,18 +2293,26 @@ export const requestAccountDeletionOTP = async (
         otp: challenge.otp,
       });
 
-    } catch {
-      throw Object.assign(
-        new Error(
-          "Unable to send deletion code. Please try again shortly."
-        ),
-        {
-          status: 503,
-          code: "DELETION_OTP_DELIVERY_FAILED",
-          retryAfter: challenge.resendAfter,
-        }
-      );
+    } catch (mailError) {
+  console.error("Account deletion email delivery failed:", {
+    name: mailError?.name,
+    message: mailError?.message,
+    code: mailError?.code,
+    responseCode: mailError?.responseCode,
+    command: mailError?.command,
+  });
+
+  throw Object.assign(
+    new Error(
+      "Unable to send deletion code. Please try again shortly."
+    ),
+    {
+      status: 503,
+      code: "DELETION_OTP_DELIVERY_FAILED",
+      retryAfter: challenge.resendAfter,
     }
+  );
+}
 
     /* NEVER RETURN RAW OTP */
 
