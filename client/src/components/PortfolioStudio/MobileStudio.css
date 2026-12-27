@@ -1,4 +1,5 @@
 
+
 /* DEVFOLIO-AI — MOBILE PORTFOLIO STUDIO */
 
 html:has(.ms-studio),
@@ -685,328 +686,58 @@ body:has(.ms-studio) {
   }
 }
 
-
 /* ==========================================
-   EDITORIAL SPLIT — DEVICE PREVIEW
-   Studio only. Other themes unchanged.
+   EDITORIAL SPLIT — STUDIO LIVE PREVIEW
+   No device selector. Published portfolio is untouched.
 ========================================== */
 
-.ms-editorial-preview {
-  zoom: 1 !important;
-  contain: none !important;
-  overflow: visible !important;
-  isolation: auto !important;
-  min-height: 100%;
-}
-
-.ms-editorial-toolbar {
-  position: sticky;
-  top: 0;
-  z-index: 30;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-  padding: 14px;
-  background: #111111;
-  border-bottom: 1px solid #303030;
-}
-
-.ms-editorial-toolbar > div:first-child {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.ms-editorial-toolbar strong {
-  font-size: 14px;
-  color: #ffffff;
-}
-
-.ms-editorial-toolbar small {
-  font-size: 11px;
-  color: #999999;
-}
-
-.ms-editorial-switch {
-  display: flex;
-  gap: 5px;
-  padding: 4px;
-  background: #202020;
-  border: 1px solid #383838;
-  border-radius: 11px;
-}
-
-.ms-editorial-switch button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  min-height: 38px;
-  padding: 8px 13px;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  background: transparent;
-  color: #bbbbbb;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.ms-editorial-switch button.active {
-  background: #eeeeee;
-  color: #111111;
-}
-
-.ms-editorial-zoom {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 14px;
-  background: #151515;
-  border-bottom: 1px solid #292929;
-}
-
-.ms-editorial-zoom > span,
-.ms-editorial-zoom > div {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.ms-editorial-zoom > span {
-  color: #eeeeee;
-  font-size: 12px;
-}
-
-.ms-editorial-zoom button {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border: 1px solid #383838;
-  border-radius: 8px;
-  background: #222222;
-  color: #ffffff;
-}
-
-.ms-editorial-zoom strong {
-  min-width: 44px;
-  color: #ffffff;
-  text-align: center;
-  font-size: 12px;
-}
-
-.ms-editorial-stage {
-  width: 100%;
-  min-width: 0;
-  overflow: hidden;
-}
-
-.ms-editorial-stage-mobile {
+.ms-studio .ms-editorial-scroll {
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
   padding: 0;
 }
 
-.ms-editorial-stage-mobile .ms-editorial-preview,
-.ms-editorial-stage-mobile .es-workspace,
-.ms-editorial-stage-mobile .es-desktop {
+.ms-studio .ms-editorial-preview {
   width: 100%;
   min-width: 0;
   min-height: 100%;
+  height: auto;
+  zoom: 1;
+  contain: none;
+  overflow: visible;
 }
 
-/* DESKTOP MODE */
-
-.ms-editorial-stage-desktop {
-  overflow-x: auto;
-  overflow-y: hidden;
-  padding: 20px 0 30px;
-  -webkit-overflow-scrolling: touch;
+.ms-studio .ms-editorial-stage {
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+  height: auto;
+  overflow: visible;
 }
-
-.ms-editorial-desktop-canvas {
-  width: 1200px;
-  min-width: 1200px;
-  transform: scale(var(--editorial-zoom, 0.65));
-  transform-origin: top left;
-  margin-bottom: calc((var(--editorial-zoom, 0.65) - 1) * 900px);
-}
-
-/*
-  Restore desktop layout rules inside the
-  desktop preview, even on a phone screen.
-*/
-
-.ms-editorial-stage-desktop .es-workspace {
-  width: 1200px !important;
-  min-width: 1200px !important;
-  min-height: 900px !important;
-  height: auto !important;
-  overflow: visible !important;
-}
-
-.ms-editorial-stage-desktop .es-desktop {
-  display: flex !important;
-  flex-direction: column !important;
-  width: 1200px !important;
-  min-width: 1200px !important;
-  min-height: 900px !important;
-  height: 900px !important;
-  overflow: hidden !important;
-  padding-bottom: 0 !important;
-}
-
-.ms-editorial-stage-desktop .es-hero {
-  display: grid !important;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr) !important;
-  width: min(1320px, 86%) !important;
-  gap: 7vw !important;
-  padding: 0 !important;
-  margin: auto !important;
-  text-align: left !important;
-}
-
-.ms-editorial-stage-desktop .es-hero-copy {
-  text-align: left !important;
-}
-
-.ms-editorial-stage-desktop .es-profile-area {
-  width: 100% !important;
-  max-width: 380px !important;
-  margin: 0 !important;
-}
-
-.ms-editorial-stage-desktop .es-dock {
-  position: absolute !important;
-  left: 50% !important;
-  bottom: 24px !important;
-  inset: auto auto 24px 50% !important;
-  translate: -50% 0 !important;
-  transform: none !important;
-  display: flex !important;
-  width: auto !important;
-  max-width: none !important;
-  margin: 0 !important;
-}
-
-.ms-editorial-stage-desktop .es-topbar {
-  min-height: 60px !important;
-  height: 60px !important;
-}
-
-/* MOBILE MODE */
-
-.ms-editorial-stage-mobile .es-workspace {
-  width: 100% !important;
-  min-height: 100dvh !important;
-  height: auto !important;
-  overflow: visible !important;
-}
-
-.ms-editorial-stage-mobile .es-desktop {
-  display: flex !important;
-  flex-direction: column !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  min-height: 100dvh !important;
-  height: auto !important;
-  overflow: visible !important;
-  padding-bottom: 24px !important;
-}
-
-.ms-editorial-stage-mobile .es-hero {
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) !important;
-  width: 100% !important;
-  gap: 28px !important;
-  padding: 32px 22px 26px !important;
-  margin: 0 auto !important;
-}
-
-.ms-editorial-stage-mobile .es-dock {
-  position: relative !important;
-  inset: auto !important;
-  left: auto !important;
-  bottom: auto !important;
-  translate: none !important;
-  transform: none !important;
-  display: grid !important;
-  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-  flex: 0 0 auto !important;
-  width: min(420px, calc(100% - 32px)) !important;
-  max-width: calc(100% - 32px) !important;
-  margin: 24px auto !important;
-}
-
-/* SMALL PHONES */
-
-@media (max-width: 420px) {
-  .ms-editorial-toolbar {
-    align-items: stretch;
-  }
-
-  .ms-editorial-switch {
-    width: 100%;
-  }
-
-  .ms-editorial-switch button {
-    flex: 1;
-  }
-
-  .ms-editorial-zoom {
-    flex-wrap: wrap;
-  }
-}
-
-/* ==========================================
-   EDITORIAL SPLIT — MOBILE PREVIEW SCROLL FIX
-========================================== */
 
 @media (max-width: 768px) {
-
-  .ms-studio .ms-editorial-mobile {
-    overflow-x: auto !important;
-    overflow-y: auto !important;
-    -webkit-overflow-scrolling: touch;
-    overscroll-behavior: contain;
-    touch-action: pan-x pan-y;
-    scrollbar-width: thin;
+  /*
+    Scale the preview down while keeping its visual width aligned
+    with the phone viewport. The preview remains naturally scrollable.
+  */
+  .ms-studio .ms-editorial-preview {
+    width: 125%;
+    min-width: 125%;
+    min-height: 125%;
+    zoom: 0.8;
   }
 
-  .ms-studio .ms-editorial-mobile .ms-live-preview {
+  .ms-studio .ms-editorial-stage,
+  .ms-studio .ms-editorial-stage .es-workspace,
+  .ms-studio .ms-editorial-stage .es-desktop {
     width: 100%;
     min-width: 0;
     height: auto;
-    min-height: 100%;
-    overflow: visible !important;
+    min-height: 0;
+    overflow: visible;
   }
-
-  .ms-studio .ms-editorial-stage-mobile {
-    width: 100%;
-    min-width: 0;
-    height: auto;
-    min-height: 100%;
-    overflow: visible !important;
-  }
-
-  .ms-studio .ms-editorial-stage-mobile .es-workspace,
-  .ms-studio .ms-editorial-stage-mobile .es-desktop {
-    width: 100% !important;
-    min-width: 0 !important;
-    height: auto !important;
-    min-height: 100dvh !important;
-    overflow: visible !important;
-  }
-
-  .ms-studio .ms-editorial-stage-mobile .es-hero {
-    flex-shrink: 0;
-  }
-
-  .ms-studio .ms-editorial-stage-mobile .es-dock {
-    position: relative !important;
-    flex-shrink: 0;
-    margin-bottom: 35px !important;
-  }
-
 }

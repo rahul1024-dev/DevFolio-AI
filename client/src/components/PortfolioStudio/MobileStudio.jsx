@@ -17,10 +17,6 @@ import {
   FaEye,
   FaSave,
   FaChevronRight,
-  FaDesktop,
-  FaMobileAlt,
-  FaMinus,
-  FaPlus,
 } from "react-icons/fa";
 
 import "./MobileStudio.css";
@@ -61,8 +57,6 @@ export default function MobileStudio({
   onRetry,
 }) {
   const [screen, setScreen] = useState("sections");
-  const [editorialMode, setEditorialMode] = useState("mobile");
-  const [desktopZoom, setDesktopZoom] = useState(0.65);
   const scrollRef = useRef(null);
 
   const isEditorial = portfolio.theme === "editorial-split";
@@ -81,7 +75,7 @@ export default function MobileStudio({
       scrollRef.current.scrollTop = 0;
       scrollRef.current.scrollLeft = 0;
     }
-  }, [screen, activeSection, editorialMode]);
+  }, [screen, activeSection]);
 
   const openSection = (key) => {
     if (saving || loadFailed) return;
@@ -228,7 +222,7 @@ export default function MobileStudio({
           screen === "preview" ? "ms-preview-scroll" : ""
         } ${
           screen === "preview" && isEditorial
-            ? `ms-editorial-${editorialMode} ms-editorial-scroll`
+            ? "ms-editorial-scroll"
             : ""
         }`}
         ref={scrollRef}
@@ -359,113 +353,21 @@ export default function MobileStudio({
               isEditorial ? "ms-editorial-preview" : ""
             }`}
           >
-
-            {isEditorial && (
-              <div className="ms-editorial-toolbar">
-                <div>
-                  <strong>Editorial Split Preview</strong>
-                  <small>Choose your preview device</small>
-                </div>
-
-                <div className="ms-editorial-switch">
-                  <button
-                    type="button"
-                    className={
-                      editorialMode === "desktop" ? "active" : ""
-                    }
-                    onClick={() => setEditorialMode("desktop")}
-                  >
-                    <FaDesktop />
-                    Desktop
-                  </button>
-
-                  <button
-                    type="button"
-                    className={
-                      editorialMode === "mobile" ? "active" : ""
-                    }
-                    onClick={() => setEditorialMode("mobile")}
-                  >
-                    <FaMobileAlt />
-                    Mobile
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {isEditorial && editorialMode === "desktop" && (
-              <div className="ms-editorial-zoom">
-                <span>
-                  <FaDesktop /> Desktop Preview
-                </span>
-
-                <div>
-                  <button
-                    type="button"
-                    aria-label="Zoom out"
-                    onClick={() =>
-                      setDesktopZoom((value) =>
-                        Math.max(0.35, +(value - 0.05).toFixed(2))
-                      )
-                    }
-                  >
-                    <FaMinus />
-                  </button>
-
-                  <strong>{Math.round(desktopZoom * 100)}%</strong>
-
-                  <button
-                    type="button"
-                    aria-label="Zoom in"
-                    onClick={() =>
-                      setDesktopZoom((value) =>
-                        Math.min(1, +(value + 0.05).toFixed(2))
-                      )
-                    }
-                  >
-                    <FaPlus />
-                  </button>
-                </div>
-              </div>
-            )}
-
-            <div
-              className={
-                isEditorial
-                  ? `ms-editorial-stage ms-editorial-stage-${editorialMode}`
-                  : ""
-              }
-            >
-              <div
-                className={
-                  isEditorial && editorialMode === "desktop"
-                    ? "ms-editorial-desktop-canvas"
-                    : ""
-                }
-                style={
-                  isEditorial && editorialMode === "desktop"
-                    ? {
-                        "--editorial-zoom": desktopZoom,
-                      }
-                    : undefined
+            <div className={isEditorial ? "ms-editorial-stage" : ""}>
+              <Suspense
+                fallback={
+                  <div className="ms-preview-loading">
+                    Loading your portfolio...
+                  </div>
                 }
               >
-                <Suspense
-                  fallback={
-                    <div className="ms-preview-loading">
-                      Loading your portfolio...
-                    </div>
-                  }
-                >
-                  <PortfolioPreview
-                    key={portfolio.theme}
-                    portfolio={portfolio}
-                    demo={false}
-                  />
-                </Suspense>
-              </div>
+                <PortfolioPreview
+                  key={portfolio.theme}
+                  portfolio={portfolio}
+                  demo={false}
+                />
+              </Suspense>
             </div>
-
           </div>
         )}
       </main>
