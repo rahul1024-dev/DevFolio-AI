@@ -1,5 +1,4 @@
 
-
 import { useEffect, useRef, useState, lazy, Suspense } from "react";
 
 import {
@@ -80,6 +79,7 @@ export default function MobileStudio({
   useEffect(() => {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = 0;
+      scrollRef.current.scrollLeft = 0;
     }
   }, [screen, activeSection, editorialMode]);
 
@@ -228,7 +228,7 @@ export default function MobileStudio({
           screen === "preview" ? "ms-preview-scroll" : ""
         } ${
           screen === "preview" && isEditorial
-            ? `ms-editorial-${editorialMode}`
+            ? `ms-editorial-${editorialMode} ms-editorial-scroll`
             : ""
         }`}
         ref={scrollRef}
@@ -505,3 +505,4 @@ export default function MobileStudio({
     </div>
   );
 }
+

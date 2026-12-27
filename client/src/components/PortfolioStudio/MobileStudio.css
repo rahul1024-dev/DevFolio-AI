@@ -958,3 +958,55 @@ body:has(.ms-studio) {
     flex-wrap: wrap;
   }
 }
+
+/* ==========================================
+   EDITORIAL SPLIT — MOBILE PREVIEW SCROLL FIX
+========================================== */
+
+@media (max-width: 768px) {
+
+  .ms-studio .ms-editorial-mobile {
+    overflow-x: auto !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    touch-action: pan-x pan-y;
+    scrollbar-width: thin;
+  }
+
+  .ms-studio .ms-editorial-mobile .ms-live-preview {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 100%;
+    overflow: visible !important;
+  }
+
+  .ms-studio .ms-editorial-stage-mobile {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 100%;
+    overflow: visible !important;
+  }
+
+  .ms-studio .ms-editorial-stage-mobile .es-workspace,
+  .ms-studio .ms-editorial-stage-mobile .es-desktop {
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 100dvh !important;
+    overflow: visible !important;
+  }
+
+  .ms-studio .ms-editorial-stage-mobile .es-hero {
+    flex-shrink: 0;
+  }
+
+  .ms-studio .ms-editorial-stage-mobile .es-dock {
+    position: relative !important;
+    flex-shrink: 0;
+    margin-bottom: 35px !important;
+  }
+
+}
