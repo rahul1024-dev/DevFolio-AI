@@ -1,4 +1,5 @@
 
+
 import { useEffect, useRef, useState, lazy, Suspense } from "react";
 
 import {
@@ -17,6 +18,10 @@ import {
   FaEye,
   FaSave,
   FaChevronRight,
+  FaDesktop,
+  FaMobileAlt,
+  FaMinus,
+  FaPlus,
 } from "react-icons/fa";
 
 import "./MobileStudio.css";
@@ -57,7 +62,11 @@ export default function MobileStudio({
   onRetry,
 }) {
   const [screen, setScreen] = useState("sections");
+  const [editorialMode, setEditorialMode] = useState("mobile");
+  const [desktopZoom, setDesktopZoom] = useState(0.65);
   const scrollRef = useRef(null);
+
+  const isEditorial = portfolio.theme === "editorial-split";
 
   const allSections = [
     ...sections,
@@ -65,19 +74,17 @@ export default function MobileStudio({
   ];
 
   const sectionName =
-    allSections.find(
-      ([key]) => key === activeSection
-    )?.[1] || "Profile";
+    allSections.find(([key]) => key === activeSection)?.[1] ||
+    "Profile";
 
   useEffect(() => {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = 0;
     }
-  }, [screen, activeSection]);
+  }, [screen, activeSection, editorialMode]);
 
   const openSection = (key) => {
     if (saving || loadFailed) return;
-
     setActiveSection(key);
     setScreen("editor");
   };
@@ -100,6 +107,7 @@ export default function MobileStudio({
       !portfolio.username?.trim()
     ) {
       openSection("profile");
+      return;
     }
 
     onSave();
@@ -113,6 +121,7 @@ export default function MobileStudio({
       !portfolio.username?.trim()
     ) {
       openSection("profile");
+      return;
     }
 
     onPublish();
@@ -130,8 +139,6 @@ export default function MobileStudio({
 
   return (
     <div className="ms-studio">
-
-      {/* HEADER */}
 
       <header className="ms-header">
         <button
@@ -154,23 +161,15 @@ export default function MobileStudio({
         </div>
 
         <span className="ms-status">
-          {portfolio.published
-            ? "Published"
-            : "Draft"}
+          {portfolio.published ? "Published" : "Draft"}
         </span>
       </header>
-
-      {/* EDITOR / PREVIEW */}
 
       {!loadFailed && (
         <div className="ms-tabs">
           <button
             type="button"
-            className={
-              screen !== "preview"
-                ? "ms-tab-active"
-                : ""
-            }
+            className={screen !== "preview" ? "ms-tab-active" : ""}
             onClick={() => setScreen("sections")}
             disabled={saving}
           >
@@ -180,11 +179,7 @@ export default function MobileStudio({
 
           <button
             type="button"
-            className={
-              screen === "preview"
-                ? "ms-tab-active"
-                : ""
-            }
+            className={screen === "preview" ? "ms-tab-active" : ""}
             onClick={() => setScreen("preview")}
             disabled={saving}
           >
@@ -194,26 +189,15 @@ export default function MobileStudio({
         </div>
       )}
 
-      {/* SAVE STATUS */}
-
-      <div
-        className="ms-save-status"
-        role="status"
-      >
+      <div className="ms-save-status" role="status">
         <span />
         {statusText}
       </div>
 
-      {/* NOTIFICATION */}
-
       {notice && (
         <div
           className={`ms-notice ms-notice-${notice.type}`}
-          role={
-            notice.type === "error"
-              ? "alert"
-              : "status"
-          }
+          role={notice.type === "error" ? "alert" : "status"}
         >
           <div>
             {notice.message}
@@ -239,12 +223,12 @@ export default function MobileStudio({
         </div>
       )}
 
-      {/* SCROLLABLE CONTENT */}
-
       <main
         className={`ms-scroll ${
-          screen === "preview"
-            ? "ms-preview-scroll"
+          screen === "preview" ? "ms-preview-scroll" : ""
+        } ${
+          screen === "preview" && isEditorial
+            ? `ms-editorial-${editorialMode}`
             : ""
         }`}
         ref={scrollRef}
@@ -254,29 +238,19 @@ export default function MobileStudio({
         {loadFailed ? (
           <div className="ms-error">
             <h2>Unable to load portfolio</h2>
+            <p>Please retry or return to your library.</p>
 
-            <p>
-              Please retry or return to your library.
-            </p>
-
-            <button
-              type="button"
-              onClick={onRetry}
-            >
+            <button type="button" onClick={onRetry}>
               Try again
             </button>
 
-            <button
-              type="button"
-              onClick={onLibrary}
-            >
+            <button type="button" onClick={onLibrary}>
               My Portfolios
             </button>
           </div>
+
         ) : screen === "sections" ? (
           <div className="ms-overview">
-
-            {/* PROGRESS */}
 
             <section className="ms-progress-card">
               <div className="ms-progress-heading">
@@ -296,11 +270,7 @@ export default function MobileStudio({
                 aria-valuemax={100}
                 aria-valuenow={progress}
               >
-                <div
-                  style={{
-                    width: `${progress}%`,
-                  }}
-                />
+                <div style={{ width: `${progress}%` }} />
               </div>
 
               <p>
@@ -309,57 +279,49 @@ export default function MobileStudio({
               </p>
             </section>
 
-            {/* SECTION LIST */}
-
             <div className="ms-section-heading">
               <h2>Edit your portfolio</h2>
               <span>09 SECTIONS</span>
             </div>
 
             <div className="ms-section-list">
-              {allSections.map(
-                ([key, label, done]) => {
-                  const Icon =
-                    SECTION_ICONS[key] || FaFileAlt;
+              {allSections.map(([key, label, done]) => {
+                const Icon = SECTION_ICONS[key] || FaFileAlt;
 
-                  return (
-                    <button
-                      type="button"
-                      key={key}
-                      className="ms-section-button"
-                      onClick={() => openSection(key)}
-                      disabled={saving}
-                    >
-                      <span className="ms-section-icon">
-                        <Icon />
-                      </span>
+                return (
+                  <button
+                    type="button"
+                    key={key}
+                    className="ms-section-button"
+                    onClick={() => openSection(key)}
+                    disabled={saving}
+                  >
+                    <span className="ms-section-icon">
+                      <Icon />
+                    </span>
 
-                      <span className="ms-section-info">
-                        <strong>{label}</strong>
+                    <span className="ms-section-info">
+                      <strong>{label}</strong>
+                      <small>
+                        {key === "themes"
+                          ? "Customize appearance"
+                          : done
+                          ? "Content added"
+                          : "Add your details"}
+                      </small>
+                    </span>
 
-                        <small>
-                          {key === "themes"
-                            ? "Customize appearance"
-                            : done
-                            ? "Content added"
-                            : "Add your details"}
-                        </small>
-                      </span>
-
-                      {done && (
-                        <FaCheck
-                          className="ms-completed"
-                          aria-label="Content added"
-                        />
-                      )}
-
-                      <FaChevronRight
-                        className="ms-chevron"
+                    {done && (
+                      <FaCheck
+                        className="ms-completed"
+                        aria-label="Content added"
                       />
-                    </button>
-                  );
-                }
-              )}
+                    )}
+
+                    <FaChevronRight className="ms-chevron" />
+                  </button>
+                );
+              })}
             </div>
 
             <button
@@ -373,11 +335,9 @@ export default function MobileStudio({
               <FaArrowRight />
             </button>
           </div>
+
         ) : screen === "editor" ? (
-          <div
-            className="ms-editor-content"
-            key={activeSection}
-          >
+          <div className="ms-editor-content" key={activeSection}>
             <fieldset disabled={saving}>
               {renderEditor()}
             </fieldset>
@@ -392,32 +352,123 @@ export default function MobileStudio({
               Done — Back to sections
             </button>
           </div>
+
         ) : (
           <div
             className={`ms-live-preview ${
-              portfolio.theme === "editorial-split"
-                ? "ms-editorial-preview"
-                : ""
+              isEditorial ? "ms-editorial-preview" : ""
             }`}
           >
-            <Suspense
-              fallback={
-                <div className="ms-preview-loading">
-                  Loading your portfolio...
+
+            {isEditorial && (
+              <div className="ms-editorial-toolbar">
+                <div>
+                  <strong>Editorial Split Preview</strong>
+                  <small>Choose your preview device</small>
                 </div>
+
+                <div className="ms-editorial-switch">
+                  <button
+                    type="button"
+                    className={
+                      editorialMode === "desktop" ? "active" : ""
+                    }
+                    onClick={() => setEditorialMode("desktop")}
+                  >
+                    <FaDesktop />
+                    Desktop
+                  </button>
+
+                  <button
+                    type="button"
+                    className={
+                      editorialMode === "mobile" ? "active" : ""
+                    }
+                    onClick={() => setEditorialMode("mobile")}
+                  >
+                    <FaMobileAlt />
+                    Mobile
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {isEditorial && editorialMode === "desktop" && (
+              <div className="ms-editorial-zoom">
+                <span>
+                  <FaDesktop /> Desktop Preview
+                </span>
+
+                <div>
+                  <button
+                    type="button"
+                    aria-label="Zoom out"
+                    onClick={() =>
+                      setDesktopZoom((value) =>
+                        Math.max(0.35, +(value - 0.05).toFixed(2))
+                      )
+                    }
+                  >
+                    <FaMinus />
+                  </button>
+
+                  <strong>{Math.round(desktopZoom * 100)}%</strong>
+
+                  <button
+                    type="button"
+                    aria-label="Zoom in"
+                    onClick={() =>
+                      setDesktopZoom((value) =>
+                        Math.min(1, +(value + 0.05).toFixed(2))
+                      )
+                    }
+                  >
+                    <FaPlus />
+                  </button>
+                </div>
+              </div>
+            )}
+
+            <div
+              className={
+                isEditorial
+                  ? `ms-editorial-stage ms-editorial-stage-${editorialMode}`
+                  : ""
               }
             >
-              <PortfolioPreview
-                key={portfolio.theme}
-                portfolio={portfolio}
-                demo={false}
-              />
-            </Suspense>
+              <div
+                className={
+                  isEditorial && editorialMode === "desktop"
+                    ? "ms-editorial-desktop-canvas"
+                    : ""
+                }
+                style={
+                  isEditorial && editorialMode === "desktop"
+                    ? {
+                        "--editorial-zoom": desktopZoom,
+                      }
+                    : undefined
+                }
+              >
+                <Suspense
+                  fallback={
+                    <div className="ms-preview-loading">
+                      Loading your portfolio...
+                    </div>
+                  }
+                >
+                  <PortfolioPreview
+                    key={portfolio.theme}
+                    portfolio={portfolio}
+                    demo={false}
+                  />
+                </Suspense>
+              </div>
+            </div>
+
           </div>
         )}
       </main>
-
-      {/* BOTTOM ACTIONS */}
 
       {!loadFailed && (
         <footer className="ms-bottom">
@@ -428,7 +479,6 @@ export default function MobileStudio({
             disabled={saving}
           >
             <FaSave />
-
             {saveOperation === "save"
               ? "Saving..."
               : portfolio.published
@@ -447,7 +497,6 @@ export default function MobileStudio({
               : portfolio.published
               ? "Update Live"
               : "Publish"}
-
             <FaArrowRight />
           </button>
         </footer>
@@ -456,4 +505,3 @@ export default function MobileStudio({
     </div>
   );
 }
-  
