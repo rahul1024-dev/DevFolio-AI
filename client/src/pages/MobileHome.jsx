@@ -1,8 +1,12 @@
 
 
+
+
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { Canvas } from "@react-three/fiber";
+import { Environment, Float } from "@react-three/drei";
 
 import {
   FaArrowRight,
@@ -20,6 +24,75 @@ import {
 } from "react-icons/fa";
 
 import "./MobileHome.css";
+
+
+/* Lightweight mobile version of the DevFolio crystal sculpture. */
+function MobileSculpture() {
+  const reducedMotion = useReducedMotion();
+
+  return (
+    <div className="dfm-visual" aria-label="Floating abstract crystal sculpture">
+      <div className="dfm-visual-halo" aria-hidden="true" />
+      <div className="dfm-visual-ring dfm-visual-ring-one" aria-hidden="true" />
+      <div className="dfm-visual-ring dfm-visual-ring-two" aria-hidden="true" />
+      <Canvas
+        camera={{ position: [0, 0, 5.4], fov: 39 }}
+        dpr={[1, 1.15]}
+        gl={{ antialias: true, alpha: true, powerPreference: "low-power" }}
+        performance={{ min: 0.65 }}
+      >
+        <ambientLight intensity={0.75} />
+        <directionalLight position={[3, 4, 5]} intensity={1.8} />
+        <directionalLight position={[-4, 1, 3]} intensity={1.05} color="#cbd5e1" />
+        <pointLight position={[0, -2, -2]} intensity={0.7} color="#ffffff" />
+        <Environment preset="studio" />
+        <Float
+          speed={reducedMotion ? 0 : 0.45}
+          rotationIntensity={reducedMotion ? 0 : 0.1}
+          floatIntensity={reducedMotion ? 0 : 0.08}
+        >
+          <group rotation={[0.25, 0.4, -0.16]}>
+            <mesh scale={[1, 1.12, 0.84]}>
+              <icosahedronGeometry args={[1.05, 1]} />
+              <meshPhysicalMaterial
+                color="#dce7f2"
+                metalness={0.68}
+                roughness={0.19}
+                clearcoat={1}
+                clearcoatRoughness={0.1}
+                transmission={0.08}
+                thickness={1.1}
+              />
+            </mesh>
+            <mesh scale={[0.5, 0.56, 0.42]}>
+              <octahedronGeometry args={[1, 0]} />
+              <meshBasicMaterial color="#ffffff" transparent opacity={0.13} />
+            </mesh>
+          </group>
+        </Float>
+        {[
+          [-1.28, 0.58, 0.05],
+          [1.24, 0.72, -0.08],
+          [1.2, -0.76, 0.12],
+          [-1.2, -0.82, -0.05],
+        ].map((position, index) => (
+          <Float
+            key={index}
+            speed={reducedMotion ? 0 : 0.5 + index * 0.08}
+            floatIntensity={reducedMotion ? 0 : 0.1}
+            rotationIntensity={reducedMotion ? 0 : 0.1}
+          >
+            <mesh position={position} rotation={[0.4 + index * 0.2, 0.3, 0.5]} scale={[0.13, 0.3, 0.13]}>
+              <octahedronGeometry args={[1, 0]} />
+              <meshPhysicalMaterial color="#e8eef5" metalness={0.72} roughness={0.18} clearcoat={1} />
+            </mesh>
+          </Float>
+        ))}
+      </Canvas>
+      <span className="dfm-visual-caption">CREATE · SHOWCASE · GROW</span>
+    </div>
+  );
+}
 
 const templates = [
   {
@@ -151,6 +224,13 @@ function MobileHome() {
           Create a professional portfolio
           that speaks for you.
         </motion.p>
+
+        <motion.div
+          className="dfm-visual-wrap"
+          {...reveal(0.2)}
+        >
+          <MobileSculpture />
+        </motion.div>
 
         <motion.div
           className="dfm-action"

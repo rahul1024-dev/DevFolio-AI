@@ -1,97 +1,133 @@
-
 import "./Hero.css";
 
+import { Suspense } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
-
+import { Canvas } from "@react-three/fiber";
+import {
+  Environment,
+  Float,
+  ContactShadows,
+  RoundedBox,
+} from "@react-three/drei";
 import {
   FaArrowRight,
-  FaFileAlt,
   FaGlobe,
-  FaComments,
-  FaRoute,
+  FaFileAlt,
   FaSearch,
-  FaUsers,
-  FaCheckCircle,
-  FaCode,
   FaLock,
+  FaCheckCircle,
+  FaBriefcase,
+  FaStar,
+  FaLayerGroup,
+  FaBolt,
 } from "react-icons/fa";
 
-/* ========================================
-   CAREER TOOLS
-======================================== */
+/* -----------------------------------------
+   ABSTRACT DEVFOLIO SCULPTURE
+----------------------------------------- */
 
-const tools = [
-  {
-    title: "Portfolio Studio",
-    description: "Create and publish your professional portfolio",
-    icon: FaGlobe,
-    available: true,
-  },
-  {
-    title: "Resume Builder",
-    description: "Create professional resumes",
-    icon: FaFileAlt,
-    available: false,
-  },
-  {
-    title: "Resume Analyzer",
-    description: "Get feedback to improve your resume",
-    icon: FaSearch,
-    available: false,
-  },
-  {
-    title: "Interview Practice",
-    description: "Prepare for your next opportunity",
-    icon: FaComments,
-    available: false,
-  },
-];
+function SculptureCore() {
+  return (
+    <group>
+      {/* Faceted floating crystal: a distinctive visual mark for DevFolio-AI */}
+      <Float speed={0.55} rotationIntensity={0.12} floatIntensity={0.12}>
+        <group rotation={[0.28, 0.42, -0.18]}>
+          <mesh scale={[1, 1.12, 0.82]}>
+            <icosahedronGeometry args={[1.02, 1]} />
+            <meshPhysicalMaterial
+              color="#dce7f2"
+              metalness={0.72}
+              roughness={0.16}
+              clearcoat={1}
+              clearcoatRoughness={0.08}
+              transmission={0.12}
+              thickness={1.4}
+              iridescence={0.28}
+              iridescenceIOR={1.35}
+            />
+          </mesh>
+          <mesh scale={[0.53, 0.59, 0.44]}>
+            <octahedronGeometry args={[1, 0]} />
+            <meshBasicMaterial color="#ffffff" transparent opacity={0.18} />
+          </mesh>
+        </group>
+      </Float>
 
-/* ========================================
-   WORKSPACE SIDEBAR
-======================================== */
+      {/* Orbiting crystal shards */}
+      {[
+        { position: [-1.28, 0.62, 0.08], rotation: [0.3, 0.5, 0.2], scale: [0.2, 0.48, 0.2] },
+        { position: [1.22, 0.78, -0.12], rotation: [0.8, 0.2, 0.6], scale: [0.16, 0.38, 0.16] },
+        { position: [1.3, -0.72, 0.18], rotation: [0.2, 0.9, 0.4], scale: [0.18, 0.42, 0.18] },
+        { position: [-1.18, -0.88, -0.08], rotation: [0.7, 0.4, 0.1], scale: [0.14, 0.34, 0.14] },
+      ].map((shard, index) => (
+        <Float key={index} speed={0.65 + index * 0.12} floatIntensity={0.18} rotationIntensity={0.12}>
+          <mesh position={shard.position} rotation={shard.rotation} scale={shard.scale}>
+            <octahedronGeometry args={[1, 0]} />
+            <meshPhysicalMaterial
+              color="#eef4fa"
+              metalness={0.78}
+              roughness={0.14}
+              clearcoat={1}
+              clearcoatRoughness={0.08}
+              emissive="#8c9aaa"
+              emissiveIntensity={0.12}
+            />
+          </mesh>
+        </Float>
+      ))}
 
-const sidebarItems = [
-  {
-    label: "Overview",
-    icon: FaGlobe,
-  },
-  {
-    label: "Portfolio Studio",
-    icon: FaCode,
-    active: true,
-  },
-  {
-    label: "Resume Builder",
-    icon: FaFileAlt,
-    upcoming: true,
-  },
-  {
-    label: "Resume Analyzer",
-    icon: FaSearch,
-    upcoming: true,
-  },
-  {
-    label: "Career Preparation",
-    icon: FaComments,
-    upcoming: true,
-  },
-  {
-    label: "Group Discussion",
-    icon: FaUsers,
-    upcoming: true,
-  },
-  {
-    label: "Career Roadmap",
-    icon: FaRoute,
-    upcoming: true,
-  },
-];
+      {/* Fine orbital rings */}
+      <Float speed={0.32} rotationIntensity={0.08} floatIntensity={0.04}>
+        <mesh rotation={[1.12, 0.22, 0.48]} scale={1.48}>
+          <torusGeometry args={[1.08, 0.012, 10, 180]} />
+          <meshBasicMaterial color="#f5f7fa" transparent opacity={0.68} />
+        </mesh>
+      </Float>
+      <Float speed={0.24} rotationIntensity={0.06} floatIntensity={0.03}>
+        <mesh rotation={[0.48, 1.1, -0.35]} scale={1.32}>
+          <torusGeometry args={[1.08, 0.008, 8, 180]} />
+          <meshBasicMaterial color="#8795a5" transparent opacity={0.48} />
+        </mesh>
+      </Float>
 
-/* ========================================
-   AVAILABLE TEMPLATES
-======================================== */
+      {/* Small glints */}
+      {[
+        [-1.58, 0.18, 0.1],
+        [1.55, 0.3, 0.08],
+        [0.98, -1.2, 0.1],
+        [-1.38, -0.92, 0.06],
+      ].map(([x, y, z], index) => (
+        <Float key={`glint-${index}`} speed={0.8 + index * 0.1} floatIntensity={0.16}>
+          <mesh position={[x, y, z]}>
+            <icosahedronGeometry args={[0.055, 1]} />
+            <meshBasicMaterial color="#ffffff" />
+          </mesh>
+        </Float>
+      ))}
+    </group>
+  );
+}
+
+function SculptureScene() {
+  return (
+    <Canvas
+      camera={{ position: [0, 0, 5.7], fov: 38 }}
+      dpr={[1, 1.5]}
+      gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+    >
+      <ambientLight intensity={0.65} />
+      <directionalLight position={[4, 5, 5]} intensity={2.1} />
+      <directionalLight position={[-4, 1, 3]} intensity={1.2} color="#bcbcbc" />
+      <pointLight position={[0, -2, -3]} intensity={1.1} color="#ffffff" />
+      <Suspense fallback={null}>
+        <Environment preset="studio" />
+        <SculptureCore />
+        <ContactShadows position={[0, -1.9, 0]} opacity={0.28} scale={5} blur={2.8} far={4} />
+      </Suspense>
+    </Canvas>
+  );
+}
 
 const templates = [
   "Emerald Tech",
@@ -101,21 +137,18 @@ const templates = [
   "Editorial Split",
 ];
 
-/* ========================================
-   HERO COMPONENT
-======================================== */
+const upcomingTools = [
+  { name: "AI Resume Builder", icon: FaFileAlt },
+  { name: "Resume Analyzer", icon: FaSearch },
+  { name: "Career Preparation", icon: FaBriefcase },
+];
 
 function Hero() {
   const navigate = useNavigate();
   const reducedMotion = useReducedMotion();
+  const isLoggedIn = Boolean(localStorage.getItem("token"));
 
-  const isLoggedIn = Boolean(
-    localStorage.getItem("token")
-  );
-
-  const start = () => {
-    navigate(isLoggedIn ? "/portfolio" : "/login");
-  };
+  const start = () => navigate(isLoggedIn ? "/portfolio" : "/login");
 
   const explore = () => {
     document.getElementById("features")?.scrollIntoView({
@@ -124,411 +157,177 @@ function Hero() {
     });
   };
 
-  return (
-    <section
-      className="hero"
-      id="hero"
-      aria-labelledby="hero-heading"
-    >
-      <div className="hero-container">
+  const reveal = {
+    hidden: { opacity: 0, y: reducedMotion ? 0 : 24 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: reducedMotion ? 0 : 0.8, ease: [0.22, 1, 0.36, 1] },
+    },
+  };
 
-        {/* HERO INTRODUCTION */}
+  return (
+    <section className="hero" id="hero">
+      <div className="hero-environment" aria-hidden="true">
+        <div className="hero-ambient-glow" />
+        <div className="hero-ambient-glow hero-ambient-glow-two" />
+        <div className="hero-floor-grid" />
+        <div className="hero-grain" />
+      </div>
+
+      <div className="hero-container">
+        <div className="hero-main">
+          <motion.div
+            className="hero-content hero-content-left"
+            variants={reveal}
+            initial="hidden"
+            animate="visible"
+          >
+            <div className="hero-eyebrow">
+              <span className="hero-eyebrow-dot" />
+              EARLY ACCESS <span>·</span> V0.1
+            </div>
+
+            <p className="hero-kicker">YOUR DIGITAL IDENTITY STARTS HERE</p>
+            <h1>
+              Your career deserves
+              <span className="hero-heading-highlight">more than a resume.</span>
+            </h1>
+
+            <p className="hero-description">
+              Turn your skills, projects, and achievements into a professional
+              portfolio that represents who you are.
+            </p>
+
+            <div className="hero-actions">
+              <button type="button" className="hero-btn hero-btn-primary" onClick={start}>
+                Create your portfolio <FaArrowRight />
+              </button>
+              <button type="button" className="hero-btn hero-btn-secondary" onClick={explore}>
+                Explore features <FaArrowRight />
+              </button>
+            </div>
+
+            <div className="hero-proof">
+              <span className="hero-proof-line" />
+              Your work deserves to be seen.
+            </div>
+          </motion.div>
+
+          <motion.div
+            className="hero-visual"
+            initial={reducedMotion ? false : { opacity: 0, scale: 0.9, y: 12 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: reducedMotion ? 0 : 1.1, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <div className="hero-scene">
+              <div className="hero-scene-halo hero-scene-halo-one" />
+              <div className="hero-scene-halo hero-scene-halo-two" />
+              <div className="hero-orbit hero-orbit-one" />
+              <div className="hero-orbit hero-orbit-two" />
+              <div className="hero-sculpture">
+                <SculptureScene />
+              </div>
+
+              <motion.div
+                className="hero-floating-panel hero-panel-template"
+                animate={reducedMotion ? {} : { y: [0, -7, 0] }}
+                transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+              >
+                <span className="hero-panel-icon"><FaLayerGroup /></span>
+                <div>
+                  <strong>Make it yours</strong>
+                  <small>5 portfolio designs</small>
+                </div>
+              </motion.div>
+
+              <motion.div
+                className="hero-floating-panel hero-panel-publish"
+                animate={reducedMotion ? {} : { y: [0, 6, 0] }}
+                transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+              >
+                <span className="hero-panel-icon"><FaGlobe /></span>
+                <div>
+                  <strong>Ready to share</strong>
+                  <small>Your own digital presence</small>
+                </div>
+                <FaCheckCircle className="hero-publish-check" />
+              </motion.div>
+
+              <div className="hero-scene-caption">
+                <span className="hero-caption-dot" />
+                CREATE · SHOWCASE · GROW
+              </div>
+            </div>
+          </motion.div>
+
+          <motion.aside
+            className="hero-side-content"
+            variants={reveal}
+            initial="hidden"
+            animate="visible"
+            transition={{ delay: 0.2 }}
+          >
+            <span className="hero-side-index">01 / YOUR NEXT CHAPTER</span>
+            <h2>More than a profile. <em>A first impression.</em></h2>
+            <p>
+              Bring your work together in one place and give opportunities a
+              reason to find you.
+            </p>
+            <div className="hero-side-points">
+              <div><FaStar /><span>Showcase your best work</span></div>
+              <div><FaBolt /><span>Build your presence with ease</span></div>
+              <div><FaGlobe /><span>Share it with the world</span></div>
+            </div>
+            <button type="button" className="hero-side-link" onClick={start}>
+              Build your identity <FaArrowRight />
+            </button>
+          </motion.aside>
+        </div>
+
+        <div className="hero-quick-stats">
+          <div><strong>05</strong><span>Portfolio templates</span></div>
+          <div><strong>01</strong><span>Available platform</span></div>
+          <div><strong>∞</strong><span>Your possibilities</span></div>
+        </div>
 
         <motion.div
-          className="hero-intro"
-          initial={
-            reducedMotion
-              ? false
-              : { opacity: 0, y: 14 }
-          }
-          animate={{ opacity: 1, y: 0 }}
-          transition={{
-            duration: reducedMotion ? 0 : 0.5,
-          }}
+          className="hero-platform-strip"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          variants={reveal}
         >
-          <span className="hero-eyebrow">
-            <span
-              className="hero-eyebrow-dot"
-              aria-hidden="true"
-            />
-
-            EARLY ACCESS · V0.1
-          </span>
-
-          <h1 id="hero-heading">
-            Your career deserves
-            <br className="hero-desktop-break" />
-            {" "}more than a resume.
-          </h1>
-
-          <p className="hero-description">
-            Turn your skills, projects, and achievements
-            into a professional portfolio that represents
-            who you are. Build your digital identity with
-            DevFolio-AI.
-          </p>
-
-          {/* HERO BUTTONS */}
-
-          <div className="hero-buttons">
-            <button
-              type="button"
-              className="hero-btn hero-btn-primary"
-              onClick={start}
-            >
-              Create your portfolio
-              <FaArrowRight aria-hidden="true" />
-            </button>
-
-            <button
-              type="button"
-              className="hero-btn hero-btn-secondary"
-              onClick={explore}
-            >
-              Explore features
-              <FaArrowRight aria-hidden="true" />
-            </button>
+          <div className="hero-strip-heading">
+            <span>YOUR CAREER WORKSPACE</span>
+            <p>Everything starts with your digital identity.</p>
           </div>
-
-          <p className="hero-supporting-text">
-            Your work deserves to be seen. Start building
-            your digital presence.
-          </p>
-
-          {/* LAUNCH STATISTICS */}
-
-          <div className="hero-launch-stats">
-            {[
-              ["10", "Total designs"],
-              ["05", "Available now"],
-              ["05", "Coming soon"],
-            ].map(([number, label]) => (
-              <div key={label}>
-                <strong>{number}</strong>
-                <span>{label}</span>
+          <div className="hero-strip-items">
+            <div className="hero-strip-item active">
+              <FaGlobe /><span>Portfolio Studio</span><small>Available now</small>
+            </div>
+            {upcomingTools.map(({ name, icon: Icon }) => (
+              <div className="hero-strip-item" key={name}>
+                <Icon /><span>{name}</span><small><FaLock /> Coming soon</small>
               </div>
             ))}
           </div>
         </motion.div>
 
-        {/* WORKSPACE SHOWCASE */}
-
-        <motion.div
-          className="hero-showcase"
-          initial={
-            reducedMotion
-              ? false
-              : { opacity: 0, y: 20 }
-          }
-          animate={{ opacity: 1, y: 0 }}
-          transition={{
-            duration: reducedMotion ? 0 : 0.6,
-            delay: reducedMotion ? 0 : 0.12,
-          }}
-        >
-          <div className="hero-showcase-caption">
-            <span>THE PLATFORM</span>
-
-            <span>
-              Workspace preview · Illustrative
-            </span>
-          </div>
-
-          <div className="hero-showcase-window">
-
-            {/* WINDOW HEADER */}
-
-            <div className="hero-window-top">
-              <div
-                className="hero-window-dots"
-                aria-hidden="true"
-              >
-                <i />
-                <i />
-                <i />
-              </div>
-
-              <span className="hero-window-title">
-                DevFolio-AI / Workspace
-              </span>
-
-              <span className="hero-window-tag">
-                Early access
-              </span>
+        <div className="hero-template-collection">
+          <div className="hero-collection-heading">
+            <div>
+              <span>DESIGNED FOR YOUR IDENTITY</span>
+              <h2>Find your way to stand out.</h2>
             </div>
-
-            <div className="hero-preview-layout">
-
-              {/* WORKSPACE SIDEBAR */}
-
-              <aside
-                className="hero-preview-sidebar"
-                aria-label="Preview navigation"
-              >
-                <div className="hero-preview-brand">
-                  <span className="hero-preview-brand-icon">
-                    <FaCode aria-hidden="true" />
-                  </span>
-
-                  <strong>DevFolio-AI</strong>
-                </div>
-
-                <span className="hero-preview-sidebar-label">
-                  WORKSPACE
-                </span>
-
-                {sidebarItems.map(
-                  ({
-                    label,
-                    icon: Icon,
-                    active,
-                    upcoming,
-                  }) => (
-                    <div
-                      className={`hero-preview-nav${
-                        active ? " active" : ""
-                      }`}
-                      key={label}
-                    >
-                      <Icon aria-hidden="true" />
-
-                      <span>{label}</span>
-
-                      {upcoming && (
-                        <FaLock
-                          className="hero-preview-lock"
-                          aria-label="Coming soon"
-                        />
-                      )}
-                    </div>
-                  )
-                )}
-              </aside>
-
-              {/* WORKSPACE CONTENT */}
-
-              <div className="hero-preview-content">
-
-                <div className="hero-preview-heading">
-                  <div>
-                    <span className="hero-preview-eyebrow">
-                      YOUR WORKSPACE
-                    </span>
-
-                    <h2>
-                      Build your digital identity.
-                    </h2>
-
-                    <p>
-                      One portfolio. A presence that feels like you.
-                    </p>
-                  </div>
-
-                  <span
-                    className="hero-preview-avatar"
-                    aria-label="Example profile"
-                  >
-                    DF
-                  </span>
-                </div>
-
-                {/* WORKSPACE METRIC CARDS */}
-
-                <div className="hero-preview-metrics">
-                  {[
-                    [
-                      FaGlobe,
-                      "Create",
-                      "Portfolio Studio",
-                      "Build your professional profile",
-                    ],
-                    [
-                      FaCode,
-                      "Customize",
-                      "Five launch templates",
-                      "Choose a design that feels like you",
-                    ],
-                    [
-                      FaCheckCircle,
-                      "Publish",
-                      "Share your portfolio",
-                      "Your own public portfolio link",
-                    ],
-                  ].map(
-                    ([
-                      Icon,
-                      label,
-                      title,
-                      description,
-                    ]) => (
-                      <div
-                        className="hero-metric"
-                        key={title}
-                      >
-                        <Icon aria-hidden="true" />
-
-                        <span>{label}</span>
-
-                        <strong>{title}</strong>
-
-                        <small>{description}</small>
-                      </div>
-                    )
-                  )}
-                </div>
-
-                {/* WORKSPACE BOTTOM PANELS */}
-
-                <div className="hero-preview-bottom">
-
-                  {/* AVAILABLE TEMPLATES */}
-
-                  <div className="hero-preview-panel">
-                    <div className="hero-panel-heading">
-                      <strong>
-                        Available templates
-                      </strong>
-
-                      <FaCode aria-hidden="true" />
-                    </div>
-
-                    <p>
-                      Explore the portfolio designs available
-                      during Early Access.
-                    </p>
-
-                    <div className="hero-roadmap-steps">
-                      {templates.map((name) => (
-                        <div key={name}>
-                          <FaCheckCircle
-                            aria-hidden="true"
-                          />
-
-                          <span>{name}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* UPCOMING CAREER TOOLS */}
-
-                  <div className="hero-preview-panel">
-                    <div className="hero-panel-heading">
-                      <strong>Coming next</strong>
-
-                      <FaLock aria-hidden="true" />
-                    </div>
-
-                    <p>
-                      More career tools are in development.
-                    </p>
-
-                    <div className="hero-preview-list">
-                      {[
-                        "AI Resume Builder",
-                        "Resume Analyzer",
-                        "Career Preparation",
-                        "Group Discussion",
-                        "Career Roadmap",
-                      ].map((name) => (
-                        <span key={name}>
-                          {name}
-
-                          <FaLock aria-hidden="true" />
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
+            <span className="hero-collection-count">05 TEMPLATES</span>
+          </div>
+          <div className="hero-collection-list">
+            {templates.map((template, index) => (
+              <div className="hero-collection-item" key={template}>
+                <span>0{index + 1}</span><strong>{template}</strong><FaArrowRight />
               </div>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* CAREER TOOLS SECTION */}
-
-        <div
-          className="hero-tools"
-          aria-label="Explore career tools"
-        >
-          <div className="hero-tools-heading">
-            <h2>
-              Start with what you need.
-            </h2>
-
-            <p>
-              Portfolio Studio is available now.
-              More tools are on the way.
-            </p>
-          </div>
-
-          <div className="hero-stats">
-            {tools.map(
-              ({
-                title,
-                description,
-                icon: Icon,
-                available,
-              }) =>
-                available ? (
-
-                  /* AVAILABLE TOOL */
-
-                  <button
-                    type="button"
-                    key={title}
-                    className="hero-stat-card"
-                    onClick={start}
-                  >
-                    <span className="hero-stat-icon">
-                      <Icon aria-hidden="true" />
-                    </span>
-
-                    <span className="hero-stat-text">
-                      <strong>{title}</strong>
-
-                      <small>{description}</small>
-
-                      <span className="hero-tool-status available">
-                        Available now
-                      </span>
-                    </span>
-
-                    <FaArrowRight
-                      className="hero-stat-arrow"
-                      aria-hidden="true"
-                    />
-                  </button>
-
-                ) : (
-
-                  /* COMING SOON TOOL */
-
-                  <div
-                    key={title}
-                    className="hero-stat-card hero-tool-upcoming"
-                  >
-                    <span className="hero-stat-icon">
-                      <Icon aria-hidden="true" />
-                    </span>
-
-                    <span className="hero-stat-text">
-                      <strong>{title}</strong>
-
-                      <small>{description}</small>
-
-                      <span className="hero-tool-status">
-                        Coming soon
-                      </span>
-                    </span>
-
-                    <FaLock
-                      className="hero-stat-arrow"
-                      aria-hidden="true"
-                    />
-                  </div>
-                )
-            )}
+            ))}
           </div>
         </div>
       </div>
@@ -537,3 +336,8 @@ function Hero() {
 }
 
 export default Hero;
+
+
+
+
+

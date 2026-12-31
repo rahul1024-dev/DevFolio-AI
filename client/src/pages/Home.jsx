@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 
 import Navbar from "../components/Navbar/Navbar";
-import Hero from "../components/Hero/Hero";
+import Hero from "../components/hero/Hero.jsx";
 import Background from "../components/Background/Background";
 import Features from "../components/Features/Features";
 import Footer from "../components/Footer/Footer";
 
 import MobileHome from "./MobileHome";
+import HomeCinematicIntro from "../components/HomeCinematicIntro/HomeCinematicIntro";
 
 function Home() {
   const [isMobile, setIsMobile] = useState(() =>
@@ -42,6 +43,7 @@ function Home() {
           : "devfolio-home"
       }
     >
+      <HomeCinematicIntro />
       {!isMobile && <Background />}
 
       <Navbar />
@@ -63,3 +65,4 @@ function Home() {
 }
 
 export default Home;
+

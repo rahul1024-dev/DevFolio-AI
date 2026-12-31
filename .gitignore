@@ -38,3 +38,4 @@ coverage/
 
 # Hosting configuration
 .vercel/
+/client/dist.zip
