@@ -1,7 +1,8 @@
+
 import { useEffect, useState } from "react";
 
 import Navbar from "../components/Navbar/Navbar";
-import Hero from "../components/hero/Hero.jsx";
+import Hero from "../components/Hero/Hero.jsx";
 import Background from "../components/Background/Background";
 import Features from "../components/Features/Features";
 import Footer from "../components/Footer/Footer";
@@ -15,23 +16,17 @@ function Home() {
   );
 
   useEffect(() => {
-    const media = window.matchMedia(
-      "(max-width: 768px)"
-    );
+    const media = window.matchMedia("(max-width: 768px)");
 
     const handleChange = (event) => {
       setIsMobile(event.matches);
     };
 
     media.addEventListener("change", handleChange);
-
     setIsMobile(media.matches);
 
     return () => {
-      media.removeEventListener(
-        "change",
-        handleChange
-      );
+      media.removeEventListener("change", handleChange);
     };
   }, []);
 
@@ -44,6 +39,7 @@ function Home() {
       }
     >
       <HomeCinematicIntro />
+
       {!isMobile && <Background />}
 
       <Navbar />
@@ -65,4 +61,5 @@ function Home() {
 }
 
 export default Home;
+
 
